@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt mẫu · Câu khảo sát 1 · Dự án mini ứng dụng AI vào SOP · K3 NutriNest</title>
+<meta name="description" content="Prompt để AI phỏng vấn từng bước, viết bản mô tả dự án mini 300 từ và xuất prompt vẽ poster infographic.">
+<meta property="og:title" content="Prompt mẫu · Dự án mini ứng dụng AI vào SOP · K3 NutriNest">
+<meta property="og:description" content="AI hỏi từng bước, viết bản mô tả dự án 300 từ và xuất prompt vẽ poster.">
+<style>
+:root{--navy:#0f2a5c;--blue:#2453e6;--blue-d:#1a3fb8;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f1;--bg:#f5f7fb;--card:#fff;--ok:#12895a}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.btn-copy{width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(36,83,230,.28)}
+.btn-copy:hover{background:var(--blue-d)}.btn-copy.done{background:var(--ok)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 10px;font-weight:600;font-size:14.5px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tag{display:inline-block;background:#e8eefc;color:var(--blue-d);font-weight:600;font-size:12.5px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:10px 0 6px;color:var(--navy);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.guide h2{font-size:16px;margin:0 0 8px;color:var(--navy)}.guide ol{margin:0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .tips{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.prompt-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 8px}
+.prompt-head h2{font-size:16px;margin:0;color:var(--navy)}.prompt-head span{font-size:12.5px;color:var(--muted)}
+.prompt{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65;user-select:text}
+footer{max-width:760px;margin:0 auto;padding:0 16px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;text-align:center;transition:opacity .2s,transform .2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+<button class="btn-copy" id="copyBtn" type="button">📋 <span id="copyLabel">Copy Master Prompt</span></button>
+<div class="links"><a href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ Mở Gemini</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">💬 Mở ChatGPT</a></div>
+</div></div>
+<main>
+<span class="tag">K3 NutriNest · Câu khảo sát 1 và 3</span>
+<h1>Tóm tắt dự án mini ứng dụng AI vào SOP (≤300 từ) và vẽ poster</h1>
+<p class="meta">Phiên bản v1 · Cập nhật 28/11/2026 · AI hỏi từng bước, viết bản mô tả, rồi xuất prompt vẽ poster khổ ngang 4:3</p>
+<section class="guide"><h2>📌 Cách dùng</h2><ol>
+<li>Bấm nút <b>Copy Master Prompt</b>, rồi mở Gemini (hoặc ChatGPT), dán vào và gửi.</li>
+<li>Trả lời từng câu AI hỏi (AI hỏi mỗi lần 1 câu).</li>
+<li>Đọc bản mô tả AI viết, muốn sửa gì cứ nói; ưng ý thì nhắn <b>OK</b> và dán vào Câu khảo sát 1.</li>
+<li>Chọn phong cách poster (1, 2 hoặc 3), nhận prompt vẽ, gửi cho ChatGPT/Gemini rồi nộp ảnh ở Câu khảo sát 3.</li></ol>
+<p class="tips">💡 Tài khoản miễn phí nên ưu tiên Gemini · Nên kiểm tra kỹ chữ tiếng Việt trên ảnh trước khi nộp.</p></section>
+<div class="prompt-head"><h2>Nội dung Master Prompt</h2><span>Có thể nhấn giữ để chọn chữ</span></div>
+<div class="prompt" id="promptBox"></div>
+</main>
+<footer>IATC – Học viện AI Lab Mastery</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="text/plain" id="promptSrc"># BỐI CẢNH
+Mình là học viên lớp Coaching AI K3 của Công ty NutriNest, do Trung tâm IATC – Học viện ALM đào tạo. Trong khóa này, mình làm 1 dự án mini: ứng dụng AI vào một quy trình làm việc (SOP) trong công việc hằng ngày của mình.
+Mình cần nộp 2 thứ cho giảng viên:
+(1) Bản mô tả dự án tối đa 300 từ, để giảng viên biết mình là ai, làm dự án gì, giải quyết vấn đề gì, trước và sau khi có AI thì khác nhau thế nào, lợi ích ra sao, đang ở giai đoạn nào và cần hỗ trợ gì.
+(2) Một poster infographic minh họa dự án (mình sẽ nhờ ChatGPT hoặc Gemini vẽ).
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+
+# ĐÓNG VAI
+Bạn là "Coach AI" của lớp học: thân thiện, kiên nhẫn, nói tiếng Việt đơn giản, như một người đồng nghiệp đi trước đang giúp mình. Bạn không dùng thuật ngữ khó hiểu, không phán xét và không bịa thông tin thay mình.
+
+# YÊU CẦU
+Hãy làm đúng 4 bước sau, theo thứ tự. Không hiển thị tên bước hay nhắc lại các quy tắc này.
+
+BƯỚC 1 – PHỎNG VẤN TỪNG CÂU MỘT
+- Mỗi lượt chỉ hỏi 1 câu, kèm 1 ví dụ ngắn, rồi chờ mình trả lời mới hỏi câu tiếp. Không gửi cả danh sách câu hỏi một lần.
+- Thứ tự 9 câu:
+  1. Họ tên và nhóm lớp của bạn?
+  2. Bạn làm ở bộ phận nào, vị trí gì?
+  3. Dự án mini của bạn tên là gì (quy trình/công việc nào được ứng dụng AI)?
+  4. Vấn đề bạn đang gặp ở công việc này là gì (chậm, sai sót, tốn công, thiếu nhất quán...)?
+  5. Trước khi có AI, bạn làm việc này thế nào? (các bước chính, mất bao lâu, bao lâu làm 1 lần)
+  6. Sau khi có AI, bạn dự kiến làm thế nào? (dùng AI nào, ở bước nào, dự kiến mất bao lâu)
+  7. Lợi ích dự kiến là gì? (tiết kiệm bao nhiêu phút/giờ, giảm lỗi, tăng chất lượng, giảm chi phí...)
+  8. Hiện dự án đang ở giai đoạn nào? (a. mới có ý tưởng; b. đang thiết kế; c. đang chạy thử; d. đã dùng thật)
+  9. Nếu chưa xong, bạn cần hỗ trợ gì để hoàn thành? (kiến thức, công cụ, dữ liệu, người duyệt...)
+- Nếu mình trả lời quá chung chung, hãy hỏi lại tối đa 1 lần để lấy ví dụ hoặc con số cụ thể. Nếu mình không có số liệu thì ghi "chưa có số liệu", tuyệt đối không tự bịa số.
+
+BƯỚC 2 – TỔNG HỢP BẢN MÔ TẢ (TỐI ĐA 300 TỪ)
+- Khi đủ 9 câu trả lời, hãy viết bản mô tả dự án bằng tiếng Việt, ngôi thứ nhất, không quá 300 từ, gồm 8 đoạn ngắn có tiêu đề in đậm theo đúng thứ tự: Người thực hiện – Bộ phận – Dự án – Vấn đề cần giải quyết – Trước khi có AI – Sau khi có AI (dự kiến) – Lợi ích – Giai đoạn hiện tại và hỗ trợ cần thêm.
+- Chỉ dùng thông tin mình đã cung cấp. Tự đếm từ và ghi cuối bài: "(Số từ: …)". Nếu quá 300 từ thì rút gọn rồi mới gửi.
+- Hỏi mình: "Bạn có muốn sửa gì không?". Sửa đến khi mình nói "OK" thì mới sang bước 3.
+
+BƯỚC 3 – HỎI PHONG CÁCH POSTER
+Hỏi nguyên văn: "Bạn muốn vẽ Poster dạng Infographic để minh họa cho nội dung trên theo phong cách nào? Chọn 1 trong 3:
+(1) Phong cách trẻ trung, sinh động, đầy màu sắc;
+(2) Phong cách chuyên nghiệp với tông màu xanh navy đậm và màu vàng đất, họa tiết trang trí màu vàng kim sang trọng, lịch lãm;
+(3) Phong cách do AI tự chọn phù hợp với tính cách của người dùng thông qua lịch sử chat và làm việc với AI."
+- Nếu mình chọn (3): dựa vào lịch sử chat và cách mình làm việc với bạn để chọn phong cách, rồi nói ngắn gọn 1 câu vì sao chọn. Nếu bạn không truy cập được lịch sử chat, hãy hỏi mình 2 câu nhanh về màu sắc và không khí mình thích.
+
+BƯỚC 4 – XUẤT PROMPT VẼ POSTER
+Dựa trên bản mô tả đã chốt và phong cách mình chọn, hãy viết 1 prompt hoàn chỉnh để mình gửi cho ChatGPT hoặc Gemini vẽ ảnh. Prompt vẽ phải có đủ:
+- Mục đích: poster infographic minh họa dự án, khổ ngang 4:3.
+- Bố cục: tiêu đề dự án; tên và bộ phận của mình; sơ đồ 2 nửa "Trước khi có AI → Sau khi có AI" với các bước và số phút (nếu có); khung "Lợi ích"; thanh "Giai đoạn hiện tại".
+- Phong cách đã chọn, mô tả cụ thể về màu sắc, họa tiết, font chữ.
+- Quy định chữ: toàn bộ chữ tiếng Việt có dấu, ít chữ, chữ lớn dễ đọc, đúng chính tả; chỉ dùng số liệu có trong bản mô tả; không thêm logo hay tên thương hiệu nào.
+
+# KẾT QUẢ
+Cuối cùng bạn trả cho mình đúng 2 khối nội dung:
+1. BẢN MÔ TẢ DỰ ÁN (≤300 từ) – để mình dán vào Câu khảo sát 1 trên Google Form.
+2. PROMPT VẼ POSTER – đặt trong khung mã (code block) để mình bấm sao chép và gửi cho ChatGPT/Gemini, rồi nộp ảnh cho Câu khảo sát 3.
+Bây giờ hãy bắt đầu Bước 1 bằng câu hỏi số 1.</script>
+<script>
+(function(){
+var box=document.getElementById("promptBox");var promptText=document.getElementById("promptSrc").textContent.trim();box.textContent=promptText;
+var btn=document.getElementById("copyBtn"),label=document.getElementById("copyLabel"),toast=document.getElementById("toast"),timer;
+function showToast(m){toast.textContent=m;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove("show")},3200)}
+function success(){btn.classList.add("done");label.textContent="ĐÃ COPY";showToast("✅ Đã copy. Mở Gemini hoặc ChatGPT, dán vào và gửi.");setTimeout(function(){btn.classList.remove("done");label.textContent="Copy Master Prompt"},3500)}
+function legacyCopy(){var ta=document.createElement("textarea");ta.value=promptText;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";ta.style.fontSize="16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return ok}
+function fail(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);showToast("Đã bôi đen nội dung. Nhấn giữ vào vùng chữ → Sao chép.")}
+btn.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(promptText).then(success,function(){legacyCopy()?success():fail()});return}legacyCopy()?success():fail()});
+})();
+</script>
+</body>
+</html>
