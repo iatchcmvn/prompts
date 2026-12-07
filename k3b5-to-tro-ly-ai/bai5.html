@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài 5 · KPI và Kế hoạch · IATC</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#1b2333;line-height:1.6}
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Bài 5 · KPI và Kế hoạch · IATC</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#1b2333;line-height:1.6}
 header{position:sticky;top:0;z-index:5;background:#fff;padding:10px 16px 13px;display:flex;align-items:center;gap:10px}header svg.l{height:26px;width:67px;flex:none;color:#0B1F3A;--acc:#FF6B1A}header b{font-size:15px;color:#0B1F3A}header b em{font-style:normal;color:#FF6B1A}
 .rib{display:flex;height:6px}.rib i:nth-child(1){flex:46;background:#0B1F3A}.rib i:nth-child(2){flex:18;background:#00C2FF}.rib i:nth-child(3){flex:18;background:#00D68F}.rib i:nth-child(4){flex:18;background:#FF6B1A}
 header .rib{position:absolute;left:0;right:0;bottom:0}
@@ -21,7 +21,7 @@ Hợp đồng doanh nghiệp mới	Cộng dồn	12	6
 Tỷ lệ hoàn thành khóa (%)	Mức	90	84
 Điểm hài lòng (thang 5)	Mức	4,5	4,3
 Tỷ lệ thu tiền đúng hạn (%)	Mức	95	78
-Cách đánh giá: Đạt % = Thực tế / Mục tiêu. KPI loại &quot;Cộng dồn&quot;: Xanh nếu Đạt % ≥ 72,8%; Vàng nếu từ 62,8% đến dưới 72,8%; Đỏ nếu dưới 62,8%. KPI loại &quot;Mức&quot;: Xanh nếu Đạt % ≥ 95%; Vàng nếu từ 85% đến dưới 95%; Đỏ nếu dưới 85%.
+Cách đánh giá (so ngưỡng trên số chưa làm tròn): Đạt % = Thực tế / Mục tiêu. KPI loại &quot;Cộng dồn&quot;: Xanh nếu Đạt % ≥ 72,8%; Vàng nếu từ 62,8% đến dưới 72,8%; Đỏ nếu dưới 62,8%. KPI loại &quot;Mức&quot;: Xanh nếu Đạt % ≥ 95%; Vàng nếu từ 85% đến dưới 95%; Đỏ nếu dưới 85%.
 Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
 Bạn là Tổ trưởng của Tổ trợ lý AI gồm bạn (Claude), ChatGPT và Gemini; ChatGPT và Gemini đã đăng nhập sẵn trên Chrome của mình. Mình chỉ làm việc với bạn; bạn tự chia việc, kiểm tra và báo cáo lại.
 
@@ -32,7 +32,7 @@ YÊU CẦU (làm lần lượt)
 1. Mở Google Sheet trống mình đã tạo (hoặc tạo Sheet mới tên &quot;IATC2_KPI_Q4&quot;); nếu Sheet đã có dữ liệu thì dừng và hỏi mình, không ghi đè. Viết và chạy Apps Script (nhờ mình bấm cho phép nếu Google hỏi): nhập dữ liệu trên, tính cột Đạt % và cột Trạng thái bằng công thức, tô màu xanh/vàng/đỏ theo trạng thái. Không gõ số cứng ở cột tính.
 2. Cho mình xem kết quả: KPI nào Xanh, Vàng, Đỏ. Nêu nguyên nhân có thể của KPI Đỏ; nếu dữ liệu chưa đủ để kết luận thì ghi &quot;cần hỏi thêm&quot; thay vì đoán.
 3. Giao Gemini: gợi ý 3 giải pháp cho mỗi KPI Đỏ, ưu tiên làm được trong 2 tuần với 3 người.
-4. Giao ChatGPT: (a) tự tính lại Đạt % và trạng thái của 6 KPI từ dữ liệu, không xem kết quả của bạn; (b) đặt 3 nhắc việc cá nhân cho mình: thứ Ba 08/12 lúc 09:00 họp 15 phút rà soát KPI Đỏ; thứ Năm 10/12 lúc 16:00 gửi Giám đốc bảng KPI; thứ Sáu 11/12 lúc 08:30 xem lại trước giờ họp. Nếu ChatGPT không đặt được đúng giờ, bắt báo lại giờ thực tế; nếu không đặt được nhắc việc, đề xuất tạo sự kiện Google Calendar thay thế và hỏi mình.
+4. Giao ChatGPT: (a) tự tính lại Đạt % và trạng thái của 6 KPI từ dữ liệu, không xem kết quả của bạn; (b) đặt 3 nhắc việc cá nhân cho mình: thứ Tư 09/12 lúc 09:00 họp 15 phút rà soát KPI Đỏ; thứ Năm 10/12 lúc 16:00 gửi Giám đốc bảng KPI; thứ Sáu 11/12 lúc 08:30 xem lại trước giờ họp. Nếu ChatGPT không đặt được đúng giờ, bắt báo lại giờ thực tế; nếu không đặt được nhắc việc, đề xuất tạo sự kiện Google Calendar thay thế và hỏi mình. Đây là nhắc việc thật trong ChatGPT của mình; mình sẽ xóa sau buổi học.
 5. Chọn tối đa 3 hành động ưu tiên cho tuần này. Mỗi hành động ghi: việc cụ thể, vai trò phụ trách, hạn, cách đo kết quả.
 6. Soạn email &quot;Kế hoạch tuần – KPI Đỏ&quot; trong Gmail đang đăng nhập, người nhận là chính địa chỉ Gmail của mình, lưu ở Drafts để mình duyệt. KHÔNG gửi.
 
