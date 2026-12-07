@@ -1,0 +1,99 @@
+Ngày,Mã đơn,Khách hàng,Khóa học,Số học viên,Đơn giá,Doanh thu,Kênh,Nhân viên,Trạng thái
+2026-11-23,DH1008,Công ty Phú Thịnh,AI cho Quản lý,5,2500000,12500000,Trực tiếp,Minh,Đã thu
+2026-11-23,DH1033,Công ty Sao Mai,AI cho Quản lý,12,2500000,30000000,Đối tác,Hà,Đã thu
+2026-11-23,DH1066,Công ty An Khang,AI Cơ bản,12,1200000,14400000,Trực tiếp,Minh,Đã thu
+2026-11-23,DH1089,Công ty Tân Việt,AI Văn phòng,15,1800000,27000000,Trực tiếp,Khoa,Đã thu
+2026-11-24,DH1000,Công ty Phú Thịnh,AI cho Quản lý,25,2500000,62500000,Online,Hà,Chờ thu
+2026-11-24,DH1003,Công ty Phú Thịnh,AI Kaizen,25,3000000,75000000,Đối tác,Minh,Đã thu
+2026-11-24,DH1018,Công ty Đại Phát,AI Kaizen,12,3000000,36000000,Đối tác,Khoa,Chờ thu
+2026-11-24,DH1026,Công ty Minh Long,AI Văn phòng,20,1800000,36000000,Trực tiếp,Hà,Chờ thu
+2026-11-24,DH1027,Công ty Việt Tiến,AI Cơ bản,30,1200000,36000000,Trực tiếp,Lan,Đã thu
+2026-11-24,DH1035,Công ty Sao Mai,AI Kaizen,5,3000000,15000000,Đối tác,Hà,Đã thu
+2026-11-24,DH1059,Công ty Tân Việt,AI Văn phòng,10,1800000,18000000,Đối tác,Hà,Đã thu
+2026-11-24,DH1059,Công ty Tân Việt,AI Văn phòng,10,1800000,18000000,Đối tác,Hà,Đã thu
+2026-11-24,DH1060,Công ty Phú Thịnh,AI Cơ bản,20,1200000,24000000,Đối tác,Minh,Đã thu
+2026-11-24,DH1062,Công ty An Khang,AI Văn phòng,5,1800000,9000000,Trực tiếp,Lan,Hủy
+2026-11-24,DH1070,Công ty Việt Tiến,AI Kaizen,8,3000000,24000000,Đối tác,Hà,Đã thu
+2026-11-24,DH1090,Công ty Phú Thịnh,AI Văn phòng,30,1800000,54000000,Trực tiếp,Lan,Chờ thu
+2026-11-24,DH1091,Công ty Hoàng Gia,AI Văn phòng,10,1800000,18000000,Online,Lan,Đã thu
+2026-11-25,DH1013,Công ty Phú Thịnh,AI cho Quản lý,25,2500000,62500000,Online,Khoa,Đã thu
+2026-11-25,DH1029,Công ty Minh Long,AI Kaizen,15,3000000,45000000,Online,Minh,Đã thu
+2026-11-25,DH1032,Công ty Phú Thịnh,AI cho Quản lý,12,2500000,30000000,Đối tác,Minh,Chờ thu
+2026-11-25,DH1037,Công ty Bình Minh,AI Cơ bản,15,1200000,18000000,Trực tiếp,Khoa,Đã thu
+2026-11-25,DH1061,Công ty Việt Tiến,AI Văn phòng,20,1800000,36000000,Đối tác,Hà,Đã thu
+2026-11-25,DH1081,Công ty Bình Minh,AI Cơ bản,25,1200000,30000000,Trực tiếp,Khoa,Đã thu
+2026-11-26,DH1009,Công ty An Khang,AI Kaizen,15,3000000,45000000,Đối tác,Minh,Đã thu
+2026-11-26,DH1022,Công ty Thành Công,AI cho Quản lý,15,2500000,37500000,Online,Lan,Đã thu
+2026-11-26,DH1024,Công ty Phú Thịnh,AI Cơ bản,5,1200000,6000000,Trực tiếp,Minh,Đã thu
+2026-11-26,DH1030,Công ty Tân Việt,AI Kaizen,10,3000000,30000000,Trực tiếp,Hà,Đã thu
+2026-11-26,DH1034,Công ty Hoàng Gia,AI Kaizen,5,3000000,15000000,Đối tác,Minh,Đã thu
+2026-11-26,DH1041,Công ty Gia Bảo,AI cho Quản lý,8,2500000,20000000,Online,Minh,Đã thu
+2026-11-26,DH1050,Công ty Gia Bảo,AI cho Quản lý,12,2500000,30000000,Đối tác,Minh,Đã thu
+2026-11-26,DH1052,Công ty Minh Long,AI Kaizen,,3000000,,Đối tác,Lan,Đã thu
+2026-11-26,DH1092,Công ty Tân Việt,AI Cơ bản,30,1200000,36000000,Trực tiếp,Khoa,Đã thu
+2026-11-27,DH1019,Công ty Hưng Phát,AI Kaizen,10,3000000,30000000,Trực tiếp,Khoa,Đã thu
+2026-11-27,DH1049,Công ty Sao Mai,AI Kaizen,15,3000000,45000000,Đối tác,Minh,Đã thu
+2026-11-27,DH1056,Công ty Hưng Phát,AI cho Quản lý,5,2500000,12500000,Online,Lan,Chờ thu
+2026-11-27,DH1078,Công ty Hưng Phát,AI Kaizen,30,3000000,90000000,Trực tiếp,Lan,Đã thu
+2026-11-27,DH1082,Công ty Thành Công,AI Văn phòng,25,1800000,45000000,Online,Lan,Chờ thu
+2026-11-27,DH1088,Công ty Sao Mai,AI cho Quản lý,5,2500000,12500000,Online,Hà,Đã thu
+2026-11-28,DH1010,Công ty Thành Công,AI Cơ bản,8,1200000,9600000,Đối tác,Hà,Đã thu
+2026-11-28,DH1023,Công ty Việt Tiến,AI Cơ bản,15,1200000,18000000,Trực tiếp,Lan,Đã thu
+2026-11-28,DH1048,Công ty Bình Minh,AI cho Quản lý,12,2500000,30000000,Đối tác,Hà,Đã thu
+2026-11-28,DH1063,Công ty Tân Việt,AI Văn phòng,10,1800000,18000000,Trực tiếp,Khoa,Đã thu
+2026-11-28,DH1067,Công ty Hưng Phát,AI cho Quản lý,15,2500000,37500000,Trực tiếp,Lan,Đã thu
+2026-11-28,DH1083,Công ty Phú Thịnh,AI cho Quản lý,5,2500000,12500000,Online,Khoa,Đã thu
+2026-11-28,DH1085,Công ty Minh Long,AI Văn phòng,10,1800000,18000000,Đối tác,Lan,Đã thu
+2026-11-29,DH1016,Công ty Phú Thịnh,AI Văn phòng,5,1800000,9000000,Trực tiếp,Minh,Đã thu
+2026-11-29,DH1021,Công ty Minh Long,AI Cơ bản,8,1200000,9600000,Online,Minh,Đã thu
+2026-11-29,DH1058,Công ty Việt Tiến,AI Kaizen,20,3000000,60000000,Đối tác,Hà,Đã thu
+2026-11-29,DH1068,Công ty An Khang,AI Kaizen,25,3000000,75000000,Đối tác,Hà,Đã thu
+2026-11-29,DH1069,Công ty Minh Long,AI Cơ bản,15,1200000,18000000,Đối tác,Khoa,Đã thu
+2026-11-29,DH1074,Công ty Phú Thịnh,AI Kaizen,15,3000000,45000000,Đối tác,Khoa,Đã thu
+2026-11-29,DH1080,Công ty Tân Việt,AI Văn phòng,12,1800000,21600000,Đối tác,Minh,Đã thu
+2026-11-30,DH1014,Công ty Hưng Phát,AI Cơ bản,30,1200000,36000000,Trực tiếp,Minh,Chờ thu
+2026-11-30,DH1017,Công ty Gia Bảo,AI cho Quản lý,5,2500000,12500000,Online,Lan,Hủy
+2026-11-30,DH1028,Công ty Việt Tiến,AI Kaizen,20,3000000,60000000,Đối tác,Hà,Đã thu
+2026-11-30,DH1039,Công ty Tân Việt,AI Kaizen,5,3000000,15000000,Đối tác,Minh,Hủy
+2026-11-30,DH1053,Công ty Đại Phát,AI Cơ bản,10,1200000,12000000,Trực tiếp,Minh,Đã thu
+2026-11-30,DH1053,Công ty Đại Phát,AI Cơ bản,10,1200000,12000000,Trực tiếp,Minh,Đã thu
+2026-11-30,DH1055,Công ty Gia Bảo,AI Kaizen,8,3000000,24000000,Online,Lan,Chờ thu
+2026-11-30,DH1086,Công ty Đại Phát,AI Cơ bản,5,1200000,6000000,Online,Khoa,Đã thu
+2026-11-30,DH1093,Công ty Hưng Phát,AI cho Quản lý,8,2500000,20000000,Trực tiếp,Hà,Đã thu
+2026-12-01,DH1040,Công ty Việt Tiến,AI cho Quản lý,20,2500000,50000000,Online,Khoa,Chờ thu
+2026-12-01,DH1047,Công ty Minh Long,AI Cơ bản,15,1200000,18000000,Đối tác,Khoa,Hủy
+2026-12-01,DH1051,Công ty Hưng Phát,AI Cơ bản,30,1200000,36000000,Online,Lan,Đã thu
+2026-12-01,DH1057,Công ty Gia Bảo,AI Kaizen,12,3000000,36000000,Đối tác,Khoa,Đã thu
+2026-12-01,DH1077,Công ty Minh Long,AI Kaizen,25,3000000,75000000,Trực tiếp,Minh,Đã thu
+2026-12-02,DH1004,Công ty Hưng Phát,AI Cơ bản,25,1200000,30000000,Trực tiếp,Hà,Đã thu
+2026-12-02,DH1005,Công ty Việt Tiến,AI cho Quản lý,20,2500000,50000000,Đối tác,Lan,Đã thu
+2026-12-02,DH1006,Công ty Thành Công,AI Kaizen,30,3000000,90000000,Đối tác,Lan,Đã thu
+2026-12-02,DH1015,Công ty Phú Thịnh,AI Cơ bản,15,1200000,18000000,Online,Lan,Đã thu
+2026-12-02,DH1042,Công ty Tân Việt,AI Văn phòng,5,1800000,9000000,Online,Hà,Đã thu
+2026-12-02,DH1045,Công ty Việt Tiến,AI Kaizen,30,3000000,90000000,Online,Khoa,Đã thu
+2026-12-02,DH1064,Công ty Hưng Phát,AI Văn phòng,8,1800000,14400000,Trực tiếp,Hà,Đã thu
+2026-12-02,DH1094,Công ty Đại Phát,AI Kaizen,8,3000000,24000000,Đối tác,Minh,Đã thu
+2026-12-03,DH1001,Công ty Gia Bảo,AI Cơ bản,15,1200000,18000000,Trực tiếp,Khoa,Đã thu
+2026-12-03,DH1011,Công ty Phú Thịnh,AI Cơ bản,12,1200000,14400000,Online,Hà,Đã thu
+2026-12-03,DH1012,Công ty Minh Long,AI Văn phòng,20,1800000,36000000,Online,Hà,Đã thu
+2026-12-03,DH1038,Công ty Hoàng Gia,AI Kaizen,5,3000000,15000000,Online,Khoa,Đã thu
+2026-12-03,DH1054,Công ty Tân Việt,AI Kaizen,20,3000000,60000000,Đối tác,Lan,Hủy
+2026-12-03,DH1072,Công ty Minh Long,AI Văn phòng,5,1800000,9000000,Trực tiếp,Hà,Đã thu
+2026-12-03,DH1084,Công ty Hưng Phát,AI Cơ bản,15,1200000,18000000,Online,Minh,Đã thu
+2026-12-03,DH1087,Công ty Thành Công,AI cho Quản lý,25,2500000,62500000,Trực tiếp,Minh,Đã thu
+2026-12-04,DH1031,Công ty Minh Long,AI cho Quản lý,10,2500000,25000000,Online,Khoa,Chờ thu
+2026-12-04,DH1043,Công ty Đại Phát,AI cho Quản lý,12,2500000,30000000,Đối tác,Minh,Đã thu
+2026-12-04,DH1044,Công ty Gia Bảo,AI cho Quản lý,10,2500000,25000000,Online,Minh,Đã thu
+2026-12-04,DH1065,Công ty Việt Tiến,AI Kaizen,15,3000000,45000000,Trực tiếp,Minh,Đã thu
+2026-12-04,DH1095,Công ty An Khang,AI Kaizen,12,3000000,36000000,Online,Minh,Chờ thu
+2026-12-05,DH1007,Công ty Minh Long,AI Cơ bản,10,1200000,12000000,Đối tác,Hà,Đã thu
+2026-12-05,DH1025,Công ty Việt Tiến,AI Văn phòng,5,1800000,9000000,Đối tác,Lan,Chờ thu
+2026-12-05,DH1036,Công ty Gia Bảo,AI Cơ bản,10,1200000,12000000,Trực tiếp,Hà,Đã thu
+2026-12-05,DH1071,Công ty Đại Phát,AI Cơ bản,15,1200000,18000000,Trực tiếp,Khoa,Đã thu
+2026-12-05,DH1073,Công ty Gia Bảo,AI Cơ bản,30,1200000,36000000,Đối tác,Khoa,Hủy
+2026-12-05,DH1076,Công ty Bình Minh,AI Kaizen,10,3000000,30000000,Trực tiếp,Khoa,Đã thu
+2026-12-06,DH1002,Công ty Việt Tiến,AI cho Quản lý,20,2500000,50000000,Online,Khoa,Đã thu
+2026-12-06,DH1020,Công ty Việt Tiến,AI Văn phòng,15,1800000,27000000,Trực tiếp,Hà,Hủy
+2026-12-06,DH1046,Công ty Bình Minh,AI cho Quản lý,12,2500000,30000000,Online,Khoa,Đã thu
+2026-12-06,DH1075,Công ty An Khang,AI Văn phòng,20,1800000,36000000,Online,Minh,Đã thu
+2026-12-06,DH1079,Công ty Minh Long,AI Văn phòng,15,1800000,27000000,Trực tiếp,Hà,Chờ thu
