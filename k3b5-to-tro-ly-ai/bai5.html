@@ -29,7 +29,7 @@ Bạn là Tổ trưởng của Tổ trợ lý AI gồm bạn (Claude), ChatGPT v
 Chuyên gia quản trị KPI và kế hoạch hành động: chỉ ra điều quan trọng nhất, không liệt kê dàn trải.
 
 YÊU CẦU (làm lần lượt)
-1. Mở Google Sheet trống mình đã tạo (hoặc tạo Sheet mới tên &quot;IATC2_KPI_Q4&quot;); nếu Sheet đã có dữ liệu thì dừng và hỏi mình, không ghi đè. Viết và chạy Apps Script (nhờ mình bấm cho phép nếu Google hỏi): nhập dữ liệu trên, tính cột Đạt % và cột Trạng thái bằng công thức, tô màu xanh/vàng/đỏ theo trạng thái. Không gõ số cứng ở cột tính. Nếu Sheet dùng tiếng Việt thì công thức phải ngăn cách đối số bằng dấu &quot;;&quot;; thấy #ERROR thì sửa dấu phân cách rồi chạy lại.
+1. Mở Google Sheet trống mình đã tạo (hoặc tạo Sheet mới tên &quot;IATC2_KPI_Q4&quot;); nếu Sheet đã có dữ liệu thì dừng và hỏi mình, không ghi đè. Không cần viết script: nhập thẳng vào Sheet. Dòng 1 là tiêu đề: KPI, Loại, Mục tiêu, Thực tế, Đạt %, Trạng thái. Nhập dữ liệu 6 KPI ở trên vào cột A đến D. Ở một ô riêng (ví dụ H1) ghi tiến độ thời gian bằng công thức =67/92. Cột Đạt % là công thức Thực tế chia Mục tiêu, cột Trạng thái là công thức IF so với ngưỡng (ngưỡng tính từ ô tiến độ trừ 10%, hoặc 95% và 85%), kết quả ghi &quot;Xanh&quot;, &quot;Vàng&quot; hoặc &quot;Đỏ&quot;. Không gõ số cứng ở cột tính. Tô màu ô Trạng thái là tùy chọn. Nếu Sheet dùng tiếng Việt thì công thức phải ngăn cách đối số bằng dấu &quot;;&quot;; thấy #ERROR thì sửa dấu phân cách rồi nhập lại.
 2. Cho mình xem kết quả: KPI nào Xanh, Vàng, Đỏ. Nêu nguyên nhân có thể của KPI Đỏ; nếu dữ liệu chưa đủ để kết luận thì ghi &quot;cần hỏi thêm&quot; thay vì đoán.
 3. Giao Gemini: gợi ý 3 giải pháp cho mỗi KPI Đỏ, ưu tiên làm được trong 2 tuần với 3 người.
 4. Giao ChatGPT: (a) tự tính lại Đạt % và trạng thái của 6 KPI từ dữ liệu, không xem kết quả của bạn; (b) đặt 3 nhắc việc cá nhân cho mình: thứ Tư 09/12 lúc 09:00 họp 15 phút rà soát KPI Đỏ; thứ Năm 10/12 lúc 16:00 gửi Giám đốc bảng KPI; thứ Sáu 11/12 lúc 08:30 xem lại trước giờ họp. Nếu ChatGPT không đặt được đúng giờ, bắt báo lại giờ thực tế; nếu không đặt được nhắc việc, đề xuất tạo sự kiện Google Calendar thay thế và hỏi mình. Đây là nhắc việc thật trong ChatGPT của mình; mình sẽ xóa sau buổi học.
@@ -49,7 +49,7 @@ MÔ TẢ: Dùng khi mình nhờ &quot;lập bảng KPI&quot;, &quot;KPI nào đa
 
 CÁCH LÀM
 1. Hỏi mình: danh sách KPI, mục tiêu, thực tế, loại KPI (cộng dồn hay mức), tiến độ thời gian đã qua.
-2. Tính Đạt % bằng công thức. Xanh, vàng, đỏ theo quy tắc: cộng dồn so với tiến độ thời gian (vàng khi chậm tối đa 10 điểm %); mức so với mục tiêu (xanh từ 95%, vàng từ 85%).
+2. Nhập thẳng vào Sheet (không cần Apps Script), tính Đạt % và trạng thái bằng công thức (Sheet tiếng Việt dùng dấu &quot;;&quot;). Xanh, vàng, đỏ theo quy tắc: cộng dồn so với tiến độ thời gian (vàng khi chậm tối đa 10 điểm %); mức so với mục tiêu (xanh từ 95%, vàng từ 85%).
 3. Với KPI đỏ: nêu nguyên nhân có thể, nếu thiếu dữ liệu thì ghi &quot;cần hỏi thêm&quot;; nhờ một AI khác gợi ý 3 giải pháp.
 4. Chọn tối đa 3 hành động ưu tiên: việc, vai trò phụ trách, hạn, cách đo kết quả.
 5. Nhờ một AI khác tính lại Đạt % để đối chiếu.
