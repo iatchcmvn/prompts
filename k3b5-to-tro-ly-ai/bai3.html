@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài 3 · Soạn thảo – Thiết kế · IATC</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#1b2333;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:10px 16px 13px;display:flex;align-items:center;gap:10px}header svg.l{height:26px;width:67px;flex:none;color:#0B1F3A;--acc:#FF6B1A}header b{font-size:15px;color:#0B1F3A}header b em{font-style:normal;color:#FF6B1A}
+.rib{display:flex;height:6px}.rib i:nth-child(1){flex:46;background:#0B1F3A}.rib i:nth-child(2){flex:18;background:#00C2FF}.rib i:nth-child(3){flex:18;background:#00D68F}.rib i:nth-child(4){flex:18;background:#FF6B1A}
+header .rib{position:absolute;left:0;right:0;bottom:0}
+main{max-width:780px;margin:0 auto;padding:18px 16px 30px}h1{margin:6px 0 8px;color:#0B1F3A;font-size:clamp(24px,6vw,32px);line-height:1.2;padding-left:12px;border-left:8px solid var(--ac)}
+.tag{display:inline-block;background:var(--ac);color:#0B1F3A;font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:12px}
+.note{background:#fff;border:1px solid #e3e8f1;border-left:5px solid #FF6B1A;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.pbox{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--ac);border-radius:12px;margin:14px 0}.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}.phead b{color:#0B1F3A}
+.cp{background:#0B1F3A;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer}.cp.done{background:#00A870}
+pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.6;max-height:360px;overflow:auto}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.go a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:1px solid #e3e8f1;background:#fff;color:#0B1F3A;border-radius:10px;padding:9px;font-weight:600;font-size:14.5px}
+a.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:12px 14px;margin:8px 0;text-decoration:none;color:#1b2333}a.item span.n{min-width:64px;text-align:center;font-weight:800;font-size:13px;border-radius:8px;padding:4px 8px;background:var(--c);color:#0B1F3A}a.item b{flex:1}a.item em{font-style:normal;color:#2453e6;font-weight:700;font-size:14px}
+footer{max-width:780px;margin:0 auto;padding:0 16px 28px;text-align:center;color:#5d6779;font-size:13px}footer .rib{border-radius:6px;margin-bottom:8px;height:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="iatc-logo" viewBox="0 0 310 120"><g transform="translate(24 0) skewX(-12)"><path d="M14.5 10V110 M117.5 22.5H197.5 M157.5 35V110 M274.52 86.52A37.5 37.5 0 1 1 235.17 24.76" fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="2"/><path fill="currentColor" d="M34 110L73.57 10H98.57L138.14 110H111.26L86.07 46.34L60.88 110Z"/><path d="M238.93 23.61A37.5 37.5 0 0 1 274.52 33.48" fill="none" stroke="#FF6B1A" stroke-width="25"/><path d="M248 60L256.45 41.87" fill="none" stroke="#FF6B1A" stroke-width="7.5" stroke-linecap="round"/><circle fill="currentColor" cx="248" cy="60" r="7.5"/><path fill="#FF6B1A" d="M86.07 61L97.07 86H75.07Z"/></g></symbol></defs></svg><header><svg class="l" viewBox="0 0 310 120"><use href="#iatc-logo"/></svg><b>K3 NutriNest · Buổi 5 · <em>Tổ Trợ lý AI</em></b><div class="rib"><i></i><i></i><i></i><i></i></div></header><main style="--ac:#FF6B1A"><span class="tag">Bài 3</span><h1>Soạn thảo – Thiết kế</h1><div class="note">Thư chỉ lưu ở Drafts, không gửi. Đáp án tham khảo: tổng 32.100.000 đ chưa VAT.</div><div class="go"><a href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a><a href="index.html">↑ Mục lục</a></div><div class="pbox"><div class="phead"><b>Prompt 5: Báo giá và thư trả lời khách Đại Phát</b><button class="cp" data-t="p0">Copy</button></div><pre id="p0">BỐI CẢNH
+Mình là Trưởng phòng Vận hành của Trung tâm AI Công nghiệp 2 (IATC-2). Giả định hôm nay là thứ Hai 07/12/2026. Công ty Cổ phần Đại Phát (chị Lê Thu Hà) xin báo giá khóa AI cơ bản cho 30 nhân viên văn phòng, học 2 buổi tại công ty đầu tháng 01/2027, cần báo giá và đề cương trước ngày 10/12. Email của chị Hà có trong Gmail của mình, tiêu đề &quot;Xin báo giá khóa đào tạo AI cho 30 nhân viên&quot;; nếu không tìm thấy thì dùng đúng thông tin vừa nêu.
+Thông tin giá (giả định, dùng để thực hành): học phí công khai khóa AI Cơ bản là 1.200.000 đ/học viên; nhóm từ 25 học viên được giảm 15%; tài liệu in 50.000 đ/bộ (mỗi học viên 1 bộ); giá chưa gồm VAT; mỗi buổi học 3 giờ.
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Bạn là Tổ trưởng của Tổ trợ lý AI gồm bạn (Claude), ChatGPT và Gemini; ChatGPT và Gemini đã đăng nhập sẵn trên Chrome của mình. Mình chỉ làm việc với bạn; bạn tự chia việc, kiểm tra và báo cáo lại.
+
+ĐÓNG VAI
+Chuyên viên kinh doanh đào tạo: viết lịch sự, trang trọng, ngắn gọn; tính tiền cẩn thận từng bước.
+
+YÊU CẦU (làm lần lượt)
+1. Tìm email của Đại Phát trong Gmail, đọc và nhắc lại cho mình 3 điều khách cần, để chắc hiểu đúng.
+2. Tính báo giá, ghi rõ từng bước: đơn giá sau giảm, tiền học phí, tiền tài liệu, tổng cộng chưa VAT.
+3. Soạn thư trả lời gửi chị Hà, dưới 180 từ, gồm: lời cảm ơn, bảng báo giá, đề cương 2 buổi (mỗi buổi 3 nội dung chính), báo giá có hiệu lực đến 31/12/2026, lời mời trao đổi thêm. Lưu thành thư nháp (Drafts) trả lời đúng email của khách. KHÔNG gửi.
+4. Giao ChatGPT: (a) tự tính lại tổng báo giá từ thông tin giá ở trên, không xem kết quả của bạn; (b) đọc thư nháp, kiểm tra giọng văn và lỗi chính tả, đề xuất tối đa 3 chỉnh sửa.
+5. Giao Gemini tạo 2 ảnh phong cách ảnh chụp thật: ảnh ngang 16:9 làm bìa đề cương, ảnh vuông làm bài đăng Zalo. Chủ đề: lớp học AI cho nhân viên văn phòng Việt Nam, có laptop, ánh sáng tự nhiên. Không có chữ trên ảnh, không logo, không người nổi tiếng. Bạn xem ảnh và kiểm tra: đúng chủ đề, không có chữ lỗi hoặc hình méo.
+6. Áp dụng các chỉnh sửa hợp lý vào thư nháp, rồi nghiệm thu.
+
+KẾT QUẢ
+Báo cáo tối đa 1 trang gồm:
+(a) Bảng báo giá, kèm so khớp với ChatGPT: Khớp hay Lệch.
+(b) Thư nháp: tiêu đề và nội dung đầy đủ; xác nhận đã nằm trong Drafts.
+(c) Các chỉnh sửa của ChatGPT đã áp dụng và lý do.
+(d) 2 ảnh của Gemini: mô tả ngắn, đạt hay chưa đạt.
+(e) Việc mình cần duyệt: mình đọc thư nháp và nói &quot;gửi&quot; thì bạn mới gửi.
+Quy tắc: không gửi, xóa hay lưu trữ email nào khi chưa có chữ &quot;OK&quot; hoặc &quot;gửi&quot; của mình; số tiền chỉ lấy từ thông tin giá ở trên; không bịa cam kết với khách (không hứa thêm giảm giá hay quà tặng); dừng lại báo mình khi cần đăng nhập hoặc cấp quyền; không nhập mật khẩu hay mã xác minh thay mình. Nếu bạn không điều khiển được trình duyệt để giao việc cho ChatGPT hoặc Gemini, hãy soạn sẵn từng prompt con cho mình dán, rồi chờ mình dán kết quả về để bạn tiếp tục; không bỏ dở cả việc.</pre></div><div class="pbox"><div class="phead"><b>Skill: báo giá và thư trả lời</b><button class="cp" data-t="p1">Copy</button></div><pre id="p1">TÊN SKILL: bao-gia-thu-tra-loi
+MÔ TẢ: Dùng khi mình nhờ &quot;báo giá cho khách&quot;, &quot;soạn thư trả lời báo giá&quot;.
+
+CÁCH LÀM
+1. Hỏi mình: khách là ai, họ cần gì, số lượng, thời gian, hạn trả lời, bảng giá và chính sách giảm giá (nếu chưa nói).
+2. Nhắc lại 3 điều khách cần để mình xác nhận.
+3. Tính báo giá từng bước, ghi rõ giá chưa hay đã gồm VAT.
+4. Soạn thư trang trọng dưới 180 từ: cảm ơn, bảng báo giá, đề cương ngắn, hiệu lực báo giá, lời mời trao đổi. Lưu thư nháp, không gửi.
+5. Nhờ một AI khác tính lại tổng tiền và soát giọng văn; chỉ sửa khi hợp lý.
+6. Báo cáo ngắn: số tiền đã đối chiếu, thư nháp, việc mình cần duyệt.
+
+QUY TẮC AN TOÀN
+- Không gửi khi chưa có &quot;gửi&quot; của mình.
+- Không tự thêm giảm giá, quà tặng hay cam kết.
+- Số tiền chỉ lấy từ bảng giá mình đưa.</pre></div></main><footer><div class="rib"><i></i><i></i><i></i><i></i></div>Trung tâm Đào tạo AI Công nghiệp IATC · Onward &amp; Upward · iatcvn.com</footer><div class="toast" id="t"></div><script>document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var tt=document.getElementById('t');function ok(){b.classList.add('done');b.textContent='ĐÃ COPY';tt.textContent='Đã copy. Mở Claude và dán vào.';tt.classList.add('show');setTimeout(function(){b.classList.remove('done');b.textContent='Copy';tt.classList.remove('show')},2500)}function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';a.style.fontSize='16px';document.body.appendChild(a);a.focus();a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old)}else old()})});</script></body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài 2 · Dữ liệu – Báo cáo · IATC</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#1b2333;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:10px 16px 13px;display:flex;align-items:center;gap:10px}header svg.l{height:26px;width:67px;flex:none;color:#0B1F3A;--acc:#FF6B1A}header b{font-size:15px;color:#0B1F3A}header b em{font-style:normal;color:#FF6B1A}
+.rib{display:flex;height:6px}.rib i:nth-child(1){flex:46;background:#0B1F3A}.rib i:nth-child(2){flex:18;background:#00C2FF}.rib i:nth-child(3){flex:18;background:#00D68F}.rib i:nth-child(4){flex:18;background:#FF6B1A}
+header .rib{position:absolute;left:0;right:0;bottom:0}
+main{max-width:780px;margin:0 auto;padding:18px 16px 30px}h1{margin:6px 0 8px;color:#0B1F3A;font-size:clamp(24px,6vw,32px);line-height:1.2;padding-left:12px;border-left:8px solid var(--ac)}
+.tag{display:inline-block;background:var(--ac);color:#0B1F3A;font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:12px}
+.note{background:#fff;border:1px solid #e3e8f1;border-left:5px solid #FF6B1A;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.pbox{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--ac);border-radius:12px;margin:14px 0}.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}.phead b{color:#0B1F3A}
+.cp{background:#0B1F3A;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer}.cp.done{background:#00A870}
+pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.6;max-height:360px;overflow:auto}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.go a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:1px solid #e3e8f1;background:#fff;color:#0B1F3A;border-radius:10px;padding:9px;font-weight:600;font-size:14.5px}
+a.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:12px 14px;margin:8px 0;text-decoration:none;color:#1b2333}a.item span.n{min-width:64px;text-align:center;font-weight:800;font-size:13px;border-radius:8px;padding:4px 8px;background:var(--c);color:#0B1F3A}a.item b{flex:1}a.item em{font-style:normal;color:#2453e6;font-weight:700;font-size:14px}
+footer{max-width:780px;margin:0 auto;padding:0 16px 28px;text-align:center;color:#5d6779;font-size:13px}footer .rib{border-radius:6px;margin-bottom:8px;height:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="iatc-logo" viewBox="0 0 310 120"><g transform="translate(24 0) skewX(-12)"><path d="M14.5 10V110 M117.5 22.5H197.5 M157.5 35V110 M274.52 86.52A37.5 37.5 0 1 1 235.17 24.76" fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="2"/><path fill="currentColor" d="M34 110L73.57 10H98.57L138.14 110H111.26L86.07 46.34L60.88 110Z"/><path d="M238.93 23.61A37.5 37.5 0 0 1 274.52 33.48" fill="none" stroke="#FF6B1A" stroke-width="25"/><path d="M248 60L256.45 41.87" fill="none" stroke="#FF6B1A" stroke-width="7.5" stroke-linecap="round"/><circle fill="currentColor" cx="248" cy="60" r="7.5"/><path fill="#FF6B1A" d="M86.07 61L97.07 86H75.07Z"/></g></symbol></defs></svg><header><svg class="l" viewBox="0 0 310 120"><use href="#iatc-logo"/></svg><b>K3 NutriNest · Buổi 5 · <em>Tổ Trợ lý AI</em></b><div class="rib"><i></i><i></i><i></i><i></i></div></header><main style="--ac:#00D68F"><span class="tag">Bài 2</span><h1>Dữ liệu – Báo cáo</h1><div class="note">Chỉ đăng nhập MỘT tài khoản Google (Gmail mới) trên trình duyệt khi làm bài này, để Apps Script mở được. Dữ liệu mẫu: <a href="https://iatchcmvn.github.io/prompts/iatc2-du-lieu-tuan49/du-lieu.csv">du-lieu.csv</a>.</div><div class="go"><a href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a><a href="index.html">↑ Mục lục</a></div><div class="pbox"><div class="phead"><b>Prompt 3: Nạp dữ liệu mẫu vào Google Sheet</b><button class="cp" data-t="p0">Copy</button></div><pre id="p0">BỐI CẢNH
+Mình là Trưởng phòng Vận hành của Trung tâm AI Công nghiệp 2 (IATC-2). Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình. Mình cần dữ liệu thực hành: danh sách đơn đăng ký khóa học trong 2 tuần (23/11 – 06/12/2026), khoảng 100 dòng.
+
+ĐÓNG VAI
+Chuyên viên Google Workspace cẩn thận, viết Apps Script ngắn gọn và dễ kiểm tra.
+
+YÊU CẦU
+1. Tạo (hoặc mở) một Google Sheet tên &quot;IATC2_DuLieu_Tuan49&quot; trong Drive của mình.
+2. Viết 1 Apps Script ngắn: tải file CSV từ link https://iatchcmvn.github.io/prompts/iatc2-du-lieu-tuan49/du-lieu.csv rồi ghi vào sheet tên &quot;DuLieu&quot;, dòng 1 là tiêu đề. Cột Ngày có dạng yyyy-mm-dd để Sheet tự nhận là ngày.
+3. Mở Apps Script trong Sheet đó, dán và chạy script. Nếu Google hỏi cấp quyền thì dừng lại và nhờ mình bấm cho phép.
+4. Không sửa hay xóa gì ngoài sheet &quot;DuLieu&quot;.
+
+KẾT QUẢ
+Báo ngắn gọn: số dòng dữ liệu đã nạp (mong đợi 98 dòng) và 3 dòng đầu. Nếu bạn không điều khiển được trình duyệt, đưa mình đoạn script cùng 4 bước để mình tự dán và chạy.</pre></div><div class="pbox"><div class="phead"><b>Prompt 4: Giao việc cho Tổ trưởng</b><button class="cp" data-t="p1">Copy</button></div><pre id="p1">BỐI CẢNH
+Mình là Trưởng phòng Vận hành của Trung tâm AI Công nghiệp 2 (IATC-2). Giả định hôm nay là thứ Hai 07/12/2026. Giám đốc cần báo cáo doanh thu tuần 49 (30/11 – 06/12) để họp Ban giám đốc. Dữ liệu nằm trong Google Sheet &quot;IATC2_DuLieu_Tuan49&quot;, sheet &quot;DuLieu&quot; (đơn đăng ký khóa học 2 tuần 48 và 49). Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Bạn là Tổ trưởng của Tổ trợ lý AI gồm bạn (Claude), ChatGPT và Gemini; ChatGPT và Gemini đã đăng nhập sẵn trên Chrome của mình. Mình chỉ làm việc với bạn; bạn tự chia việc, kiểm tra và báo cáo lại.
+
+ĐÓNG VAI
+Chuyên viên phân tích dữ liệu vận hành cẩn thận: không tin con số nào chưa được kiểm tra.
+
+YÊU CẦU (làm lần lượt)
+1. Đọc sheet &quot;DuLieu&quot; và liệt kê các vấn đề dữ liệu (mã đơn trùng, ô trống, đơn Hủy). CHƯA sửa gì. Đề xuất cách xử lý, mặc định: bỏ dòng trùng, bỏ đơn Hủy, dòng thiếu số liệu thì loại ra và báo mình. Chờ mình nói &quot;OK&quot; rồi mới làm bước 2.
+2. Viết Apps Script tạo sheet mới &quot;BaoCao_Tuan49&quot; gồm: (a) số đơn, số học viên, doanh thu của tuần 49 và tuần 48, kèm % thay đổi; (b) top 3 khóa học theo doanh thu tuần 49; (c) doanh thu tuần 49 theo kênh; (d) tổng tiền đang &quot;Chờ thu&quot; của tuần 49; (e) 1 biểu đồ cột so sánh 2 tuần. Dùng công thức của Sheet, không gõ số cứng, để mình kiểm tra được. Chạy script trong Sheet (nhờ mình bấm cho phép nếu Google hỏi). Không sửa sheet &quot;DuLieu&quot;.
+3. Giao ChatGPT soát độc lập: gửi bảng dữ liệu đã làm sạch, nhờ tự tính lại 5 con số: doanh thu tuần 49, doanh thu tuần 48, % thay đổi, khóa học số 1 tuần 49, kênh lớn nhất tuần 49. So với Sheet; chỗ nào lệch thì kiểm tra lại bằng công thức.
+4. Giao Gemini đọc toàn bộ dữ liệu, viết 5 dòng nhận xét xu hướng và nêu 3 điểm bất thường.
+5. Tổng hợp và nghiệm thu: chỉ đưa vào báo cáo những số đã khớp với Sheet.
+
+KẾT QUẢ
+Báo cáo tối đa 1 trang gồm:
+(a) Số liệu chính (lấy từ Sheet).
+(b) Bảng so khớp ChatGPT: từng số Khớp / Lệch.
+(c) Nhận xét của Gemini, đánh dấu ý nào đã được kiểm chứng bằng số liệu.
+(d) 3 đề xuất hành động cho Giám đốc.
+(e) Việc mình cần duyệt.
+Quy tắc: không xóa hay sửa dữ liệu gốc; số trong báo cáo lấy từ Sheet, không lấy từ trí nhớ; chưa chắc thì ghi &quot;chưa chắc&quot;; không nhập mật khẩu hay mã xác minh thay mình. Nếu bạn không điều khiển được trình duyệt để giao việc cho ChatGPT hoặc Gemini, hãy soạn sẵn từng prompt con cho mình dán, rồi chờ mình dán kết quả về để bạn tiếp tục; không bỏ dở cả việc.</pre></div><div class="pbox"><div class="phead"><b>Skill: báo cáo tuần 1 trang</b><button class="cp" data-t="p2">Copy</button></div><pre id="p2">TÊN SKILL: bao-cao-tuan-1-trang
+MÔ TẢ: Dùng khi mình nhờ &quot;làm báo cáo tuần&quot;, &quot;tổng hợp số liệu tuần này từ Sheet&quot;.
+
+CÁCH LÀM
+1. Hỏi mình: tên Sheet, sheet dữ liệu, cột ngày, cột tiền, tuần cần báo cáo (nếu chưa nói).
+2. Đọc dữ liệu và liệt kê vấn đề (dòng trùng, ô trống, giá trị lạ). Chưa sửa; hỏi mình cách xử lý.
+3. Tạo sheet báo cáo bằng công thức (không gõ số cứng): tổng của tuần này, tuần trước, % thay đổi, top 3 theo nhóm chính, 1 biểu đồ.
+4. Nhờ một AI khác tự tính lại 3–5 con số chính để đối chiếu.
+5. Viết báo cáo tối đa 1 trang: số liệu chính, điều đáng chú ý, 3 đề xuất, việc cần mình duyệt.
+
+QUY TẮC AN TOÀN
+- Không sửa hoặc xóa dữ liệu gốc.
+- Chỉ đưa số đã đối chiếu khớp; số chưa chắc ghi rõ &quot;chưa chắc&quot;.
+- Không đoán số liệu không có trong Sheet.</pre></div></main><footer><div class="rib"><i></i><i></i><i></i><i></i></div>Trung tâm Đào tạo AI Công nghiệp IATC · Onward &amp; Upward · iatcvn.com</footer><div class="toast" id="t"></div><script>document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var tt=document.getElementById('t');function ok(){b.classList.add('done');b.textContent='ĐÃ COPY';tt.textContent='Đã copy. Mở Claude và dán vào.';tt.classList.add('show');setTimeout(function(){b.classList.remove('done');b.textContent='Copy';tt.classList.remove('show')},2500)}function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';a.style.fontSize='16px';document.body.appendChild(a);a.focus();a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old)}else old()})});</script></body></html>

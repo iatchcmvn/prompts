@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài 5 · KPI và Kế hoạch · IATC</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#1b2333;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:10px 16px 13px;display:flex;align-items:center;gap:10px}header svg.l{height:26px;width:67px;flex:none;color:#0B1F3A;--acc:#FF6B1A}header b{font-size:15px;color:#0B1F3A}header b em{font-style:normal;color:#FF6B1A}
+.rib{display:flex;height:6px}.rib i:nth-child(1){flex:46;background:#0B1F3A}.rib i:nth-child(2){flex:18;background:#00C2FF}.rib i:nth-child(3){flex:18;background:#00D68F}.rib i:nth-child(4){flex:18;background:#FF6B1A}
+header .rib{position:absolute;left:0;right:0;bottom:0}
+main{max-width:780px;margin:0 auto;padding:18px 16px 30px}h1{margin:6px 0 8px;color:#0B1F3A;font-size:clamp(24px,6vw,32px);line-height:1.2;padding-left:12px;border-left:8px solid var(--ac)}
+.tag{display:inline-block;background:var(--ac);color:#0B1F3A;font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:12px}
+.note{background:#fff;border:1px solid #e3e8f1;border-left:5px solid #FF6B1A;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.pbox{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--ac);border-radius:12px;margin:14px 0}.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}.phead b{color:#0B1F3A}
+.cp{background:#0B1F3A;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer}.cp.done{background:#00A870}
+pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.6;max-height:360px;overflow:auto}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.go a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:1px solid #e3e8f1;background:#fff;color:#0B1F3A;border-radius:10px;padding:9px;font-weight:600;font-size:14.5px}
+a.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:12px 14px;margin:8px 0;text-decoration:none;color:#1b2333}a.item span.n{min-width:64px;text-align:center;font-weight:800;font-size:13px;border-radius:8px;padding:4px 8px;background:var(--c);color:#0B1F3A}a.item b{flex:1}a.item em{font-style:normal;color:#2453e6;font-weight:700;font-size:14px}
+footer{max-width:780px;margin:0 auto;padding:0 16px 28px;text-align:center;color:#5d6779;font-size:13px}footer .rib{border-radius:6px;margin-bottom:8px;height:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="iatc-logo" viewBox="0 0 310 120"><g transform="translate(24 0) skewX(-12)"><path d="M14.5 10V110 M117.5 22.5H197.5 M157.5 35V110 M274.52 86.52A37.5 37.5 0 1 1 235.17 24.76" fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="2"/><path fill="currentColor" d="M34 110L73.57 10H98.57L138.14 110H111.26L86.07 46.34L60.88 110Z"/><path d="M238.93 23.61A37.5 37.5 0 0 1 274.52 33.48" fill="none" stroke="#FF6B1A" stroke-width="25"/><path d="M248 60L256.45 41.87" fill="none" stroke="#FF6B1A" stroke-width="7.5" stroke-linecap="round"/><circle fill="currentColor" cx="248" cy="60" r="7.5"/><path fill="#FF6B1A" d="M86.07 61L97.07 86H75.07Z"/></g></symbol></defs></svg><header><svg class="l" viewBox="0 0 310 120"><use href="#iatc-logo"/></svg><b>K3 NutriNest · Buổi 5 · <em>Tổ Trợ lý AI</em></b><div class="rib"><i></i><i></i><i></i><i></i></div></header><main style="--ac:#00D68F"><span class="tag">Bài 5</span><h1>KPI và Kế hoạch</h1><div class="note">Tạo 1 Google Sheet trống trước khi dán prompt. Đáp án: 2 Xanh, 2 Vàng, 2 Đỏ.</div><div class="go"><a href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a><a href="index.html">↑ Mục lục</a></div><div class="pbox"><div class="phead"><b>Prompt 7: KPI Quý 4 và kế hoạch tuần</b><button class="cp" data-t="p0">Copy</button></div><pre id="p0">BỐI CẢNH
+Mình là Trưởng phòng Vận hành của Trung tâm AI Công nghiệp 2 (IATC-2). Giả định hôm nay là thứ Hai 07/12/2026. Mình cần bảng KPI Quý 4 (01/10 – 31/12/2026) để họp Giám đốc ngày 11/12. Đến hết 06/12, thời gian của quý đã trôi qua 72,8% (67/92 ngày).
+Dữ liệu KPI (các cột cách nhau bằng dấu Tab):
+KPI	Loại	Mục tiêu Quý 4	Thực tế đến 06/12
+Doanh thu (đồng)	Cộng dồn	18.000.000.000	12.600.000.000
+Số học viên	Cộng dồn	9.000	6.900
+Hợp đồng doanh nghiệp mới	Cộng dồn	12	6
+Tỷ lệ hoàn thành khóa (%)	Mức	90	84
+Điểm hài lòng (thang 5)	Mức	4,5	4,3
+Tỷ lệ thu tiền đúng hạn (%)	Mức	95	78
+Cách đánh giá: Đạt % = Thực tế / Mục tiêu. KPI loại &quot;Cộng dồn&quot;: Xanh nếu Đạt % ≥ 72,8%; Vàng nếu từ 62,8% đến dưới 72,8%; Đỏ nếu dưới 62,8%. KPI loại &quot;Mức&quot;: Xanh nếu Đạt % ≥ 95%; Vàng nếu từ 85% đến dưới 95%; Đỏ nếu dưới 85%.
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Bạn là Tổ trưởng của Tổ trợ lý AI gồm bạn (Claude), ChatGPT và Gemini; ChatGPT và Gemini đã đăng nhập sẵn trên Chrome của mình. Mình chỉ làm việc với bạn; bạn tự chia việc, kiểm tra và báo cáo lại.
+
+ĐÓNG VAI
+Chuyên gia quản trị KPI và kế hoạch hành động: chỉ ra điều quan trọng nhất, không liệt kê dàn trải.
+
+YÊU CẦU (làm lần lượt)
+1. Mở Google Sheet trống mình đã tạo (hoặc tạo Sheet mới tên &quot;IATC2_KPI_Q4&quot;); nếu Sheet đã có dữ liệu thì dừng và hỏi mình, không ghi đè. Viết và chạy Apps Script (nhờ mình bấm cho phép nếu Google hỏi): nhập dữ liệu trên, tính cột Đạt % và cột Trạng thái bằng công thức, tô màu xanh/vàng/đỏ theo trạng thái. Không gõ số cứng ở cột tính.
+2. Cho mình xem kết quả: KPI nào Xanh, Vàng, Đỏ. Nêu nguyên nhân có thể của KPI Đỏ; nếu dữ liệu chưa đủ để kết luận thì ghi &quot;cần hỏi thêm&quot; thay vì đoán.
+3. Giao Gemini: gợi ý 3 giải pháp cho mỗi KPI Đỏ, ưu tiên làm được trong 2 tuần với 3 người.
+4. Giao ChatGPT: (a) tự tính lại Đạt % và trạng thái của 6 KPI từ dữ liệu, không xem kết quả của bạn; (b) đặt 3 nhắc việc cá nhân cho mình: thứ Ba 08/12 lúc 09:00 họp 15 phút rà soát KPI Đỏ; thứ Năm 10/12 lúc 16:00 gửi Giám đốc bảng KPI; thứ Sáu 11/12 lúc 08:30 xem lại trước giờ họp. Nếu ChatGPT không đặt được đúng giờ, bắt báo lại giờ thực tế; nếu không đặt được nhắc việc, đề xuất tạo sự kiện Google Calendar thay thế và hỏi mình.
+5. Chọn tối đa 3 hành động ưu tiên cho tuần này. Mỗi hành động ghi: việc cụ thể, vai trò phụ trách, hạn, cách đo kết quả.
+6. Soạn email &quot;Kế hoạch tuần – KPI Đỏ&quot; trong Gmail đang đăng nhập, người nhận là chính địa chỉ Gmail của mình, lưu ở Drafts để mình duyệt. KHÔNG gửi.
+
+KẾT QUẢ
+Báo cáo tối đa 1 trang gồm:
+(a) Bảng 6 KPI với Đạt % và trạng thái (kèm đường dẫn Sheet).
+(b) So khớp ChatGPT: Khớp hay Lệch.
+(c) Nguyên nhân KPI Đỏ và các giải pháp của Gemini mà bạn thấy khả thi.
+(d) 3 hành động ưu tiên.
+(e) 3 nhắc việc đã đặt, ghi giờ thực tế.
+(f) Việc mình cần duyệt.
+Quy tắc: không xóa hay sửa dữ liệu đã nhập; chỉ đưa số đã khớp; không gửi email khi chưa có &quot;gửi&quot; của mình; không nhập mật khẩu hay mã xác minh thay mình. Nếu bạn không điều khiển được trình duyệt để giao việc cho ChatGPT hoặc Gemini, hãy soạn sẵn từng prompt con cho mình dán, rồi chờ mình dán kết quả về để bạn tiếp tục; không bỏ dở cả việc.</pre></div><div class="pbox"><div class="phead"><b>Skill: KPI đèn giao thông</b><button class="cp" data-t="p1">Copy</button></div><pre id="p1">TÊN SKILL: kpi-den-giao-thong
+MÔ TẢ: Dùng khi mình nhờ &quot;lập bảng KPI&quot;, &quot;KPI nào đang đỏ&quot;, &quot;kế hoạch tuần cho KPI&quot;.
+
+CÁCH LÀM
+1. Hỏi mình: danh sách KPI, mục tiêu, thực tế, loại KPI (cộng dồn hay mức), tiến độ thời gian đã qua.
+2. Tính Đạt % bằng công thức. Xanh, vàng, đỏ theo quy tắc: cộng dồn so với tiến độ thời gian (vàng khi chậm tối đa 10 điểm %); mức so với mục tiêu (xanh từ 95%, vàng từ 85%).
+3. Với KPI đỏ: nêu nguyên nhân có thể, nếu thiếu dữ liệu thì ghi &quot;cần hỏi thêm&quot;; nhờ một AI khác gợi ý 3 giải pháp.
+4. Chọn tối đa 3 hành động ưu tiên: việc, vai trò phụ trách, hạn, cách đo kết quả.
+5. Nhờ một AI khác tính lại Đạt % để đối chiếu.
+6. Báo cáo 1 trang và soạn email kế hoạch tuần vào Drafts.
+
+QUY TẮC AN TOÀN
+- Không sửa dữ liệu gốc. Không gửi khi chưa có &quot;gửi&quot; của mình.
+- Chỉ đưa số đã đối chiếu khớp.
+- Tối đa 3 hành động: nhiều hơn là không ưu tiên.</pre></div></main><footer><div class="rib"><i></i><i></i><i></i><i></i></div>Trung tâm Đào tạo AI Công nghiệp IATC · Onward &amp; Upward · iatcvn.com</footer><div class="toast" id="t"></div><script>document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var tt=document.getElementById('t');function ok(){b.classList.add('done');b.textContent='ĐÃ COPY';tt.textContent='Đã copy. Mở Claude và dán vào.';tt.classList.add('show');setTimeout(function(){b.classList.remove('done');b.textContent='Copy';tt.classList.remove('show')},2500)}function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';a.style.fontSize='16px';document.body.appendChild(a);a.focus();a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old)}else old()})});</script></body></html>
