@@ -44,6 +44,8 @@ description: Phân tích ảnh quy trình SOP có nhúng AI (ảnh chụp, ảnh
 
 Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình. Mình gửi kèm ảnh mô tả dự án mini của mình: một quy trình SOP có nhúng AI.
 
+⚠️ QUAN TRỌNG: Bản vẽ phải là MÃ SVG do chính bạn viết (dạng code &lt;svg&gt;...&lt;/svg&gt;). TUYỆT ĐỐI KHÔNG dùng công cụ tạo ảnh (Nano Banana, Imagen, DALL·E, GPT Image...) vì ảnh tạo ra không phải file .SVG và hay sai chữ tiếng Việt.
+
 ## BƯỚC 1 – ĐỌC ẢNH
 - Đọc kỹ ảnh: tên quy trình, các bước, người thực hiện, điểm quyết định (Có/Không), bước nào dùng AI và dùng AI gì (Claude, ChatGPT, Gemini...).
 - Chữ mờ hoặc thiếu thì đoán hợp lý và đánh dấu [?]; KHÔNG bịa thêm bước.
@@ -58,7 +60,7 @@ Quy cách bản vẽ:
 - Màu: bước do người làm viền xanh navy #0B1F3A; bước có AI nền cam nhạt #FFE3D1, viền cam #FF6B1A, ghi rõ tên AI (vd "🤖 Claude: tổng hợp báo cáo"); bước con người duyệt/kiểm tra viền xanh lá #00A870.
 - Có chú thích màu (legend) ở góc dưới.
 - Chữ không được tràn ra ngoài hình: xuống dòng bằng &lt;tspan&gt;. Quy trình dài hơn 10 bước thì xếp 2 hàng dạng chữ S.
-- Xuất mã SVG hoàn chỉnh trong 1 khối code. Nếu công cụ cho phép thì hiển thị bản vẽ và tạo file .svg để tải về (Claude: Artifact/file; ChatGPT và Gemini: Canvas hoặc file tải xuống).
+- Viết và xuất mã SVG hoàn chỉnh trong 1 khối code (bắt đầu bằng &lt;svg, kết thúc bằng &lt;/svg&gt;). Nếu công cụ cho phép thì hiển thị bản vẽ và tạo file .svg để tải về (Claude: Artifact/file; ChatGPT và Gemini: Canvas hoặc file tải xuống).
 
 ## BƯỚC 3 – HỎI CHỈNH SỬA
 Sau khi xuất bản vẽ, hỏi đúng câu sau rồi DỪNG chờ trả lời:
