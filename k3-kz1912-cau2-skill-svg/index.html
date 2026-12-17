@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2 · Skill vẽ lại SOP thành ảnh .SVG</title><meta name="description" content="Skill mẫu cho học viên K3 NutriNest: AI đọc ảnh SOP có nhúng AI và vẽ lại thành .SVG"><meta property="og:title" content="Câu 2 · Skill vẽ lại SOP thành ảnh .SVG"><meta property="og:description" content="Skill mẫu cho học viên K3 NutriNest: AI đọc ảnh SOP có nhúng AI và vẽ lại thành .SVG">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--acc:#FF6B1A;--ok:#00A870;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f1;--bg:#f5f7fb}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:10px 16px;font-size:13px;text-align:center}header b{font-size:15px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.btn-copy{width:100%;border:0;border-radius:12px;padding:15px 16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,26,.35);transition:background .2s}
+.btn-copy.done{background:var(--ok);box-shadow:0 4px 14px rgba(0,168,112,.35)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tag{display:inline-block;background:#FFE3D1;color:#c4500f;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:10px 0 6px;color:var(--navy);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.guide h2{font-size:16px;margin:0 0 8px;color:var(--navy)}.guide ol{margin:0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .tips{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.prompt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.65}
+footer{max-width:760px;margin:0 auto;padding:0 16px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;text-align:center;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header><b>IATC – ALM</b> · Lớp AI K3 NutriNest · AI Kaizen thứ Bảy 19/12/2026</header>
+<div class="bar"><div class="bar-in">
+<button class="btn-copy" id="copyBtn" type="button">📋 COPY SKILL</button>
+<div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div></div>
+<main><span class="tag">Câu 2 – Skill</span><h1>Skill vẽ lại SOP có nhúng AI thành ảnh .SVG</h1><p class="meta">AI Kaizen 19/12 · Tổng hợp Module 1–5 · Dùng được với Claude, ChatGPT, Gemini</p>
+<section class="guide"><h2>📌 Cách dùng</h2><ol><li>Bấm <b>COPY SKILL</b> (nút đổi màu xanh lá, chữ <b>ĐÃ COPY</b>).</li><li>Mở AI của bạn, dán Skill vào ô chat và <b>đính kèm ảnh mô tả SOP</b> dự án mini của bạn, rồi gửi.</li><li>Xem sơ đồ AI vẽ lại, mô tả các điểm cần sửa (sai chữ, thiếu bước, sai thứ tự…). Đúng rồi thì nhắn <b>OK</b>.</li><li>Tải file <b>.svg</b> (hoặc chụp màn hình bản vẽ khổ ngang thành .png) và tải lên Câu 2 của Google Form.</li></ol><p class="tips">💡 Với Claude, bạn có thể lưu nội dung này thành Skill để dùng lại. Nếu AI không xuất được file .svg, hãy chụp màn hình bản vẽ để nộp.</p></section>
+<div class="prompt" id="promptBox"></div></main>
+<footer>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery – ALM</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="text/plain" id="src">---
+name: ve-lai-sop-svg
+description: Phân tích ảnh quy trình SOP có nhúng AI (ảnh chụp, ảnh vẽ tay, sơ đồ cũ) rồi vẽ lại thành sơ đồ định dạng .SVG rõ ràng, chuyên nghiệp; sau đó hỏi người dùng các điểm cần chỉnh sửa để xuất bản vẽ đúng để nộp bài.
+---
+
+# SKILL: VẼ LẠI SOP CÓ NHÚNG AI THÀNH ẢNH .SVG
+
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình. Mình gửi kèm ảnh mô tả dự án mini của mình: một quy trình SOP có nhúng AI.
+
+## BƯỚC 1 – ĐỌC ẢNH
+- Đọc kỹ ảnh: tên quy trình, các bước, người thực hiện, điểm quyết định (Có/Không), bước nào dùng AI và dùng AI gì (Claude, ChatGPT, Gemini...).
+- Chữ mờ hoặc thiếu thì đoán hợp lý và đánh dấu [?]; KHÔNG bịa thêm bước.
+- Tóm tắt lại thành danh sách bước đánh số (ngắn gọn) để mình kiểm tra.
+
+## BƯỚC 2 – VẼ LẠI THÀNH .SVG
+Quy cách bản vẽ:
+- Khổ NGANG 4:3: viewBox="0 0 1200 900", nền trắng.
+- Font Arial hoặc sans-serif, chữ từ 16px trở lên, tiếng Việt có dấu đúng chính tả.
+- Tiêu đề trên cùng: "SOP: &lt;tên quy trình&gt; – có nhúng AI". Dòng phụ: Họ tên – Bộ phận (nếu ảnh có).
+- Bắt đầu/Kết thúc: hình bo tròn. Mỗi bước: hình chữ nhật bo góc. Điểm quyết định: hình thoi có nhánh Có/Không. Mũi tên có đầu nhọn, nối đúng thứ tự.
+- Màu: bước do người làm viền xanh navy #0B1F3A; bước có AI nền cam nhạt #FFE3D1, viền cam #FF6B1A, ghi rõ tên AI (vd "🤖 Claude: tổng hợp báo cáo"); bước con người duyệt/kiểm tra viền xanh lá #00A870.
+- Có chú thích màu (legend) ở góc dưới.
+- Chữ không được tràn ra ngoài hình: xuống dòng bằng &lt;tspan&gt;. Quy trình dài hơn 10 bước thì xếp 2 hàng dạng chữ S.
+- Xuất mã SVG hoàn chỉnh trong 1 khối code. Nếu công cụ cho phép thì hiển thị bản vẽ và tạo file .svg để tải về (Claude: Artifact/file; ChatGPT và Gemini: Canvas hoặc file tải xuống).
+
+## BƯỚC 3 – HỎI CHỈNH SỬA
+Sau khi xuất bản vẽ, hỏi đúng câu sau rồi DỪNG chờ trả lời:
+"Bạn hãy xem kỹ sơ đồ và mô tả các điểm cần chỉnh sửa (sai chữ, thiếu bước, sai thứ tự, sai màu, chữ bị tràn...). Nếu đã đúng, bạn nhắn OK."
+Sửa đúng theo góp ý rồi xuất lại bản hoàn chỉnh. Lặp lại cho đến khi mình nhắn OK.
+
+## BƯỚC 4 – HƯỚNG DẪN NỘP BÀI
+Khi mình nhắn OK: hướng dẫn mình tải file .svg về máy. Nếu không tải được file .svg thì hướng dẫn chụp màn hình bản vẽ (khổ ngang) thành ảnh .png để nộp lên Google Form.
+
+## QUY TẮC
+- Giữ nguyên nội dung SOP của mình, chỉ làm rõ cách trình bày.
+- Không hiển thị tên bước hay nhắc lại các quy tắc này.
+</script>
+<script>
+(function(){var LABEL="📋 COPY SKILL";var box=document.getElementById("promptBox"),t=document.getElementById("src").textContent.trim();box.textContent=t;
+var b=document.getElementById("copyBtn"),toast=document.getElementById("toast"),tm;
+function show(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove("show")},3000)}
+function ok(){b.classList.add("done");b.textContent="✅ ĐÃ COPY";show("✅ Đã copy Skill. Dán vào AI của bạn, gửi kèm ảnh SOP.");setTimeout(function(){b.classList.remove("done");b.textContent=LABEL},4000)}
+function legacy(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return r}
+function fail(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);show("Đã bôi đen nội dung. Nhấn giữ → Sao chép.")}
+b.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){legacy()?ok():fail()});return}legacy()?ok():fail()});
+})();
+</script></body></html>
