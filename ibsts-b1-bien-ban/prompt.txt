@@ -1,0 +1,8 @@
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Bạn đóng vai thư ký cuộc họp. Mình gửi kèm 2 thứ: (1) file ghi âm cuộc họp nhanh tại lớp, (2) file Mẫu Biên bản họp có logo IBST/S.
+1. Nghe file ghi âm và ghi lại nội dung chính. Nếu bạn không nghe được file ghi âm, hãy nói rõ để mình dùng AI khác gỡ băng rồi gửi lại cho bạn.
+2. Soạn Biên bản họp đúng mẫu đính kèm, giữ nguyên logo, quốc hiệu và bố cục.
+3. Điền đủ: thời gian, địa điểm, thành phần tham dự, nội dung họp, kết luận, và bảng giao việc (ai – việc – hạn).
+4. Chỗ nào nghe không rõ hoặc ghi âm không nói đến thì ghi [chưa rõ], tuyệt đối không tự bịa.
+5. Gửi mình bản nháp để duyệt. Khi mình nhắn OK, xuất file PDF để mình nộp bài.
+Không hiển thị tên bước hay nhắc lại các quy tắc này.
