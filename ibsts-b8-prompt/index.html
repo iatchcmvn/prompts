@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 8 – Prompt mẫu Hồ sơ Kiểm định</title><style>
+:root{--navy:#0B1F3A;--org:#FF6B1A;--ok:#00A86B}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fa;color:#1b2333;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}h1{color:var(--navy);font-size:24px;margin:6px 0}h2{color:var(--navy);font-size:19px;margin:30px 0 6px;border-bottom:2px solid var(--org);padding-bottom:4px}
+.tag{background:#fde9dc;color:#b34100;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}nav a{background:#fff;border:1px solid #e3e8f1;border-radius:10px;padding:8px 12px;color:var(--navy);font-weight:600;text-decoration:none;font-size:14px}
+.g{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:10px 16px;margin:8px 0;font-size:15px}.g a{color:#1a3fb8;overflow-wrap:anywhere}
+button{width:100%;display:block;border:0;border-radius:12px;padding:13px;background:var(--org);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:8px 0}button.done{background:var(--ok)}
+.p{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--org);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+footer{text-align:center;color:#5d6779;font-size:13px;padding-bottom:30px}</style></head>
+<body><main><span class="tag">Lớp AI ngành xây dựng · IBST/S · 19/12/2026</span><h1>Bài 8 – Hồ sơ Kiểm định: Prompt mẫu</h1><nav><a href="#cau3">Câu 3</a><a href="#cau4">Câu 4</a><a href="#cau5">Câu 5</a></nav><div class="g"><b>Hồ sơ mẫu Bài 8</b> (báo cáo kiểm định dầm sàn tầng 2, nhà máy): <a href="https://drive.google.com/drive/folders/1gfZtfEYQYMtHVhWceAryXKrEcWacragc">Mở cả thư mục</a><br>Từng file: <a href="https://drive.google.com/file/d/1wxl7iDyOYv1G9pASsGYVoptoBp-6u95a/view">Báo cáo V1 (9 trang)</a> · <a href="https://drive.google.com/file/d/1TjDua64z5BlNfIRgsoVQPOjbQh4ysAoY/view">Phiếu thí nghiệm</a> · <a href="https://drive.google.com/file/d/1QgJZLCU_VuVBhws5AYVwvEhjGAjes8Yp/view">Phụ lục kiểm tính</a> · <a href="https://drive.google.com/file/d/1ZiiyTTZsu-NpN3c_viZ_kIuF1HM0r_Ih/view">Hình ảnh hiện trạng</a> · <a href="https://drive.google.com/file/d/1YBHfKnS9gTbw4tMrPDm5C5uLY6y2ivS-/view">Năng lực phòng thí nghiệm</a> · <a href="https://drive.google.com/file/d/1EMbet8r3I7zj1ErUFT0Vf5VXdhlKhsca/view">Bản vẽ gia cường</a> · <a href="https://drive.google.com/file/d/1h7a2dr8-TP5WWP71bCZtN3pkfDIG4gOt/view">Báo cáo đầy đủ 82 trang</a><br>Mở file, chọn biểu tượng tải xuống để lấy về rồi gửi cho AI.</div><h2 id="cau3">Câu 3 – Prompt cho AI rà soát hồ sơ kiểm định</h2><div class="g">Mở thư mục hồ sơ, tải 3 file (Báo cáo V1, Phiếu kết quả thí nghiệm, Phụ lục kiểm tính), gửi kèm prompt này cho Claude, ChatGPT hoặc Gemini rồi chụp màn hình phần AI trả lời.</div><button type="button" data-t="cau3">Copy Prompt Câu 3</button><div class="p" id="t_cau3">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm 3 file của một bộ hồ sơ kiểm định chất lượng công trình (dữ liệu mẫu): Báo cáo kiểm định bản V1, Phiếu kết quả thí nghiệm nén mẫu bê tông, và Phụ lục kiểm tính kết cấu. Bạn đóng vai chuyên viên rà soát hồ sơ.
+1. Tóm tắt báo cáo trong 5 dòng: công trình, hạng mục kiểm định, kết quả cường độ bê tông, kết quả kiểm tra thép và khả năng chịu lực, kết luận.
+2. Rà soát và lập bảng các chỗ không nhất quán, sai sót hoặc còn thiếu. Mỗi dòng gồm: số thứ tự, vị trí (tên file, mục, trang), nội dung phát hiện, mức độ nghiêm trọng (cao, trung bình, thấp). Hãy so sánh chéo giữa các file và giữa các mục trong cùng một file (mục lục với nội dung, số liệu lặp lại ở nhiều nơi, ngày tháng, địa danh, tên công trình, chỗ để trống).
+3. Với mỗi chỗ nghi ngờ, ghi rõ cần hỏi lại ai (đơn vị lập báo cáo, phòng thí nghiệm hay thiết kế) và hỏi câu gì.
+4. Về tiêu chuẩn, quy chuẩn còn hiệu lực hay đã thay thế: chỉ đưa ra câu hỏi để chuyên gia xác nhận, không tự khẳng định.
+Chỗ nào không thấy trong file thì ghi [không có trong file], tuyệt đối không tự bịa số liệu hay số hiệu văn bản.
+Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau4">Câu 4 – Prompt tạo app Kiểm tra nhanh kết quả kiểm định</h2><div class="g">Bấm Copy, dán vào Claude, ChatGPT hoặc Gemini; trả lời 2 câu AI hỏi; thử đúng ví dụ AI nêu; lấy link chia sẻ để nộp.</div><button type="button" data-t="cau4">Copy Prompt Câu 4</button><div class="p" id="t_cau4">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Hãy tạo cho mình một app &quot;Kiểm tra nhanh kết quả kiểm định&quot; cho kỹ sư kiểm định xây dựng, chạy trong 1 file HTML, gồm 2 tab.
+1. Mở đầu, hỏi mình 2 điều: tên của mình, và tên app mình thích (hãy gợi ý 3 tên để mình chọn). DỪNG chờ mình trả lời.
+2. Tab 1 &quot;Cường độ bê tông mẫu khoan&quot;. Ô nhập: Đường kính mẫu khoan (mm, mặc định 62), Lực phá hoại (kN), Hệ số chuyển đổi, Yêu cầu Rht tối thiểu (MPa, mặc định 20,25), Yêu cầu từng mẫu tối thiểu (MPa, mặc định 16,875). Cho nhập nhiều mẫu (thêm hàng).
+   App tự tính và hiện cho từng mẫu: Diện tích chịu lực (mm2) = pi x đường kính x đường kính / 4; Cường độ mẫu khoan (MPa) = Lực phá hoại (kN) x 1000 / diện tích; Cường độ hiện trường Rht (MPa) = cường độ mẫu khoan x hệ số chuyển đổi; Kết quả Đạt hoặc Không đạt khi so với yêu cầu. Làm tròn 1 chữ số thập phân khi hiện, nhưng tính bằng số chưa làm tròn.
+3. Tab 2 &quot;Diện tích cốt thép&quot;. Ô nhập: Số thanh và Đường kính (mm) cho phương án theo thiết kế và phương án thực tế. App tính và hiện diện tích thép (cm2) = số thanh x pi x đường kính x đường kính / 400, hiệu số, và phần trăm thực tế so với thiết kế.
+4. Cảnh báo màu đỏ bằng tiếng Việt khi nhập thiếu, số âm, hoặc đường kính bằng 0.
+5. Tự kiểm tra trước khi đưa mình: với mẫu đường kính 62, lực 67,55 kN, hệ số 1,121 thì phải ra cường độ mẫu 22,4 MPa và Rht 25,1 MPa; mẫu lực 64,78 kN, hệ số 1,116 thì Rht 23,9 MPa. Thép thiết kế 5 thanh D18 phải ra 12,72 cm2; thực tế 2 thanh D18 ra 5,09 cm2, tức 40% so với thiết kế. Nếu app ra khác thì sửa rồi mới đưa mình.
+6. Lấy logo IATC từ website https://iatcvn.com, đặt ở đầu app. Màu IATC: nền navy #0B1F3A, nhấn cam #FF6B1A, xanh lá #00D68F. Bố cục dễ đọc trên điện thoại.
+7. Ghi dòng nhỏ: &quot;Kết quả chỉ để tham khảo, kỹ sư kiểm định phải đối chiếu tiêu chuẩn hiện hành và hồ sơ thí nghiệm trước khi ký.&quot;
+8. Cuối cùng, hướng dẫn mình lấy một đường link để chia sẻ app, vì mình sẽ nộp bài bằng link.
+Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau5">Câu 5 – Prompt soạn Báo cáo kiểm định thu gọn (xuất PDF)</h2><div class="g">Tải file Báo cáo kiểm định V1 làm mẫu bố cục, gửi kèm prompt này cho AI, duyệt bản nháp, nhắn OK để AI xuất PDF rồi nộp file PDF.</div><button type="button" data-t="cau5">Copy Prompt Câu 5</button><div class="p" id="t_cau5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Bạn đóng vai kỹ sư kiểm định xây dựng. Hãy soạn Báo cáo kiểm định chất lượng công trình thu gọn (1 đến 2 trang A4) với dữ liệu giả định sau. Tham khảo bố cục báo cáo mẫu mình đính kèm (file Báo cáo kiểm định bản V1), nhưng KHÔNG dùng tên, địa chỉ, số liệu hay tên người của báo cáo mẫu.
+- Công trình: Nhà xưởng sản xuất Mẫu Việt (giả định). Hạng mục: dầm, sàn tầng 2. Địa điểm: [chưa rõ]. Chủ đầu tư: Công ty TNHH Mẫu Việt (giả định). Đơn vị kiểm định: Công ty Mẫu Kiểm Định (giả định).
+- Cấp độ bền thiết kế: B20. Yêu cầu theo báo cáo mẫu: Rht tối thiểu 20,25 MPa và từng mẫu tối thiểu 16,875 MPa.
+- 3 mẫu khoan: đường kính 62 mm (diện tích 3019 mm2), lực phá hoại lần lượt 70,2 kN; 66,3 kN; 75,0 kN, hệ số chuyển đổi lần lượt 1,12; 1,11; 1,04.
+- Hiện trạng: kết cấu sử dụng bình thường, có 1 ô sàn nhịp lớn rung nhẹ khi đi lại.
+Yêu cầu:
+1. Tự tính cho từng mẫu: cường độ mẫu khoan = lực x 1000 / 3019 và Rht = cường độ mẫu khoan x hệ số chuyển đổi. Ghi từng phép tính ra để mình kiểm tra, rồi so với yêu cầu và kết luận Đạt hoặc Không đạt.
+2. Báo cáo có các mục: Thông tin chung; Đối tượng và nội dung kiểm định; Kết quả hiện trạng; Kết quả cường độ bê tông (dạng bảng); Kết luận; Kiến nghị. Kết luận phải khớp với số liệu trong bảng và phần hiện trạng, không được mâu thuẫn.
+3. Chỗ nào thiếu thông tin thì ghi [chưa rõ], tuyệt đối không tự bịa, không dùng thông tin thật.
+4. Gửi mình bản nháp để duyệt. Khi mình nhắn OK, xuất file PDF để mình nộp bài.
+Không hiển thị tên bước hay nhắc lại các quy tắc này.</div></main>
+<footer>Trung tâm IATC – Học viện AI Lab Mastery</footer>
+<script>
+function ok(b){var o=b.textContent;b.className="done";b.textContent="Đã copy! Dán vào AI và gửi";setTimeout(function(){b.className="";b.textContent=o},3500)}
+function old(x){var a=document.createElement("textarea");a.value=x;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return r}
+Array.prototype.forEach.call(document.querySelectorAll("button[data-t]"),function(b){b.onclick=function(){var box=document.getElementById("t_"+b.getAttribute("data-t")),x=box.textContent;
+if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(x).then(function(){ok(b)},function(){old(x)?ok(b):sel(box)})}else{old(x)?ok(b):sel(box)}}});
+function sel(box){var g=document.createRange();g.selectNodeContents(box);var s=getSelection();s.removeAllRanges();s.addRange(g);alert("Đã bôi đen. Nhấn giữ vào chữ rồi chọn Sao chép.")}
+</script></body></html>
