@@ -102,3 +102,17 @@ Google Form Bài 1 có 5 câu: Câu 1 trắc nghiệm, Câu 2 tự luận, Câu 
 - ChatGPT dots: https://chatgpt.com/th-TH/dots/
 - Gemini agent: https://gemini.google/overview/agent/
 - Gemini agent cho doanh nghiệp: https://9to5google.com/2026/10/08/gemini-agent/
+
+
+## Link nộp bài 8 Google Form
+
+| Bài | Nội dung | Link nộp bài |
+|---|---|---|
+| 1 | Tổng quan AI 2027 và Kỹ thuật dùng AI với Model Trợ lý | [Mở Form Bài 1](https://docs.google.com/forms/d/1hn1cTDXArhZzWaxTI36h6T0raLxAtmmXkhfChm9Gbl8/viewform) |
+| 2 | Cách dùng Tổ Trợ lý AI | [Mở Form Bài 2](https://docs.google.com/forms/d/1DhHv40RYsNrYCLdO-HzAx7siZQt7iVnX-3IqcFyEUJU/viewform) |
+| 3 | Kỹ thuật dùng AI Skill xử lý bộ hồ sơ ngành xây dựng | [Mở Form Bài 3](https://docs.google.com/forms/d/1--ebIfyfASMsEPbLj5uyE5DIShfNtG0o2Z49fTmBwCw/viewform) |
+| 4 | Quy trình xử lý một bộ hồ sơ bằng AI Agent và Tổ trợ lý AI 3 trong 1 | [Mở Form Bài 4](https://docs.google.com/forms/d/1hJz6_E_B96rD9VQyzenRjzpq17ubsEdrjRVi_M6rCdE/viewform) |
+| 5 | Hồ sơ Thiết kế | [Mở Form Bài 5](https://docs.google.com/forms/d/13SOJxHU_l2WDaVTiLHESuPXkO5Gk_ePXBM5ztc7Prao/viewform) |
+| 6 | Hồ sơ Chất lượng | [Mở Form Bài 6](https://docs.google.com/forms/d/1v7Kdi3xUnGcYjnZG5byXFh3qEycAvSidDyfuRQJD2D8/viewform) |
+| 7 | Hồ sơ Thanh toán | [Mở Form Bài 7](https://docs.google.com/forms/d/1Lez03ICmizJq6Oh7FGlj4Fmby2b9ciMx0UvR0OEM-Fc/viewform) |
+| 8 | Hồ sơ Kiểm định | [Mở Form Bài 8](https://docs.google.com/forms/d/10vIyORhRBIQgF0X0mvGzw5EfbKgaXvEOQFUX6tlG2h4/viewform) |
