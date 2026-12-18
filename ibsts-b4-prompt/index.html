@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 4 – Prompt mẫu Quy trình xử lý bộ hồ sơ bằng AI Agent</title><style>
+:root{--navy:#0B1F3A;--org:#FF6B1A;--ok:#00A86B}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fa;color:#1b2333;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}h1{color:var(--navy);font-size:24px;margin:6px 0}h2{color:var(--navy);font-size:19px;margin:30px 0 6px;border-bottom:2px solid var(--org);padding-bottom:4px}
+.tag{background:#fde9dc;color:#b34100;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}nav a{background:#fff;border:1px solid #e3e8f1;border-radius:10px;padding:8px 12px;color:var(--navy);font-weight:600;text-decoration:none;font-size:14px}
+.g{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:10px 16px;margin:8px 0;font-size:15px}.g a{color:#1a3fb8;overflow-wrap:anywhere}
+button{width:100%;display:block;border:0;border-radius:12px;padding:13px;background:var(--org);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:8px 0}button.done{background:var(--ok)}
+.p{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--org);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+footer{text-align:center;color:#5d6779;font-size:13px;padding-bottom:30px}</style></head>
+<body><main><span class="tag">Lớp AI ngành xây dựng · IBST/S · 19/12/2026</span><h1>Bài 4 – Quy trình xử lý bộ hồ sơ: Prompt mẫu</h1><nav><a href="#cau3">Câu 3</a><a href="#cau4">Câu 4</a><a href="#cau5">Câu 5</a></nav><div class="g"><b>Tài liệu Bài 4</b>: <a href="https://iatchcmvn.github.io/prompts/ibsts-b4-giao-trinh/">Giáo trình Bài 4</a> · <a href="https://ibsts.vn/">Website IBST/S</a></div><h2 id="cau3">Câu 3 – Prompt vẽ quy trình 5 bước xử lý một bộ hồ sơ</h2><div class="g">Dán vào Claude, trả lời các câu AI hỏi, duyệt 5 bước rồi nhắn OK để AI vẽ sơ đồ. Chụp màn hình sơ đồ để nộp.</div><button type="button" data-t="cau3">Copy Prompt Câu 3</button><div class="p" id="t_cau3">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình muốn vẽ quy trình xử lý một bộ hồ sơ trong công việc của mình thành sơ đồ đúng 5 bước chính.
+1. Hỏi mình lần lượt: (a) bộ hồ sơ nào (loại hồ sơ đầu tiên trong Top 4 của mình); (b) hiện nay mình xử lý bộ hồ sơ này qua những việc nào, theo thứ tự nào, ai làm, dùng công cụ gì; (c) khâu nào hay chậm hoặc hay sai sót. DỪNG chờ mình trả lời từng câu.
+2. Gom lại thành đúng 5 bước chính (không hơn không kém), mỗi bước có tên ngắn và một dòng mô tả: ai làm, đầu vào, đầu ra. Gửi mình xem, DỪNG chờ mình nhắn OK hoặc góp ý.
+3. Khi mình nhắn OK, vẽ thành sơ đồ quy trình: 5 hộp nối nhau bằng mũi tên theo thứ tự, đánh số 1 đến 5, tên bước rõ ràng, chữ tiếng Việt có dấu đúng, không tràn khung, màu nhã nhặn, có tiêu đề ghi tên bộ hồ sơ. Hiển thị sơ đồ ngay trong cuộc trò chuyện (ví dụ bằng Artifact) để mình chụp màn hình.
+Không bịa bước mình không làm. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau4">Câu 4 – Prompt đề xuất quy trình có AI ở 3 cấp độ và xuất file PDF</h2><div class="g">Dán vào Claude (gửi kèm quy trình 5 bước của bạn), duyệt đề xuất rồi nhắn OK để AI xuất file PDF mô tả. Nộp file PDF.</div><button type="button" data-t="cau4">Copy Prompt Câu 4</button><div class="p" id="t_cau4">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm quy trình 5 bước xử lý bộ hồ sơ của mình (ảnh sơ đồ ở Câu 3 hoặc mô tả bằng chữ). Hãy giúp mình tạo quy trình mới có AI hỗ trợ ở 3 cấp độ.
+Ba cấp độ: ÍT = AI chỉ hỗ trợ vài bước đơn giản (tóm tắt, soát lỗi, soạn nháp), người làm là chính; TRUNG BÌNH = AI làm nháp phần lớn các bước, người duyệt từng bước; NHIỀU = Tổ trợ lý AI 3 trong 1 (Claude, ChatGPT, Gemini) làm gần hết, hồ sơ lưu trên Google Drive để cả ba cùng đọc, người chỉ giao việc và duyệt kết quả cuối.
+1. Với mỗi cấp độ, đi qua đủ 5 bước của mình và nêu: AI làm gì, AI nào làm (Claude, ChatGPT hay Gemini), người làm gì và duyệt ở đâu, đầu vào, đầu ra, rủi ro cần kiểm tra.
+2. Gợi ý nên chọn cấp độ nào cho loại hồ sơ này, theo mức độ quan trọng và độ nhạy cảm của hồ sơ.
+3. Hỏi mình cần sửa gì, DỪNG chờ mình nhắn OK.
+4. Khi mình nhắn OK, xuất file PDF khổ A4 mô tả chi tiết: tiêu đề, bảng 5 bước x 3 cấp độ, giải thích từng cấp độ, lưu ý an toàn. Mô tả đủ rõ để một AI khác chỉ cần đọc PDF là vẽ được sơ đồ. Chữ tiếng Việt có dấu đúng, không tràn lề. Cho mình đường tải file PDF.
+Không bịa chức năng AI không có. Không đưa dữ liệu bí mật của khách hàng vào. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau5">Câu 5 – Prompt giao ChatGPT vẽ sơ đồ quy trình, xuất PNG và SVG</h2><div class="g">Dán vào Claude Pro, gửi kèm file PDF Câu 4. Claude giao ChatGPT vẽ, kiểm tra, rồi đưa bạn 2 file PNG và SVG để nộp.</div><button type="button" data-t="cau5">Copy Prompt Câu 5</button><div class="p" id="t_cau5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm file PDF mô tả quy trình có AI ở 3 cấp độ (Câu 4). Hãy làm Tổ trưởng: giao ChatGPT vẽ sơ đồ theo mô tả trong PDF, còn bạn kiểm tra kết quả.
+1. Đọc PDF rồi soạn một lệnh vẽ rõ ràng cho ChatGPT: một sơ đồ gồm 3 làn ngang (ÍT, TRUNG BÌNH, NHIỀU), mỗi làn có 5 bước nối nhau bằng mũi tên; bước do AI làm khác màu với bước do người làm, có chú giải; chữ tiếng Việt có dấu đúng, không tràn khung; đúng nội dung PDF, không thêm bớt.
+2. Mở ChatGPT trên trình duyệt (mình đã đăng nhập sẵn), gửi file PDF và lệnh trên. Yêu cầu ChatGPT xuất 2 file của cùng một sơ đồ: ảnh PNG và ảnh SVG. Nếu không xuất trực tiếp được thì viết mã SVG rồi dùng Python chuyển sang PNG.
+3. Kiểm tra: đủ 3 làn x 5 bước, chữ đúng và đọc rõ. Nếu sai thì yêu cầu ChatGPT sửa, tối đa 2 lần.
+4. Tải 2 file về và đưa mình xem trước khi nộp.
+Nếu ChatGPT hay trang web yêu cầu đăng nhập, mật khẩu hoặc thanh toán thì dừng lại báo mình, không tự nhập. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div></main>
+<footer>Trung tâm IATC – Học viện AI Lab Mastery</footer>
+<script>
+function ok(b){var o=b.textContent;b.className="done";b.textContent="Đã copy! Dán vào AI và gửi";setTimeout(function(){b.className="";b.textContent=o},3500)}
+function old(x){var a=document.createElement("textarea");a.value=x;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return r}
+Array.prototype.forEach.call(document.querySelectorAll("button[data-t]"),function(b){b.onclick=function(){var box=document.getElementById("t_"+b.getAttribute("data-t")),x=box.textContent;
+if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(x).then(function(){ok(b)},function(){old(x)?ok(b):sel(box)})}else{old(x)?ok(b):sel(box)}}});
+function sel(box){var g=document.createRange();g.selectNodeContents(box);var s=getSelection();s.removeAllRanges();s.addRange(g);alert("Đã bôi đen. Nhấn giữ vào chữ rồi chọn Sao chép.")}
+</script></body></html>
