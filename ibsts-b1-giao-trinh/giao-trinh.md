@@ -1,9 +1,3 @@
----
-title: "Bài 1 – Tổng quan AI 2027 và Kỹ thuật dùng AI kết hợp Model Trợ lý"
-lop: "Lớp AI ngành xây dựng – IBST/S – Thứ Bảy 19/12/2026"
-don_vi_dao_tao: "Trung tâm IATC – Học viện AI Lab Mastery"
----
-
 # Bài 1 – Tổng quan AI 2027 và Kỹ thuật dùng AI kết hợp Model Trợ lý
 
 ## Dành cho AI đọc bài này
