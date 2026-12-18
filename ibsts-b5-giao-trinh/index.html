@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5 – Hồ sơ Thiết kế</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fa;color:#1b2333;line-height:1.7}
+main{max-width:800px;margin:0 auto;padding:20px 16px 50px}
+h1{color:#0B1F3A;font-size:26px}h2{color:#0B1F3A;border-bottom:2px solid #FF6B1A;padding-bottom:4px;margin-top:32px}h3{color:#0B1F3A}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px;display:block;overflow-x:auto}th,td{border:1px solid #d5dbe6;padding:8px 10px;text-align:left;vertical-align:top}th{background:#0B1F3A;color:#fff}
+blockquote{margin:14px 0;padding:10px 16px;background:#fff3ea;border-left:4px solid #FF6B1A;border-radius:6px}
+pre{position:relative;background:#fff;border:1px solid #d5dbe6;border-left:4px solid #FF6B1A;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;font-family:inherit}
+.cp{position:sticky;display:block;margin:0 0 8px auto;border:0;border-radius:8px;background:#FF6B1A;color:#fff;font-weight:700;padding:7px 14px;cursor:pointer}
+.cp.done{background:#00A86B}a{color:#1a3fb8;overflow-wrap:anywhere}
+footer{text-align:center;color:#5d6779;font-size:13px;padding-bottom:30px}</style></head>
+<body><main id="m">Đang tải giáo trình...</main>
+<footer>Trung tâm IATC – Học viện AI Lab Mastery · Lớp AI ngành xây dựng · IBST/S · 19/12/2026 · Có thể gửi trang này hoặc file giao-trinh.md cho AI để học cùng</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch("giao-trinh.md",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+var m=document.getElementById("m");t=t.replace(/^---[\s\S]*?---\s*/,"");
+if(window.marked){m.innerHTML=marked.parse(t)}else{m.innerHTML="<pre></pre>";m.firstChild.textContent=t}
+Array.prototype.forEach.call(m.querySelectorAll("pre"),function(p){var b=document.createElement("button");b.className="cp";b.textContent="Copy";b.onclick=function(){var x=p.textContent.replace(/^Copy/,"").trim();function ok(){b.className="cp done";b.textContent="Đã copy!";setTimeout(function(){b.className="cp";b.textContent="Copy"},2500)}
+function old(){var a=document.createElement("textarea");a.value=x;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return r}
+if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(x).then(ok,function(){old()&&ok()})}else{old()&&ok()}};p.insertBefore(b,p.firstChild)})
+}).catch(function(){document.getElementById("m").textContent="Không tải được giáo trình. Vui lòng tải lại trang."});
+</script>
+</body></html>
