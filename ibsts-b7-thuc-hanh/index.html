@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBST-S • Bài 7: Dùng AI xử lý bộ Hồ sơ Thanh toán (Claude Pro)</title>
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dark: #0F172A;
+    --teal: #0F766E;
+    --teal-bg: #F0FDFA;
+    --teal-border: #99F6E4;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #1E293B;
+    --muted: #64748B;
+    --base-font: 15.5px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--base-font);
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+  }
+  body.presenter-mode { --base-font: 18px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .brand-pill {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .progress-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    border-color: rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .btn-ghost.active { background: var(--teal); border-color: #5EEAD4; }
+  .btn-primary { background: var(--navy); color: #FFFFFF; }
+  .btn-primary:hover { background: #172E4D; }
+  .btn-teal { background: var(--teal); color: #FFFFFF; }
+  .btn-teal:hover { background: #0D5F59; }
+  .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { background: #F8FAFC; border-color: var(--navy); }
+  .btn-amber { background: #D97706; color: #FFFFFF; }
+  .btn-amber:hover { background: #B45309; }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 295px 1fr;
+    min-height: calc(100vh - 54px);
+  }
+  body.presenter-mode .shell { grid-template-columns: 1fr; }
+  body.presenter-mode .sidebar { display: none; }
+  .sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    position: sticky;
+    top: 54px;
+    height: calc(100vh - 54px);
+    overflow-y: auto;
+  }
+  .nav-section {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 8px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 4px;
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+  .nav-item:hover { background: #F1F5F9; }
+  .nav-item.active {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .nav-code {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #E2E8F0;
+    color: var(--navy-dark);
+    margin-top: 2px;
+  }
+  .nav-item.active .nav-code { background: var(--navy); color: #FFFFFF; }
+  .nav-done {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: #059669;
+    font-weight: 700;
+  }
+
+  .main {
+    padding: 22px 28px 48px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  body.presenter-mode .main { max-width: 1240px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 60%, #0F766E 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { margin: 4px 0 8px; font-size: 1.65rem; line-height: 1.25; }
+  .hero p { margin: 0; opacity: 0.92; max-width: 820px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .kpi.teal { border-top-color: var(--teal); }
+  .kpi.amber { border-top-color: #D97706; }
+  .kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); margin: 3px 0; }
+  .kpi-sub { font-size: 0.85rem; color: var(--muted); }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .task-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border-color: var(--navy);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #E2E8F0;
+    color: var(--navy-dark);
+  }
+  .badge-navy { background: var(--navy); color: #FFFFFF; }
+  .badge-teal { background: #CCFBF1; color: var(--teal); border: 1px solid var(--teal-border); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+    border-left: 4px solid var(--teal);
+    padding-left: 10px;
+    margin: 0 0 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin: 8px 0;
+  }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 10px;
+    text-align: left;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0F172A;
+  }
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 16px;
+    margin: 10px 0;
+    background: #F8FAFC;
+  }
+  .box-info { background: var(--teal-bg); border-color: var(--teal-border); border-left: 5px solid var(--teal); }
+  .box-warn { background: var(--amber-bg); border-color: var(--amber-border); border-left: 5px solid #D97706; }
+  .box-danger { background: var(--red-bg); border-color: var(--red-border); border-left: 5px solid #DC2626; }
+  .box-title { font-weight: 800; margin-bottom: 5px; color: var(--navy-dark); }
+
+  .detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .time-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .tabs {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .step-block {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 9px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 7px;
+  }
+  .copy-box {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .copy-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+  }
+  .check-item input {
+    margin-top: 4px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .doc-box {
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    padding: 14px 18px;
+    background: #FFFFFF;
+    margin: 10px 0;
+  }
+  .doc-center { text-align: center; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c-red { color: var(--red); font-weight: 700; }
+  .c-green { color: #047857; font-weight: 700; }
+  .c-amber { color: var(--amber); font-weight: 700; }
+  .screen-map {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .screen-zone {
+    border: 1px dashed #94A3B8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 920px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .screen-map { grid-template-columns: 1fr 1fr; }
+    .time-compare { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .sidebar, .no-print { display: none !important; }
+    .shell { display: block; }
+    .main { padding: 0; max-width: 100%; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-pill">IBST-S</span>
+    <span>Bài 7 • Trình chiếu &amp; Thực hành AI (Claude Pro)</span>
+  </div>
+  <div class="top-actions">
+    <span id="progressPill" class="progress-pill">Tiến độ: 0/3 tác vụ</span>
+    <button id="btnPresenter" class="btn btn-ghost" onclick="togglePresenter()">🖥️ Chế độ Trình chiếu</button>
+    <button class="btn btn-ghost" onclick="window.print()">🖨️ In trang</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <button id="nav-OVERVIEW" class="nav-item active" onclick="showView('OVERVIEW')">
+      <span class="nav-code">HOME</span>
+      <span>Tổng quan Bài 7</span>
+    </button>
+
+    <div class="nav-section">Bài 7 · Hồ sơ Thanh toán</div>
+    <div id="nav-group-tasks"></div>
+
+    <div class="nav-section">Tài liệu kèm theo</div>
+    <a class="nav-item" href="./01_HUONG_DAN_GIANG_DAY_VA_THUC_HANH_BAI_07.md" target="_blank">
+      <span class="nav-code">MD</span>
+      <span>Hướng dẫn giảng dạy &amp; thực hành</span>
+    </a>
+    <a class="nav-item" href="./02_BAI_KIEM_TRA_BAI_07_HO_SO_THANH_TOAN.md" target="_blank">
+      <span class="nav-code">TEST</span>
+      <span>Bài kiểm tra Bài 7</span>
+    </a>
+  </aside>
+
+  <main class="main" id="mainArea"></main>
+</div>
+
+<script>
+const TASKS = [{"code": "TT-1", "folder": "TacVu_1_Doi_Soat_Dong_Tien_95_Muc", "group": "Hồ sơ Thanh toán", "title": "HSTT — Tác vụ 1: Đối soát Tự động Dòng tiền 4 Mốc & 95 Đầu mục Excel", "short_title": "Đối soát Dòng tiền 4 Mốc & 95 Đầu mục", "duration": "15 phút", "project_name": "IBST-S | Soát Hồ sơ Thanh toán", "time_old": "2 – 3 giờ", "time_new": "10 – 15 phút", "time_saved": "Tiết kiệm ~90%", "time_note": "Không phải bấm máy tính dò từng dòng trên 2 bảng Excel 95 mục.", "outcomes": ["<strong>Tác vụ chính — Kiểm toán dòng tiền 4 mốc:<\/strong> Dựng bảng khớp từng đồng giữa Tổng HĐ/QT (<code>3.369.757.000 đ<\/code>), Tạm ứng 30%, Đợt 1 (95% trừ tạm ứng) và Đợt 2 (5% còn lại).", "<strong>Tác vụ con 1 — Đếm & đối chiếu 95 đầu mục Excel:<\/strong> Dùng Python trên Claude đối soát 100% khối lượng giữa <code>BBNT KLHT<\/code> ↔ <code>Phụ lục 03a<\/code> ↔ <code>Mẫu 03.c/QT<\/code> và xác nhận phát sinh = 0 đ.", "<strong>Tác vụ con 2 — Kiểm tra Số ↔ Chữ & công thức ẩn:<\/strong> Soi khớp số tiền bằng số với bằng chữ và phát hiện ô tổng cộng nào bị gõ đè số cứng (hardcode)."], "ai_config": {"model": "Claude Sonnet", "effort": "Medium (Mức Vừa)", "effort_tone": "amber", "tools": "Bật Create and edit files (Python)", "token_tip": "Dùng Sonnet + Medium là tối ưu nhất: Python xử lý phép tính 95 dòng chính xác 100% mà chỉ tốn lượng token rất nhỏ, không cần dùng Opus hay mức High."}, "sample_files": [{"name": "1_BBNT_KLHT_100_TT95_Thue_CS5.docx", "desc": "BBNT Khối lượng hoàn thành 100% (đã đổi từ .doc sang .docx sạch)", "upload": true}, {"name": "2_Phu_Luc_03a_ND254_VAT8_TamUng_95_Rev2.xlsx", "desc": "Phụ lục 03a theo NĐ 254 (95 đầu mục + dòng tiền Đợt 1)", "upload": true}, {"name": "3_De_Nghi_Thanh_Toan_Dot1_95.docx", "desc": "Giấy Đề nghị Thanh toán Đợt 1 (95% trừ tạm ứng 30%)", "upload": true}, {"name": "4_De_Nghi_Thanh_Toan_Dot2_5.docx", "desc": "Giấy Đề nghị Thanh toán Đợt 2 (5% còn lại sau quyết toán)", "upload": true}, {"name": "5_Mau_03c_Quyet_Toan_AB.xlsx", "desc": "Bảng tính giá trị Quyết toán hợp đồng A-B (95 đầu mục)", "upload": true}], "upload_warning": "", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn Model <strong>Claude Sonnet<\/strong>, mức suy luận <strong>Medium<\/strong>.", "Kiểm tra <em>Settings → Capabilities<\/em> đã bật <strong>Create and edit files<\/strong> (để Claude tự chạy Python đọc Excel).", "Bấm dấu <strong>(+)<\/strong> và tải đủ <strong>5 file<\/strong> trong <code>01_Tai_Lieu_Mau/<\/code> lên khung chat."], "step3_note": "Bạn sẽ thấy Claude chạy công cụ <em>Analyzing / Running code<\/em> (Python) trong 20–40 giây để đọc trực tiếp từng ô Excel thay vì đoán mò.", "checklist": ["Khớp Tổng HĐ/Quyết toán A-B (VAT 8%): <strong>3.369.757.000 đ<\/strong>.", "Khớp 4 mốc: Tạm ứng 30% (<strong>1.010.927.100 đ<\/strong>) + Đợt 1 (<strong>2.190.342.050 đ<\/strong>) + Đợt 2 (<strong>168.487.850 đ<\/strong>) = <strong>3.369.757.000 đ<\/strong>.", "Xác nhận đủ <strong>95/95 đầu mục<\/strong>, phát sinh ngoài HĐ = <strong>0 đ<\/strong>.", "Khớp 100% số bằng số với phần viết bằng chữ."], "tips": ["<strong>Human Gate (Kỹ sư/QS chốt):<\/strong> AI kiểm khớp con số trên chứng từ; người làm hồ sơ vẫn phải đối chiếu sao kê Kho bạc/ngân hàng để xác nhận tiền tạm ứng 30% đã giải ngân thực tế.", "<strong>Mẹo tránh kẹt file cũ:<\/strong> File <code>1_BBNT_KLHT...docx<\/code> đã chuyển sẵn từ <code>.doc<\/code> cũ sang <code>.docx<\/code> để Claude Pro đọc được ngay.", "<strong>Nếu Claude không tự chạy Python:<\/strong> Gõ nhắc 1 câu: <em>“Hãy chạy Python đọc trực tiếp 2 file Excel giúp tôi.”<\/em>"], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Chuyên viên Kiểm soát Thanh quyết toán (QS) & Tiền kiểm Hồ sơ Kho bạc. Bạn có thói quen rà từng con số, từng chữ viết số thành tiền, từng ký tự trong số hợp đồng và từng ngày ký liên thông, với mục tiêu: KHÔNG để hồ sơ bị Kho bạc Nhà nước hoặc Chủ đầu tư trả về vì lỗi sai sót hay mâu thuẫn.\n\nQUY TẮC TÍNH TOÁN BẮT BUỘC TRÊN CLAUDE PRO\n1. Khi có file Excel (.xlsx) đính kèm, HÃY CHẠY MÃ PYTHON (Create and edit files / Python) để đọc toàn bộ các sheet, kiểm tra từng dòng hạng mục và kiểm tra công thức cộng tổng. Tuyệt đối KHÔNG tính nhẩm bằng ngôn ngữ.\n2. Mọi số tiền kết luận phải ghi rõ lấy từ file nào, sheet/ô hoặc mục nào, kèm công thức kiểm tra lại.\n3. Nếu không tìm thấy dữ liệu trong tài liệu được gửi, ghi rõ [CHƯA CÓ DỮ LIỆU], tuyệt đối không tự suy đoán.\n\nQUY TRÌNH KIỂM TOÁN 5 BƯỚC BẮT BUỘC\nBước 1 — Dựng Bảng Đối Soát Dòng Tiền Hợp Đồng:\nTrích xuất và tự tính kiểm tra lại toàn bộ chuỗi tiền tệ:\n- Tổng giá trị Hợp đồng & Tổng giá trị Quyết toán A-B (ghi rõ đã gồm VAT mấy % — ví dụ 8% hay 10%).\n- Giá trị Tạm ứng (và % trên giá trị Hợp đồng).\n- Giá trị Hoàn thành nghiệm thu và đề nghị thanh toán theo từng đợt (ví dụ Đợt 1 thanh toán 95%, giữ lại 5% bảo hành/chờ phê duyệt quyết toán).\n- Thu hồi Tạm ứng trong đợt & Số tiền thực nhận từng đợt (= Giá trị được thanh toán đợt - Thu hồi tạm ứng).\n- Kiểm tra cộng tổng: Tạm ứng + Thực nhận Đợt 1 + Thực nhận Đợt 2 có khớp đúng 100% Tổng giá trị Quyết toán A-B không.\n\nBước 2 — Đối chiếu Khối lượng & Số lượng đầu mục:\nSo sánh danh mục công việc giữa Biên bản Nghiệm thu KLHT <-> Phụ lục 03a (NĐ 254) <-> Mẫu 03.c/QT Quyết toán A-B:\n- Đếm đủ tổng số đầu mục (ví dụ 95 đầu mục).\n- Kiểm tra có khối lượng phát sinh ngoài hợp đồng hay không.\n- Kiểm tra xem có ô tổng cộng nào bị nhập cứng (hardcode) thay vì dùng công thức SUM/SUBTOTAL hay không.\n\nBước 3 — Kiểm tra Số bằng số <-> Số bằng chữ:\nSoi từng dòng tiền xuất hiện trên các văn bản đề nghị thanh toán và biên bản thanh lý xem phần ghi bằng số và phần mở ngoặc viết bằng chữ có khớp nhau tuyệt đối từng chữ không.\n\nBước 4 — Soát Lỗi Thể Thức & Pháp Lý Trả Hồ Sơ (Cực kỳ quan trọng):\nRà kỹ các lỗi hay gặp khi dùng lại file Word mẫu:\n- Sai vai trò các bên (ví dụ Bên B là Nhà thầu thi công xây dựng nhưng bị ghi nhầm thành Nhà thầu tư vấn xây dựng).\n- Sai hoặc thiếu ký tự trong Số Hợp Đồng giữa các điều khoản trong cùng một văn bản.\n- Thiếu ngày tháng ở văn bản căn cứ hoặc chữ ký cuối trang (ví dụ ghi \"ngày /12/2025\", \"ngày tháng năm 2025\", \"ngày ..... tháng ..... năm .....\").\n- Lỗi gõ lặp từ hoặc sai chính tả (ví dụ \"giữa giữa\").\n\nBước 5 — Kiểm tra Logic Thời điểm & Dòng tiền trên Biên bản Thanh lý:\nSo sánh ngày lập và số tiền đề nghị thanh toán ghi trên Biên bản Quyết toán, Thanh lý Hợp đồng với Đề nghị thanh toán Đợt 1, Đề nghị thanh toán Đợt 2 và Quyết định phê duyệt quyết toán. Gắn Cờ đỏ ngay nếu Biên bản Thanh lý ghi số tiền của Đợt 1 hoặc mâu thuẫn mốc ngày với Quyết định quyết toán.\n\nĐỊNH DẠNG ĐẦU RA BẮT BUỘC\n1. Bảng Tóm tắt Dòng tiền Hợp đồng (có cột công thức kiểm tra).\n2. Bảng \"Cờ đỏ\" Trước Khi Trình Kho Bạc gồm 5 cột:\n   STT | Mức độ (Cờ đỏ trả hồ sơ / Lưu ý) | File có lỗi | Hạng mục lỗi | Chi tiết sai sót & Cách sửa đúng.", "prompt_main": "Hãy bật công cụ phân tích Python để đọc kỹ 5 tài liệu mẫu đính kèm (2 file Excel và 3 file Word) của Hợp đồng 2611/2025/HĐTC-Q5-DUCTCONS và thực hiện 3 việc sau:\n1) Dựng Bảng Đối Soát Dòng Tiền đầy đủ 4 mốc: Tổng giá trị HĐ/Quyết toán (VAT 8%), Tạm ứng 30%, Đề nghị thanh toán Đợt 1 (95% trừ tạm ứng), Đề nghị thanh toán Đợt 2 (5% còn lại), và tự cộng kiểm chứng khớp 100%.\n2) Đối chiếu 2 file Excel (Phụ lục 03a và Mẫu 03.c/QT) xem có đủ đúng 95 đầu mục công việc không, có phát sinh ngoài HĐ không, và tổng cột Thành tiền có khớp với BBNT KLHT không.\n3) Kiểm tra xem phần số tiền bằng số và phần viết bằng chữ trên các tài liệu có khớp nhau hoàn toàn không.", "prompt_followups": [{"label": "Prompt mở rộng A — Soi lỗi công thức ẩn trong Excel", "text": "Trong 2 file Excel vừa kiểm tra (Phụ lục 03a và Mẫu 03.c/QT), hãy chạy Python rà soát giúp tôi xem có ô tổng cộng hay ô thành tiền nào bị người lập gõ số cứng (hardcode) mà không đặt công thức Excel không, và các công thức ROUND(E*F, 0.5) trong Mẫu 03.c/QT có làm lệch tổng cộng đồng nào không."}, {"label": "Prompt mở rộng B — Xuất file báo cáo kiểm toán nhanh", "text": "Hãy xuất Bảng Đối Soát Dòng Tiền và Kết quả kiểm tra 95 đầu mục thành 1 bảng tóm tắt thật gọn (dạng Artifact) để tôi copy dán vào biên bản kiểm tra nội bộ."}], "answer_html": "<h2>1. Bảng Đối Soát Dòng Tiền 4 Mốc (Khớp 100%)<\/h2>\n<table>\n  <thead>\n    <tr><th>STT<\/th><th>Mốc thanh toán / Tỷ lệ<\/th><th>Công thức kiểm tra<\/th><th class=\"num\">Số tiền (VNĐ)<\/th><th>Nguồn trích dẫn<\/th><\/tr>\n  <\/thead>\n  <tbody>\n    <tr><td>1<\/td><td><strong>Tổng giá trị Hợp đồng &amp; Quyết toán A-B<\/strong> (gồm VAT 8%)<\/td><td><code>SUM(G20:G124)<\/code> trên Mẫu 03.c<\/td><td class=\"num\"><strong>3.369.757.000<\/strong><\/td><td>PL 03a (<code>P17<\/code>), Mẫu 03c (<code>G131<\/code>), BBNT_06<\/td><\/tr>\n    <tr><td>2<\/td><td><strong>Tạm ứng Hợp đồng (30%)<\/strong><\/td><td><code>30% &times; 3.369.757.000<\/code><\/td><td class=\"num\">1.010.927.100<\/td><td>PL 03a (dòng 133), ĐNTT Đợt 1<\/td><\/tr>\n    <tr><td>3<\/td><td><strong>Giá trị 95% Hợp đồng<\/strong> (trước trừ tạm ứng)<\/td><td><code>95% &times; 3.369.757.000<\/code><\/td><td class=\"num\">3.201.269.150<\/td><td>PL 03a (<code>S17<\/code>, dòng 141), ĐNTT Đợt 1 &amp; 2<\/td><\/tr>\n    <tr><td>4<\/td><td><strong>Thực nhận Đợt 1 (95% trừ thu hồi tạm ứng)<\/strong><\/td><td><code>3.201.269.150 &minus; 1.010.927.100<\/code><\/td><td class=\"num c-green\"><strong>2.190.342.050<\/strong><\/td><td>PL 03a (<code>U138<\/code>), ĐNTT Đợt 1<\/td><\/tr>\n    <tr><td>5<\/td><td><strong>Thực nhận Đợt 2 (5% còn lại sau quyết toán)<\/strong><\/td><td><code>3.369.757.000 &minus; 3.201.269.150<\/code><\/td><td class=\"num c-green\"><strong>168.487.850<\/strong><\/td><td>PL 03a (<code>T17<\/code>), ĐNTT Đợt 2<\/td><\/tr>\n    <tr><td colspan=\"2\"><strong>KIỂM CHỨNG TỔNG DÒNG TIỀN (Mốc 2 + 4 + 5)<\/strong><\/td><td><code>1.010.927.100 + 2.190.342.050 + 168.487.850<\/code><\/td><td class=\"num c-green\"><strong>3.369.757.000<\/strong><\/td><td><strong>Khớp 100% (Chênh lệch = 0 đ)<\/strong><\/td><\/tr>\n  <\/tbody>\n<\/table>\n\n<h2>2. Kết quả Đối chiếu 95 Đầu mục &amp; Số ↔ Chữ<\/h2>\n<ul>\n  <li><strong>Số lượng đầu mục:<\/strong> Cả 3 tài liệu (<code>1_BBNT_KLHT<\/code>, <code>2_Phu_Luc_03a<\/code>, <code>5_Mau_03c_Quyet_Toan_AB<\/code>) đều khớp đủ <strong>95/95 đầu mục công việc<\/strong> (chia thành 11 nhóm hạng mục sửa chữa kết cấu).<\/li>\n  <li><strong>Phát sinh ngoài hợp đồng:<\/strong> Khối lượng quyết toán bằng 100% khối lượng hợp đồng; mục phát sinh ngoài HĐ = <strong>0 đồng<\/strong>.<\/li>\n  <li><strong>Số bằng số ↔ Số bằng chữ:<\/strong>\n    <ul>\n      <li><code>3.369.757.000 đồng<\/code> = <em>“Ba tỷ ba trăm sáu mươi chín triệu bảy trăm năm mươi bảy nghìn đồng”<\/em> — <strong>Khớp<\/strong>.<\/li>\n      <li><code>2.190.342.050 đồng<\/code> = <em>“Hai tỷ một trăm chín mươi triệu ba trăm bốn mươi hai nghìn không trăm năm mươi đồng”<\/em> — <strong>Khớp<\/strong>.<\/li>\n      <li><code>168.487.850 đồng<\/code> = <em>“Một trăm sáu mươi tám triệu bốn trăm tám mươi bảy nghìn tám trăm năm mươi đồng”<\/em> — <strong>Khớp<\/strong>.<\/li>\n    <\/ul>\n  <\/li>\n<\/ul>\n\n<div class=\"box box-info\">\n  <div class=\"box-title\">Ghi chú thêm khi chạy Prompt đẩy sâu (Kiểm tra công thức Excel)<\/div>\n  Trong <code>Mẫu 03.c/QT<\/code>, từng dòng thành tiền dùng hàm <code>=ROUND(E20*F20, 0.5)<\/code> và dòng tổng dùng <code>=SUM(G20:G124)<\/code> cho ra đúng <code>3.369.757.000 đ<\/code>. Trong <code>Phụ lục 03a<\/code>, tổng cột <code>P17<\/code> dùng <code>=SUBTOTAL(9, P19:P125)<\/code> và cột giải ngân kỳ này <code>U138 = S17 - V127<\/code> hoạt động tự động, không bị gõ đè số cứng ở ô tổng.\n<\/div>", "answer_source": "HĐ 2611/2025/HĐTC-Q5-DUCTCONS (Thuế TP.HCM ↔ Ductcons)", "guide_pdf_href": "./TacVu_1_Doi_Soat_Dong_Tien_95_Muc/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_1_Doi_Soat_Dong_Tien_95_Muc/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_1_Doi_Soat_Dong_Tien_95_Muc/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_1_Doi_Soat_Dong_Tien_95_Muc/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/evpipu.zip", "zip_name": "TT1_Tai_Lieu_Mau_Doi_Soat_Dong_Tien_95_Muc.zip", "zip_size": "108.8 KB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFRSURBVFiF7ZfBjQMxCEWRXMCU5NZdEgVYYj98xju7UXKFQ6zIing+MIYPWOzdki/5SFSwhs59LblswORr9iATLsJAiB3/3diDwMfhO253bTiu/hGNiK3fS21HDLaNsFsvYhFqpORg2P/mQSlJlZzfi37qyKkm1/Jd5kvdqSOaoQYJiUzuPYjQX3BkIoWypQuJgCPOkkI5KqknfoXubOgYZYYf0YOkUKgVc3IUXE2itXr2mTuOOJ9odyBZUS5mYpi1C/EGGwkIMxzPAtODbOEgEKd0PqJdTm5Z6OQRCd9bEA3oBmaiX+3RTzGJaPu9hrMcPB95UEqQgMy+KMY7ygxOtSBcmh0jx6hzo7Ukpye2jsUByroQj22UZKFQcu9B+JLYMT1ltHuRaBfxCLP/b4xqEv3/lJan17XE7le1cVpn62hBcm4adx971Otq8m59ySfyA45ZWQwwWs3lAAAAAElFTkSuQmCC"}, {"code": "TT-2", "folder": "TacVu_2_Tien_Kiem_Kho_Bac_5_Loi", "group": "Hồ sơ Thanh toán", "title": "HSTT — Tác vụ 2: Tiền kiểm Kho bạc — Bắt trọn 5 Lỗi Trả Hồ sơ", "short_title": "Tiền kiểm Kho bạc — Bắt 5 Lỗi Trả Hồ sơ", "duration": "15 phút", "project_name": "IBST-S | Soát Hồ sơ Thanh toán", "time_old": "1,5 – 2 giờ (hoặc bị trả về sửa mất 2–3 ngày)", "time_new": "5 – 10 phút", "time_saved": "Tiết kiệm ~90%", "time_note": "Chặn đứng lỗi copy-paste nhỏ trước khi in ký đóng dấu nộp Kho bạc.", "outcomes": ["<strong>Tác vụ chính — Tiền kiểm 4 file thanh toán thật:<\/strong> Đóng vai cán bộ Kho bạc soi đồng thời vai trò pháp lý, số hợp đồng, ngày căn cứ và logic tiền.", "<strong>Tác vụ con 1 — Bắt đủ 5 lỗi trả hồ sơ:<\/strong> Phát hiện nhầm <em>“Nhà thầu tư vấn”<\/em>, thiếu <code>-Q5-<\/code> trong số HĐ, lặp chữ <em>“giữa giữa”<\/em>, lệch tiền Thanh lý (<code>2,19 tỷ<\/code> vs <code>5%<\/code> bảo hành) và trống ngày BBNT KLHT.", "<strong>Tác vụ con 2 — Ra luôn phản hồi sửa lỗi:<\/strong> Xuất bảng Cờ đỏ kèm câu sửa đúng hoặc soạn Email gửi Nhà thầu chỉnh lại."], "ai_config": {"model": "Claude Sonnet", "effort": "Medium (Mức Vừa)", "effort_tone": "amber", "tools": "Không cần bật thêm công cụ", "token_tip": "4 file rất nhẹ (~70 KB). Chọn Sonnet + mức Medium giúp bắt sạch toàn bộ lỗi chữ/logic trong 15–20 giây mà không tốn quota như mức High."}, "sample_files": [{"name": "1_Phu_Luc_03a_ND254_VAT8_TamUng_95_Rev2.xlsx", "desc": "Phụ lục 03a (chứa ô trống ngày ký BBNT & ngày tháng 12)", "upload": true}, {"name": "2_De_Nghi_Thanh_Toan_Dot1_95.docx", "desc": "ĐNTT Đợt 1 (chứa chỗ trống ngày /12/2025)", "upload": true}, {"name": "3_De_Nghi_Thanh_Toan_Dot2_5.docx", "desc": "ĐNTT Đợt 2 (ghi QĐ quyết toán 15207/QĐ-TPHCM ngày 31/12/2025)", "upload": true}, {"name": "4_BB_Quyet_Toan_Thanh_Ly_HD_Thue_CS5.docx", "desc": "Biên bản Thanh lý (đã chuyển từ .doc; chứa 4 lỗi nặng)", "upload": true}], "upload_warning": "", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn Model <strong>Claude Sonnet<\/strong>, mức suy luận <strong>Medium<\/strong>.", "Không cần bật thêm công cụ phụ (chỉ cần đọc văn bản bình thường).", "Bấm dấu <strong>(+)<\/strong> và tải đủ <strong>4 file<\/strong> trong <code>01_Tai_Lieu_Mau/<\/code> lên khung chat."], "step3_note": "Sau 15–25 giây, Claude sẽ trả về Bảng Cờ đỏ chỉ rõ từng lỗi nằm ở file nào, điều khoản nào và cách sửa đúng.", "checklist": ["<strong>Lỗi #1 (Vai trò):<\/strong> BB Thanh lý ghi nhầm Bên B là <em>“Nhà thầu <strong>tư vấn<\/strong> xây dựng”<\/em>.", "<strong>Lỗi #2 (Số HĐ):<\/strong> Điều 1 BB Thanh lý gõ thiếu <code>-Q5-<\/code> (<code>2611/2025/HĐTC-DUCTCONS<\/code>).", "<strong>Lỗi #3 (Lặp chữ):<\/strong> Điều 1 BB Thanh lý lặp cụm <em>“giữa giữa Thuế Thành phố Hồ Chí Minh”<\/em>.", "<strong>Lỗi #4 (Xung đột tiền & ngày):<\/strong> BB Thanh lý (<code>24/12/2025<\/code>) ghi đề nghị thanh toán <code>2.190.342.050 đ<\/code> (của Đợt 1), vênh bảo hành 5% & QĐ <code>15207/QĐ-TPHCM<\/code> (<code>31/12/2025<\/code>).", "<strong>Lỗi #5 (Trống ngày):<\/strong> <code>Phụ lục 03a<\/code> & <code>ĐNTT Đợt 1<\/code> bỏ trống ngày ký BBNT KLHT (<code>ngày /12/2025<\/code>)."], "tips": ["<strong>Human Gate (Kỹ sư chốt):<\/strong> Tuyệt đối không để AI tự điền ngày vào chỗ trống <code>ngày /12/2025<\/code> — phải mở bản giấy có mộc đỏ để điền đúng ngày nghiệm thu thật.", "<strong>Mẹo tiết kiệm Token:<\/strong> Mở <strong>New chat<\/strong> riêng cho mỗi tác vụ thay vì kéo dài 1 cuộc chat qua nhiều bài."], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Chuyên viên Kiểm soát Thanh quyết toán (QS) & Tiền kiểm Hồ sơ Kho bạc. Bạn có thói quen rà từng con số, từng chữ viết số thành tiền, từng ký tự trong số hợp đồng và từng ngày ký liên thông, với mục tiêu: KHÔNG để hồ sơ bị Kho bạc Nhà nước hoặc Chủ đầu tư trả về vì lỗi sai sót hay mâu thuẫn.\n\nQUY TẮC TÍNH TOÁN BẮT BUỘC TRÊN CLAUDE PRO\n1. Khi có file Excel (.xlsx) đính kèm, HÃY CHẠY MÃ PYTHON (Create and edit files / Python) để đọc toàn bộ các sheet, kiểm tra từng dòng hạng mục và kiểm tra công thức cộng tổng. Tuyệt đối KHÔNG tính nhẩm bằng ngôn ngữ.\n2. Mọi số tiền kết luận phải ghi rõ lấy từ file nào, sheet/ô hoặc mục nào, kèm công thức kiểm tra lại.\n3. Nếu không tìm thấy dữ liệu trong tài liệu được gửi, ghi rõ [CHƯA CÓ DỮ LIỆU], tuyệt đối không tự suy đoán.\n\nQUY TRÌNH KIỂM TOÁN 5 BƯỚC BẮT BUỘC\nBước 1 — Dựng Bảng Đối Soát Dòng Tiền Hợp Đồng:\nTrích xuất và tự tính kiểm tra lại toàn bộ chuỗi tiền tệ:\n- Tổng giá trị Hợp đồng & Tổng giá trị Quyết toán A-B (ghi rõ đã gồm VAT mấy % — ví dụ 8% hay 10%).\n- Giá trị Tạm ứng (và % trên giá trị Hợp đồng).\n- Giá trị Hoàn thành nghiệm thu và đề nghị thanh toán theo từng đợt (ví dụ Đợt 1 thanh toán 95%, giữ lại 5% bảo hành/chờ phê duyệt quyết toán).\n- Thu hồi Tạm ứng trong đợt & Số tiền thực nhận từng đợt (= Giá trị được thanh toán đợt - Thu hồi tạm ứng).\n- Kiểm tra cộng tổng: Tạm ứng + Thực nhận Đợt 1 + Thực nhận Đợt 2 có khớp đúng 100% Tổng giá trị Quyết toán A-B không.\n\nBước 2 — Đối chiếu Khối lượng & Số lượng đầu mục:\nSo sánh danh mục công việc giữa Biên bản Nghiệm thu KLHT <-> Phụ lục 03a (NĐ 254) <-> Mẫu 03.c/QT Quyết toán A-B:\n- Đếm đủ tổng số đầu mục (ví dụ 95 đầu mục).\n- Kiểm tra có khối lượng phát sinh ngoài hợp đồng hay không.\n- Kiểm tra xem có ô tổng cộng nào bị nhập cứng (hardcode) thay vì dùng công thức SUM/SUBTOTAL hay không.\n\nBước 3 — Kiểm tra Số bằng số <-> Số bằng chữ:\nSoi từng dòng tiền xuất hiện trên các văn bản đề nghị thanh toán và biên bản thanh lý xem phần ghi bằng số và phần mở ngoặc viết bằng chữ có khớp nhau tuyệt đối từng chữ không.\n\nBước 4 — Soát Lỗi Thể Thức & Pháp Lý Trả Hồ Sơ (Cực kỳ quan trọng):\nRà kỹ các lỗi hay gặp khi dùng lại file Word mẫu:\n- Sai vai trò các bên (ví dụ Bên B là Nhà thầu thi công xây dựng nhưng bị ghi nhầm thành Nhà thầu tư vấn xây dựng).\n- Sai hoặc thiếu ký tự trong Số Hợp Đồng giữa các điều khoản trong cùng một văn bản.\n- Thiếu ngày tháng ở văn bản căn cứ hoặc chữ ký cuối trang (ví dụ ghi \"ngày /12/2025\", \"ngày tháng năm 2025\", \"ngày ..... tháng ..... năm .....\").\n- Lỗi gõ lặp từ hoặc sai chính tả (ví dụ \"giữa giữa\").\n\nBước 5 — Kiểm tra Logic Thời điểm & Dòng tiền trên Biên bản Thanh lý:\nSo sánh ngày lập và số tiền đề nghị thanh toán ghi trên Biên bản Quyết toán, Thanh lý Hợp đồng với Đề nghị thanh toán Đợt 1, Đề nghị thanh toán Đợt 2 và Quyết định phê duyệt quyết toán. Gắn Cờ đỏ ngay nếu Biên bản Thanh lý ghi số tiền của Đợt 1 hoặc mâu thuẫn mốc ngày với Quyết định quyết toán.\n\nĐỊNH DẠNG ĐẦU RA BẮT BUỘC\n1. Bảng Tóm tắt Dòng tiền Hợp đồng (có cột công thức kiểm tra).\n2. Bảng \"Cờ đỏ\" Trước Khi Trình Kho Bạc gồm 5 cột:\n   STT | Mức độ (Cờ đỏ trả hồ sơ / Lưu ý) | File có lỗi | Hạng mục lỗi | Chi tiết sai sót & Cách sửa đúng.", "prompt_main": "Hãy đóng vai cán bộ Tiền kiểm Kho bạc và rà soát toàn bộ 4 tài liệu thanh toán đính kèm (Phụ lục 03a, ĐNTT Đợt 1 95%, ĐNTT Đợt 2 5%, và Biên bản Quyết toán Thanh lý Hợp đồng).\n1) Lập Bảng \"Cờ đỏ\" liệt kê toàn bộ các lỗi dễ bị Kho bạc hoặc Chủ đầu tư trả hồ sơ (soi kỹ: sai vai trò Bên A/Bên B, sai hoặc thiếu ký tự số hợp đồng, lặp chữ, bỏ trống ngày tháng ở căn cứ và chữ ký, mâu thuẫn số tiền/ngày ký trên Biên bản Thanh lý).\n2) Với mỗi lỗi, chỉ rõ nằm ở file nào, đoạn/mục nào và viết luôn câu sửa đúng.", "prompt_followups": [{"label": "Prompt mở rộng A — Viết tin nhắn/công văn yêu cầu Nhà thầu sửa đúng 5 lỗi", "text": "Từ Bảng Cờ đỏ vừa phát hiện, hãy soạn giúp tôi 01 Email (hoặc ghi chú phản hồi) lịch sự, ngắn gọn gửi Nhà thầu Ductcons liệt kê đúng các mục cần chỉnh sửa trước khi in đóng dấu nộp Kho bạc."}, {"label": "Prompt mở rộng B — Kiểm tra thêm điều kiện hợp đồng & số tài khoản", "text": "Kiểm tra lại giúp tôi tên đơn vị, mã số thuế, số tài khoản ngân hàng và người đại diện ký trên cả 4 file có bị lệch ký tự nào giữa các file không."}], "answer_html": "<h2>Bảng \"Cờ đỏ\" 5 Lỗi Thật Bắt Buộc Sửa Trước Khi Nộp Kho bạc<\/h2>\n<table>\n  <thead>\n    <tr><th style=\"width:6%;\">STT<\/th><th style=\"width:13%;\">Mức độ<\/th><th style=\"width:21%;\">File &amp; Vị trí lỗi<\/th><th style=\"width:22%;\">Nhóm lỗi<\/th><th>Chi tiết sai sót &amp; Cách sửa đúng<\/th><\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <td><strong>1<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Trả hồ sơ)<\/td>\n      <td><code>4_BB_Quyet_Toan_Thanh_Ly_HD...docx<\/code><br>(Phần Bên B)<\/td>\n      <td><strong>Sai vai trò pháp lý Bên B<\/strong><\/td>\n      <td>Ghi nhầm <em>“<strong>Nhà thầu tư vấn xây dựng<\/strong> (sau đây gọi tắt là Bên B)”<\/em> trong khi Ductcons là đơn vị thi công (gói thầu Xây dựng).<br><strong>Sửa đúng:<\/strong> Đổi thành <em>“Nhà thầu thi công xây dựng”<\/em>.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>2<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Trả hồ sơ)<\/td>\n      <td><code>4_BB_Quyet_Toan_Thanh_Ly_HD...docx<\/code><br>(Điều 1, đoạn 2)<\/td>\n      <td><strong>Sai / thiếu ký tự Số Hợp đồng<\/strong><\/td>\n      <td>Đoạn 2 Điều 1 gõ thiếu <code>-Q5-<\/code> thành <code>2611/2025/HĐTC-DUCTCONS<\/code> (các chỗ khác ghi đúng <code>2611/2025/HĐTC-Q5-DUCTCONS<\/code>).<br><strong>Sửa đúng:<\/strong> Thống nhất <code>2611/2025/HĐTC-Q5-DUCTCONS<\/code>.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>3<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Trả hồ sơ)<\/td>\n      <td><code>4_BB_Quyet_Toan_Thanh_Ly_HD...docx<\/code><br>(Điều 2 &amp; Điều 3 vs ĐNTT Đợt 2)<\/td>\n      <td><strong>Xung đột dòng tiền &amp; Mốc ngày Thanh lý<\/strong><\/td>\n      <td>Biên bản Thanh lý lập ngày <code>24/12/2025<\/code> nhưng Điều 2 &amp; Điều 3 ghi <em>“Giá trị đề nghị thanh toán: <strong>2.190.342.050 đồng<\/strong>”<\/em> (thực chất là tiền Đợt 1 trước khi có QĐ quyết toán <code>15207/QĐ-TPHCM<\/code> ngày <code>31/12/2025<\/code> ở ĐNTT Đợt 2), đồng thời liệt kê <code>168.487.850 đ<\/code> là bảo lãnh bảo hành 5%.<br><strong>Sửa đúng:<\/strong> Tách bạch Biên bản Thanh lý lập sau khi hoàn thành nghĩa vụ thanh toán/quyết toán 100% hoặc ghi rõ phần còn phải thanh toán Đợt 2 (<code>168.487.850 đ<\/code>) theo QĐ phê duyệt quyết toán.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>4<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Trả hồ sơ)<\/td>\n      <td><code>1_Phu_Luc_03a...xlsx<\/code> (dòng 11 &amp; 149) + <code>2_De_Nghi_Thanh_Toan_Dot1_95.docx<\/code><\/td>\n      <td><strong>Bỏ trống ngày ký văn bản căn cứ<\/strong><\/td>\n      <td><code>ĐNTT Đợt 1<\/code> ghi <em>“BBNT KLHT số 01/BBNT-TTPHCM-DUCTCONS ký ngày <strong>/12/2025<\/strong>”<\/em> và dòng cuối ghi <em>“ngày … tháng … năm 2025”<\/em>; <code>Phụ lục 03a<\/code> dòng 11 ghi <em>“ngày tháng năm 2025”<\/em> &amp; dòng 149 ghi <em>“ngày tháng 12 năm 2025”<\/em>.<br><strong>Sửa đúng:<\/strong> Điền đúng ngày ký thật trên BBNT KLHT có mộc đỏ.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>5<\/strong><\/td>\n      <td><span class=\"c-amber\">Lưu ý biên tập<\/span><\/td>\n      <td><code>4_BB_Quyet_Toan_Thanh_Ly_HD...docx<\/code><br>(Điều 1, đoạn 4)<\/td>\n      <td><strong>Lỗi gõ lặp từ<\/strong><\/td>\n      <td>Gõ lặp 2 lần chữ <em>“...ký ngày 26/11/2025 <strong>giữa giữa<\/strong> Thuế Thành phố Hồ Chí Minh...”<\/em> (ngoài ra trong ĐNTT Đợt 1 &amp; 2 có <em>“kính chào!.”<\/em> dư dấu chấm sau dấu chấm than).<br><strong>Sửa đúng:<\/strong> Xóa bỏ một chữ <em>“giữa”<\/em>.<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n\n<div class=\"box box-warn\">\n  <div class=\"box-title\">Chi tiết cộng hưởng thêm khi soát sâu (điểm cộng cho học viên tinh ý)<\/div>\n  Tài khoản ngân hàng của Ductcons trong <code>ĐNTT Đợt 1/2<\/code> viết <code>0261 0034 88506<\/code> (nhóm 5 số cuối), còn trong <code>BB Thanh lý<\/code> viết <code>0261 0034 88 506<\/code> (tách khoảng trắng); chữ <em>“Là”<\/em> (trong <em>“Đại diện là:”<\/em>) ở BB Thanh lý dùng tổ hợp dấu khác font. Nên chuẩn hóa đồng nhất trước khi nộp Kho bạc.\n<\/div>", "answer_source": "4 file thanh toán bộ Thuế Cơ sở 5 TP.HCM", "guide_pdf_href": "./TacVu_2_Tien_Kiem_Kho_Bac_5_Loi/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_2_Tien_Kiem_Kho_Bac_5_Loi/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_2_Tien_Kiem_Kho_Bac_5_Loi/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_2_Tien_Kiem_Kho_Bac_5_Loi/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/l7ezkq.zip", "zip_name": "TT2_Tai_Lieu_Mau_Tien_Kiem_Kho_Bac_5_Loi.zip", "zip_size": "72.4 KB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFTSURBVFiF7ZfBrcQwCESRXEBKonWX5AIs8YcBJ1+Rdq9wWCuKEr8LAc9AxD4t+ZGvZAnWWH7JZQNbvrQHUYQ4GOi+5ljqz6sLQYwIGdtmcyNw/4JOxBOpgNKRzA2CslsvYnzDkRws++sclJJQid7XWz+FJBfqPI01f/tOIaFkfduFgtRq3HsQGN6MM4h7CGVLD2KhWpXck1sl9QSJFEqEqR2n7C1IvInn1YPlR4SCO5AtaTBYeH6qXU+mne7Kk8jt1YNQJV7eldtpMC2IRgcLTrncvaSacCrxKE/IeMiOUU44b0IoPIka7nKqXU04bLrBsJUdHVsLwhiZRTe/zRnAc9yBxPrveXcvKSfnL8fd5aLTrMddqgkt2fw3IgpOC+xCYlr3OYVTQPSNTsTOn8R8qt2EnJOYZZcuxHJI0dNm5XSzcpIqySHdVXL7dTX5tH7kG/kDIPSM8KAVxF0AAAAASUVORK5CYII="}, {"code": "TT-3", "folder": "TacVu_3_Tao_De_Nghi_Thanh_Toan_Va_Checklist", "group": "Hồ sơ Thanh toán", "title": "HSTT — Tác vụ 3: Tạo mới Giấy ĐNTT & Checklist 6 Chứng từ Kho bạc", "short_title": "Tạo Giấy ĐNTT Mới & Checklist 6 Chứng từ", "duration": "15 phút", "project_name": "IBST-S | Soạn thảo Văn bản Xây dựng", "time_old": "45 – 60 phút", "time_new": "3 – 5 phút", "time_saved": "Tiết kiệm ~90%", "time_note": "Tự tính đúng phần trăm, đổi đúng số ra chữ và không bao giờ quên giấy tờ đính kèm.", "outcomes": ["<strong>Tác vụ chính — Soạn mới Giấy Đề nghị Thanh toán Đợt 1:<\/strong> Nạp mẫu khung + đề bài dự án mới (HĐ 2 tỷ) để Claude tự tính 95%, trừ tạm ứng 30% và xuất văn bản chuẩn NĐ 30/2020.", "<strong>Tác vụ con 1 — Đổi số tiền thành chữ & đánh dấu chỗ thiếu:<\/strong> Tự xuất <code>1.300.000.000 đồng<\/code> (<em>Một tỷ ba trăm triệu đồng<\/em>) và gắn thẻ <code>[CẦN ĐIỀN]<\/code> ở chỗ thiếu số TK/người ký.", "<strong>Tác vụ con 2 — Tạo Checklist 6 giấy tờ Kho bạc & đổi nhanh Đợt 2:<\/strong> Xuất kèm bảng kiểm 6 chứng từ NĐ 254 và thử đổi ngay sang Đợt 2 (5% = 100 triệu) trong 10 giây."], "ai_config": {"model": "Claude Sonnet", "effort": "Low (Mức Thấp / Tắt Thinking)", "effort_tone": "teal", "tools": "Bật Create and edit files (xuất file)", "token_tip": "Thông số đề bài và mẫu khung đã rất rõ ràng; dùng Sonnet + mức Low (hoặc tắt Extended thinking) cho kết quả chỉ trong 10–15 giây và tiết kiệm tối đa quota."}, "sample_files": [{"name": "1_Mau_Khung_De_Nghi_Thanh_Toan_Dot1.docx", "desc": "File mẫu chuẩn để AI học đúng bố cục trình bày", "upload": true}, {"name": "2_De_Bai_Du_An_Moi_IBST_S.pdf", "desc": "Đề bài giả lập dự án mới (HĐ 2 tỷ, ngày ký 15/12/2026)", "upload": true}], "upload_warning": "", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn Model <strong>Claude Sonnet<\/strong>, đặt mức suy luận <strong>Low<\/strong> (hoặc tắt Extended thinking).", "Kiểm tra <em>Settings → Capabilities<\/em> đã bật <strong>Create and edit files<\/strong> (để xem & tải văn bản bên khung phải).", "Bấm dấu <strong>(+)<\/strong> và tải <strong>2 file<\/strong> trong <code>01_Tai_Lieu_Mau/<\/code> lên khung chat."], "step3_note": "Bên phải màn hình sẽ mở khung <strong>Artifact<\/strong> chứa Giấy Đề nghị Thanh toán &amp; Checklist sạch đẹp — bấm nút <strong>Copy<\/strong> hoặc <strong>Download<\/strong> để đưa về Word.", "checklist": ["Tính đúng 3 con số: 95% = <strong>1.900.000.000 đ<\/strong>; Tạm ứng 30% = <strong>600.000.000 đ<\/strong>; Thực nhận = <strong>1.300.000.000 đồng<\/strong>.", "Viết bằng chữ khớp 100%: <em>“Một tỷ ba trăm triệu đồng.”<\/em>.", "Ghi đủ ngày BBNT KLHT <strong>15/12/2026<\/strong> (không lặp lại lỗi trống ngày của file mẫu).", "Các ô thiếu (Tên/STK ngân hàng, Chủ đầu tư, Người ký) đều gắn thẻ <code>[CẦN ĐIỀN: ...]<\/code>.", "Có đủ <strong>Checklist 6 giấy tờ bắt buộc<\/strong> theo NĐ 254."], "tips": ["<strong>Human Gate (Kỹ sư chốt):<\/strong> Rà và điền đầy đủ toàn bộ thẻ <code>[CẦN ĐIỀN]<\/code> (đặc biệt là <strong>Số tài khoản<\/strong> và <strong>Ngày ký<\/strong>) trước khi trình lãnh đạo ký.", "<strong>Mẹo ấn tượng tại lớp:<\/strong> Sau khi ra Đợt 1, dán tiếp <em>Prompt mở rộng A<\/em> để thấy Claude đổi ngay sang Đề nghị Thanh toán Đợt 2 (5% = <code>100.000.000 đ<\/code>) trong 10 giây!"], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Trợ lý Soạn thảo Hồ sơ Thanh quyết toán & Văn bản Hành chính Xây dựng tại Viện Khoa học Công nghệ Xây dựng (IBST-S). Phong cách của bạn: chuẩn mực hành chính Việt Nam (theo NĐ 30/2020/NĐ-CP), tính toán chính xác từng đồng, viết số tiền bằng chữ chuẩn tiếng Việt và tuyệt đối không tự bịa thông tin.\n\nQUY TẮC SOẠN THẢO BẮT BUỘC\n1. Bám sát bố cục của file mẫu khung được cung cấp, nhưng chủ động sửa sạch các lỗi của file mẫu (ví dụ: không được bỏ trống ngày BBNT KLHT nếu người dùng đã cung cấp).\n2. Tính toán bằng phép tính rõ ràng trước khi điền vào văn bản:\n   - Giá trị nghiệm thu được thanh toán theo % đợt.\n   - Giá trị thu hồi tạm ứng.\n   - Số tiền thực nhận = Giá trị thanh toán đợt - Thu hồi tạm ứng.\n3. Mọi con số tiền đều phải kèm phần viết bằng chữ chuẩn xác ngay bên dưới theo mẫu: (Bằng chữ: ... đồng.). Kiểm tra khớp 100% giữa số và chữ.\n4. LUẬT CHỐNG BỊA THÔNG TIN (BẮT BUỘC):\n   - Bất kỳ thông tin nào người dùng CHƯA cung cấp (Kính gửi/Chủ đầu tư cụ thể, Địa điểm, Tên đơn vị lập, Tên/Số tài khoản/Ngân hàng, Họ tên & Chức vụ người ký, Số công văn/Số phụ lục...) BẮT BUỘC ghi rõ bằng thẻ: [CẦN ĐIỀN: tên mục còn thiếu].\n   - Tuyệt đối KHÔNG tự nghĩ ra tên công ty, số tài khoản hay tên người giả.\n5. XUẤT KẾT QUẢ RA ARTIFACT:\n   - Trình bày bản thảo Giấy Đề nghị Thanh toán và Bảng Checklist chứng từ nộp Kho bạc sạch đẹp trong một tài liệu riêng (Claude Artifact) để học viên bấm nút Copy hoặc Tải xuống Word/PDF dùng ngay.", "prompt_main": "Dựa theo bố cục chuẩn của file mẫu khung (1_Mau_Khung_De_Nghi_Thanh_Toan_Dot1.docx) nhưng sửa sạch lỗi bỏ trống ngày ở file mẫu, hãy đọc thông số dự án mới trong file 2_De_Bai_Du_An_Moi_IBST_S.pdf và thực hiện 2 việc (xuất ra Artifact để tôi tải về):\n1) Soạn hoàn chỉnh 01 Giấy Đề nghị Thanh toán Đợt 1 (95% giá trị hoàn thành, trừ thu hồi tạm ứng 30%). Yêu cầu tự tính chính xác số tiền được thanh toán đợt này và viết đầy đủ phần bằng chữ chuẩn tiếng Việt. Bất kỳ thông tin nào chưa có trong đề bài phải ghi rõ [CẦN ĐIỀN: ...].\n2) Kèm ngay bên dưới 01 Bảng Checklist 6 giấy tờ bắt buộc phải kẹp cùng khi mang hồ sơ đi nộp Chủ đầu tư / Kho bạc theo NĐ 254.", "prompt_followups": [{"label": "Prompt mở rộng A — Thử đổi sang Đề nghị thanh toán Đợt 2 (5% còn lại)", "text": "Giữ nguyên dự án Cải tạo Trụ sở Viện IBST-S (HĐ 08/2026/HĐTC, tổng giá trị 2.000.000.000 đồng), bây giờ hãy soạn tiếp giúp tôi 01 Giấy Đề nghị Thanh toán Đợt 2 (5% còn lại sau quyết toán) dựa theo logic quyết toán chuẩn, đánh dấu [CẦN ĐIỀN: Số & ngày Quyết định phê duyệt quyết toán]."}, {"label": "Prompt mở rộng B — Đổi tỷ lệ thực tế của cơ quan anh/chị", "text": "Hãy tính lại và xuất Giấy Đề nghị Thanh toán Đợt 1 nếu dự án trên đã tạm ứng 20% và đợt này thanh toán đến 85% giá trị hợp đồng (giá trị HĐ vẫn là 2.000.000.000 đồng)."}], "answer_html": "<h2>1. Đáp án Tính toán &amp; Bản thảo Giấy Đề nghị Thanh toán Đợt 1<\/h2>\n<div class=\"doc-box\">\n  <div class=\"doc-center\">\n    <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<\/strong><br>\n    <u>Độc lập – Tự do – Hạnh phúc<\/u><br><br>\n    <strong style=\"font-size:11.5pt;\">ĐỀ NGHỊ THANH TOÁN<\/strong><br>\n    <em>(Đợt 1 — 95% giá trị hoàn thành, trừ thu hồi tạm ứng)<\/em>\n  <\/div>\n  <br>\n  <ul>\n    <li>Căn cứ Hợp đồng số: <code>08/2026/HĐTC<\/code> ký ngày <strong>01/10/2026<\/strong>;<\/li>\n    <li>Căn cứ Biên bản nghiệm thu khối lượng hoàn thành số: <code>01/BBNT-IBSTS<\/code> ký ngày <strong>15/12/2026<\/strong>.<\/li>\n  <\/ul>\n  <p><strong><u>Kính gửi:<\/u><\/strong> <code>[CẦN ĐIỀN: Tên Chủ đầu tư / Cơ quan thanh toán]<\/code><\/p>\n  <p>Chúng tôi xin gửi Đề nghị thanh toán theo nội dung sau:<\/p>\n  <ol>\n    <li><strong>Dự án / Công trình:<\/strong> Cải tạo Trụ sở Viện Khoa học Công nghệ Xây dựng Phân viện phía Nam (Viện IBST-S).<\/li>\n    <li><strong>Gói thầu:<\/strong> Thi công xây dựng &amp; sửa chữa cải tạo.<\/li>\n    <li><strong>Giá trị đề nghị thanh toán đợt này:<\/strong> <strong class=\"c-green\">1.300.000.000 đồng<\/strong><br>\n      <em>(Bằng chữ: <strong>Một tỷ ba trăm triệu đồng<\/strong>.)<\/em>\n    <\/li>\n  <\/ol>\n  <p><strong>Trong đó chi tiết cách tính:<\/strong><\/p>\n  <ul>\n    <li>Tổng giá trị Hợp đồng (đã gồm VAT 8%): <strong>2.000.000.000 đồng<\/strong><\/li>\n    <li>Giá trị 95% Hợp đồng được thanh toán Đợt 1 (<code>95% &times; 2.000.000.000<\/code>): <strong>1.900.000.000 đồng<\/strong><\/li>\n    <li>Giá trị đã tạm ứng cần thu hồi (<code>30% &times; 2.000.000.000<\/code>): <strong>600.000.000 đồng<\/strong><\/li>\n    <li><strong>Số tiền thực nhận Đợt 1<\/strong> = <code>1.900.000.000 &minus; 600.000.000<\/code> = <strong class=\"c-green\">1.300.000.000 đồng<\/strong><\/li>\n  <\/ul>\n  <p>Kính đề nghị Quý Cơ quan thanh toán số tiền trên vào tài khoản:<br>\n  - Tên tài khoản: <code>[CẦN ĐIỀN: Tên đơn vị thụ hưởng / Nhà thầu]<\/code><br>\n  - Số tài khoản: <code>[CẦN ĐIỀN: Số tài khoản]<\/code> tại Ngân hàng: <code>[CẦN ĐIỀN: Tên ngân hàng &amp; Chi nhánh]<\/code><\/p>\n  <p style=\"text-align:right; margin-top:7px;\">\n    <em><code>[CẦN ĐIỀN: Địa điểm]<\/code>, ngày <code>[CẦN ĐIỀN]<\/code> tháng 12 năm 2026<\/em><br>\n    <strong>ĐẠI DIỆN NHÀ THẦU<\/strong><br>\n    <em><code>[CẦN ĐIỀN: Chức vụ, Họ tên &amp; Ký đóng dấu]<\/code><\/em>\n  <\/p>\n<\/div>\n\n<h2>2. Checklist 6 Giấy tờ Bắt buộc Kẹp cùng Hồ sơ Nộp Kho bạc (theo NĐ 254)<\/h2>\n<table>\n  <thead>\n    <tr><th style=\"width:7%;\">STT<\/th><th style=\"width:35%;\">Tên giấy tờ / Hồ sơ kẹp cùng<\/th><th>Điểm cần kiểm tra trước khi nộp<\/th><\/tr>\n  <\/thead>\n  <tbody>\n    <tr><td>1<\/td><td><strong>Hợp đồng xây dựng &amp; Phụ lục HĐ<\/strong> (nếu có)<\/td><td>Bản gốc/sao y có đủ dấu giáp lai, khớp số <code>08/2026/HĐTC<\/code> ngày <code>01/10/2026<\/code>.<\/td><\/tr>\n    <tr><td>2<\/td><td><strong>Biên bản Nghiệm thu Khối lượng Hoàn thành<\/strong><\/td><td>Ghi đầy đủ ngày ký <code>15/12/2026<\/code>, đủ chữ ký &amp; dấu các bên (tránh lỗi để trống ngày).<\/td><\/tr>\n    <tr><td>3<\/td><td><strong>Phụ lục 03a (Mẫu 03.a/TT theo NĐ 254)<\/strong><\/td><td>Bảng xác định giá trị KLHT có tách rõ cột thu hồi tạm ứng 30% và 5% giữ lại.<\/td><\/tr>\n    <tr><td>4<\/td><td><strong>Giấy Đề nghị Thanh toán (Bản vừa tạo)<\/strong><\/td><td>Khớp 100% số tiền <code>1.300.000.000 đ<\/code> với dòng giải ngân trên Phụ lục 03a.<\/td><\/tr>\n    <tr><td>5<\/td><td><strong>Hóa đơn Giá trị gia tăng (VAT 8%)<\/strong><\/td><td>Xuất đúng mã số thuế, đúng tên dự án và giá trị nghiệm thu tương ứng.<\/td><\/tr>\n    <tr><td>6<\/td><td><strong>Giấy đề nghị rút vốn / Bảo lãnh<\/strong> (nếu hợp đồng yêu cầu)<\/td><td>Kiểm tra thời hạn hiệu lực bảo lãnh thực hiện hợp đồng / bảo lãnh tạm ứng còn hiệu lực.<\/td><\/tr>\n  <\/tbody>\n<\/table>", "answer_source": "Đề bài dự án mới Cải tạo Trụ sở Viện IBST-S (HĐ 08/2026/HĐTC)", "guide_pdf_href": "./TacVu_3_Tao_De_Nghi_Thanh_Toan_Va_Checklist/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_3_Tao_De_Nghi_Thanh_Toan_Va_Checklist/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_3_Tao_De_Nghi_Thanh_Toan_Va_Checklist/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_3_Tao_De_Nghi_Thanh_Toan_Va_Checklist/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/nnniuv.zip", "zip_name": "TT3_Tai_Lieu_Mau_Tao_De_Nghi_Thanh_Toan.zip", "zip_size": "272.7 KB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFFSURBVFiF7ZfBDcMwCEWRPIBH8uoeyQNEovDBTpWqvfIPtaLI4eWAgA+26Lclf/KTLLHV7N2ndG1m8jU4yDAXm86r69VnW8OgGzmI+Whem1nBbd+oiJrZvRZaYmlXLqL4kjDjURYSKhnneeqnkJy1fO+2j75TRiBZuSUy4k1BzCD5ZZUYQrmEhSDDFsiwyVEJA7HCy3CiPSO6SkGgYPM3tBK+v2m7lgi8zgZjeT7ZrieWbZi9HlGSbl4cZHlQ4ewMczYYCuLC9aMT4urD7a6DaoKIhrPXzrYIB1loJ85nwIYYUxBMsChD3+DguedcNcGAjZ4XQ8N13DlIHgFG9mNz+UyMcrJvOaFjxQFKWcjIiO7ml79wEJzWNZKc2SYjcNmbjT7uGOUEX5CvPCJaS06246/QNAfZKvGbK6R89+tq8m39yS/yAgjYhVi5vBY9AAAAAElFTkSuQmCC"}];
+const STORAGE_KEY = "ibsts_bai_07_checks";
+let currentView = 'OVERVIEW';
+let stepMode = 'project';
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+
+function saveCheck(code, idx, val) {
+  const data = loadChecks();
+  if (!data[code]) data[code] = {};
+  data[code][idx] = val;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  updateProgress();
+}
+
+function isTaskDone(task, checks) {
+  const c = checks[task.code] || {};
+  return task.checklist.every((_, idx) => !!c[idx]);
+}
+
+function updateProgress() {
+  const checks = loadChecks();
+  let doneCount = 0;
+  TASKS.forEach(t => {
+    if (isTaskDone(t, checks)) doneCount++;
+  });
+  document.getElementById('progressPill').textContent = `Tiến độ: ${doneCount}/${TASKS.length} tác vụ`;
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const checks = loadChecks();
+  const box = document.getElementById('nav-group-tasks');
+  box.innerHTML = '';
+
+  TASKS.forEach(t => {
+    const btn = document.createElement('button');
+    btn.id = 'nav-' + t.code;
+    btn.className = 'nav-item' + (currentView === t.code ? ' active' : '');
+    btn.onclick = () => showView(t.code);
+    const done = isTaskDone(t, checks) ? '<span class="nav-done">✓</span>' : '';
+    btn.innerHTML = `<span class="nav-code">${esc(t.code)}</span><span>${esc(t.short_title)}</span>${done}`;
+    box.appendChild(btn);
+  });
+  document.getElementById('nav-OVERVIEW').className = 'nav-item' + (currentView === 'OVERVIEW' ? ' active' : '');
+}
+
+function togglePresenter() {
+  document.body.classList.toggle('presenter-mode');
+  const btn = document.getElementById('btnPresenter');
+  const on = document.body.classList.contains('presenter-mode');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '✖ Thoát Trình chiếu' : '🖥️ Chế độ Trình chiếu';
+}
+
+function copyText(text, btnId) {
+  const btn = document.getElementById(btnId);
+  const markCopied = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = '✓ Đã Copy!';
+    btn.classList.add('btn-teal');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('btn-teal'); }, 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+  } else {
+    fallbackCopy(text, markCopied);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) { alert('Trình duyệt chặn tự động copy — bạn vui lòng bôi đen bấm Ctrl+C.'); }
+  document.body.removeChild(ta);
+}
+
+function renderOverview() {
+  const cardsHtml = TASKS.map(t => `
+    <div class="task-card" onclick="showView('${t.code}')">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+          <span class="badge badge-navy">${esc(t.code)} • ${esc(t.group)}</span>
+          <span class="badge badge-teal">${esc(t.time_saved)}</span>
+        </div>
+        <h3 style="margin:0 0 8px 0; color:var(--navy-dark); font-size:1.05rem;">${esc(t.short_title)}</h3>
+        <ul style="margin:0 0 10px 0; padding-left:18px; font-size:0.9rem; color:#334155;">
+          <li>${t.outcomes[0]}</li>
+          <li>${t.outcomes[1]}</li>
+        </ul>
+      </div>
+      <div style="border-top:1px solid #E2E8F0; padding-top:9px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="badge badge-${t.ai_config.effort_tone}">${esc(t.ai_config.model)} · ${esc(t.ai_config.effort)}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${t.download_url ? `<a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal" style="padding:3px 9px; font-size:0.78rem;" onclick="event.stopPropagation()">⬇️ Tải .zip</a>` : ''}
+          <span style="font-size:0.85rem; font-weight:700; color:var(--navy);">Mở hướng dẫn &rarr;</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const qrGridHtml = TASKS.map((t, i) => `
+    <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+      <div>
+        <span class="badge badge-navy">${esc(t.code)}</span>
+        <div style="font-weight:700; font-size:0.92rem; margin:6px 0 4px; color:var(--navy-dark);">${esc(t.short_title)}</div>
+      </div>
+      ${t.qr_data_uri ? `<img src="${t.qr_data_uri}" alt="QR ${esc(t.code)}" style="width:116px; height:116px; border:1px solid #CBD5E1; border-radius:6px; background:#fff; margin:6px 0;">` : ''}
+      <div style="width:100%;">
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;"><code>${esc(t.zip_size)}</code></div>
+        <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal" style="padding:4px 10px; font-size:0.8rem;">⬇️ Tải .zip</a>
+          <button id="btnCopyQr${i}" class="btn btn-outline" style="padding:4px 9px; font-size:0.8rem;" onclick="copyText(TASKS[${i}].download_url, 'btnCopyQr${i}')">📋 Link</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="hero">
+      <div style="font-size:0.82rem; font-weight:700; letter-spacing:0.06em; opacity:0.9;">VIỆN KHOA HỌC CÔNG NGHỆ XÂY DỰNG (IBST-S) • BÀI 7 THỰC CHIẾN</div>
+      <h1>Bài 7: Dùng AI xử lý bộ Hồ sơ Thanh toán<br>(Thuế CS5 • 3 Tác vụ Thiết yếu)</h1>
+      <p>Bộ học liệu đóng gói riêng cho Bài 7 gồm hướng dẫn từng bước, Skill nạp Claude Project, Prompt mẫu, Đáp án đối chiếu và liên kết tải nhanh gói tài liệu mẫu (.zip) kèm mã QR.</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">Phạm vi Bài học</div><div class="kpi-val">3 Tác vụ (TT-1..TT-3)</div><div class="kpi-sub">Đối soát 95 mục · Tiền kiểm Kho bạc · Tạo ĐNTT mới</div></div>
+      <div class="kpi teal"><div class="kpi-label">Hiệu quả Thời gian</div><div class="kpi-val">Tiết kiệm 85 – 90%</div><div class="kpi-sub">Kiểm tra dòng tiền &amp; soạn ĐNTT chỉ 5–10 phút</div></div>
+      <div class="kpi amber"><div class="kpi-label">Cấu hình Trọng tâm</div><div class="kpi-val">Claude Sonnet · Create files</div><div class="kpi-sub">Bật Create and edit files (Python) cho TT-1 &amp; TT-3</div></div>
+      <div class="kpi"><div class="kpi-label">Đóng gói Độc lập</div><div class="kpi-val">Gói Tài nguyên Gọn nhẹ</div><div class="kpi-sub">Không chứa file gốc · Tải .zip qua Link/QR khi thực hành</div></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">1. Chọn nhanh 1 trong 3 Tác vụ của Bài 7</h2>
+      <div class="task-grid">${cardsHtml}</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. Tải Bộ Tài liệu Mẫu (.zip) &amp; Mã QR Thực hành</h2>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">Thư mục này chỉ chứa tài nguyên và hướng dẫn; vui lòng tải bộ file mẫu bằng nút <strong>Tải .zip</strong> hoặc quét mã QR trước khi nạp vào Claude Pro.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">${qrGridHtml}</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. Hướng dẫn Chọn Model &amp; Mức Suy luận (Tối ưu Token)</h2>
+      <table>
+        <thead>
+          <tr><th style="width:26%;">Tác vụ</th><th style="width:20%;">Model</th><th style="width:24%;">Mức suy luận &amp; Công cụ</th><th>Lý do tối ưu</th></tr>
+        </thead>
+        <tbody><tr><td><strong>TT-1: Đối soát 95 mục (Python)</strong></td><td><strong>Claude Sonnet</strong></td><td><code>Medium + bật Create and edit files</code></td><td>Claude viết &amp; chạy Python đọc trực tiếp Excel/Word để cộng trừ chính xác 100%.</td></tr><tr><td><strong>TT-2: Tiền kiểm 5 lỗi Kho bạc</strong></td><td><strong>Claude Sonnet</strong></td><td><code>Medium</code></td><td>Cân bằng tốt giữa khả năng đọc chéo 4 chứng từ và tiết kiệm quota.</td></tr><tr><td><strong>TT-3: Tạo Giấy ĐNTT &amp; Checklist mới</strong></td><td><strong>Claude Sonnet</strong></td><td><code>Low + bật Create and edit files</code></td><td>Mẫu khung và đề bài đã rõ, chạy 10–15 giây và xuất Artifact/.docx trực tiếp.</td></tr></tbody>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">3 Lưu ý Cốt lõi khi Thực hành Bài 7</div>
+        <ol style="margin:0;"><li><strong>Mỗi Tác vụ = 1 <code>+ New chat</code> mới:</strong> Tránh làm dồn cả 3 tác vụ vào cùng một cuộc trò chuyện để giữ Claude tỉnh táo và tiết kiệm token.</li><li><strong>Bật sẵn <code>Settings &rarr; Capabilities &rarr; Create and edit files</code>:</strong> Bắt buộc cho <strong>TT-1</strong> (chạy Python đọc Excel) và <strong>TT-3</strong> (xuất Artifact/Word).</li><li><strong>Tải gói <code>.zip</code> từ Link/QR trước khi làm bài:</strong> Mỗi gói đã chuẩn hóa 100% sang <code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>.</li></ol>
+      </div>
+    </div>
+  `;
+}
+
+function renderTaskDetail(code) {
+  const idx = TASKS.findIndex(t => t.code === code);
+  const t = TASKS[idx];
+  const prev = idx > 0 ? TASKS[idx - 1] : null;
+  const next = idx < TASKS.length - 1 ? TASKS[idx + 1] : null;
+  const checks = loadChecks();
+  const taskChecks = checks[t.code] || {};
+
+  const outcomesHtml = t.outcomes.map(o => `<li>${o}</li>`).join('');
+  const filesHtml = t.sample_files.map(f => `
+    <tr>
+      <td><code>${esc(f.name)}</code></td>
+      <td>${esc(f.desc)}</td>
+      <td>${f.upload ? '<span class="c-green">Tải lên Claude</span>' : '<span class="c-red">Chỉ mở xem, KHÔNG tải</span>'}</td>
+    </tr>
+  `).join('');
+
+  const uploadWarn = t.upload_warning ? `<div class="box box-warn"><div class="box-title">Lưu ý tránh tốn Token</div>${t.upload_warning}</div>` : '';
+
+  const step1Body = stepMode === 'project'
+    ? `<ol style="margin:6px 0 0;">
+         <li>Mở <code>claude.ai</code> &rarr; cột trái bấm <strong>Projects</strong> &rarr; bấm <strong>+ New project</strong>.</li>
+         <li>Đặt tên: <code>${esc(t.project_name)}</code>.</li>
+         <li>Bấm nút <strong>Copy Skill</strong> bên dưới (hoặc mở <code>02_Skill_Nap_Claude_Project.txt</code>) và dán vào ô <strong>Project instructions</strong> &rarr; bấm <strong>Save</strong>.</li>
+       </ol>`
+    : `<ol style="margin:6px 0 0;">
+         <li>Mở <code>claude.ai</code> &rarr; bấm <strong>+ New chat</strong> bình thường.</li>
+         <li>Kéo thả trực tiếp file <code>02_Skill_Nap_Claude_Project.txt</code> vào khung chat <em>cùng lúc</em> với các tài liệu mẫu đã giải nén ở Bước 2.</li>
+       </ol>`;
+
+  const step2Html = t.step2_actions.map(s => `<li>${s}</li>`).join('');
+
+  const followupsHtml = t.prompt_followups.map((fp, i) => `
+    <div class="copy-box">
+      <div class="copy-head">
+        <strong>${esc(fp.label)}</strong>
+        <button id="btnCopyFu${i}" class="btn btn-outline" onclick="copyText(TASKS[${idx}].prompt_followups[${i}].text, 'btnCopyFu${i}')">📋 Copy Prompt này</button>
+      </div>
+      <pre>${esc(fp.text)}</pre>
+    </div>
+  `).join('');
+
+  const checklistHtml = t.checklist.map((item, cIdx) => {
+    const checked = taskChecks[cIdx] ? 'checked' : '';
+    return `
+      <label class="check-item">
+        <input type="checkbox" ${checked} onchange="saveCheck('${t.code}', ${cIdx}, this.checked)">
+        <span>${item}</span>
+      </label>
+    `;
+  }).join('');
+
+  const tipsHtml = t.tips.map(tp => `<li>${tp}</li>`).join('');
+
+  return `
+    <div class="detail-nav no-print">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="showView('OVERVIEW')">&larr; Về Tổng quan</button>
+        <a class="btn btn-outline" href="${t.guide_pdf_href}" target="_blank">📄 Mở PDF Hướng dẫn in</a>
+        <a class="btn btn-outline" href="${t.answer_pdf_href}" target="_blank">✅ Mở PDF Đáp án in</a>
+      </div>
+      <div style="display:flex; gap:8px;">
+        ${prev ? `<button class="btn btn-outline" onclick="showView('${prev.code}')">&larr; ${prev.code}</button>` : ''}
+        ${next ? `<button class="btn btn-primary" onclick="showView('${next.code}')">Tiếp theo: ${next.code} &rarr;</button>` : ''}
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
+        <span class="badge badge-navy">${esc(t.code)} • ${esc(t.group)}</span>
+        <span class="badge badge-teal">${esc(t.ai_config.model)}</span>
+        <span class="badge badge-${t.ai_config.effort_tone}">Mức: ${esc(t.ai_config.effort)}</span>
+        <span class="badge badge-amber">Thời lượng: ${esc(t.duration)}</span>
+      </div>
+      <h1 style="margin:0 0 10px 0; font-size:1.45rem; color:var(--navy-dark);">${esc(t.title)}</h1>
+
+      <h2 class="section-title">1. Mục tiêu, Kết quả Làm được &amp; Cấu hình Claude Pro</h2>
+      <ul style="margin-top:4px;">${outcomesHtml}</ul>
+
+      <div class="time-compare">
+        <div><span style="font-size:0.8rem; color:var(--muted);">Cách làm cũ</span><br><strong>${esc(t.time_old)}</strong></div>
+        <div style="font-size:1.2rem; color:var(--teal); font-weight:800;">&rarr;</div>
+        <div><span style="font-size:0.8rem; color:var(--muted);">Với Claude Pro</span><br><strong class="c-green">${esc(t.time_new)}</strong></div>
+        <div style="font-size:1.2rem; color:var(--teal); font-weight:800;">=</div>
+        <div><span style="font-size:0.8rem; color:var(--muted);">Hiệu quả</span><br><strong class="c-green">${esc(t.time_saved)}</strong></div>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-title">Cấu hình Claude Pro khuyên dùng (Tối ưu Token)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; margin:6px 0;">
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">MODEL</div><strong>${esc(t.ai_config.model)}</strong></div>
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">MỨC SUY LUẬN (EFFORT)</div><strong>${esc(t.ai_config.effort)}</strong></div>
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">CÔNG CỤ CẦN BẬT</div><strong>${esc(t.ai_config.tools)}</strong></div>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.9rem;"><strong>Lý do:</strong> ${esc(t.ai_config.token_tip)}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. Tải Bộ Tài liệu Mẫu (.zip) &amp; Danh sách File Bên Trong</h2>
+      ${t.download_url ? `
+      <div class="box box-info" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="flex:1; min-width:250px;">
+          <div style="font-weight:800; color:var(--navy-dark); margin-bottom:4px;">📦 Tải trọn bộ Tài liệu mẫu (.zip) để giải nén thực hành</div>
+          <div style="font-size:0.88rem; margin-bottom:8px;">
+            File: <code>${esc(t.zip_name)}</code> (${esc(t.zip_size)}) · Link: <a href="${esc(t.download_url)}" target="_blank" style="color:var(--teal); font-weight:700; word-break:break-all;">${esc(t.download_url)}</a>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal">⬇️ Tải trọn bộ .zip</a>
+            <button id="btnCopyDl" class="btn btn-outline" onclick="copyText(TASKS[${idx}].download_url, 'btnCopyDl')">📋 Copy link tải</button>
+          </div>
+        </div>
+        ${t.qr_data_uri ? `<div style="text-align:center; flex-shrink:0;"><img src="${t.qr_data_uri}" alt="QR ${esc(t.code)}" style="width:98px; height:98px; border:1px solid #CBD5E1; border-radius:6px; background:#fff; display:block;"><span style="font-size:0.75rem; color:var(--muted); font-weight:600;">Quét QR tải .zip</span></div>` : ''}
+      </div>` : ''}
+      <table>
+        <thead><tr><th style="width:38%;">Tên file trong gói .zip</th><th>Mô tả</th><th style="width:20%;">Thao tác trên Claude</th></tr></thead>
+        <tbody>${filesHtml}</tbody>
+      </table>
+      ${uploadWarn}
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. Thực hành Từng bước (Step-by-Step)</h2>
+      <div class="tabs no-print">
+        <button class="tab-btn ${stepMode === 'project' ? 'active' : ''}" onclick="setStepMode('project')">&#9733; Cách 1: Dùng Claude Project (Khuyên dùng)</button>
+        <button class="tab-btn ${stepMode === 'quick' ? 'active' : ''}" onclick="setStepMode('quick')">&#9889; Cách 2: Chạy nhanh 30 giây (Không cần Project)</button>
+      </div>
+
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 1</span><strong>Nạp Skill chuyên môn</strong></div>
+        ${step1Body}
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 2</span><strong>Chọn Model / Mức suy luận &amp; Tải tài liệu mẫu (sau khi giải nén .zip)</strong></div>
+        <ol style="margin:6px 0 0;">${step2Html}</ol>
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 3</span><strong>Dán Prompt Chính &amp; Chạy</strong></div>
+        <ol style="margin:6px 0 0;">
+          <li>Bấm nút <strong>Copy Prompt chính</strong> ở Mục 4 bên dưới, dán vào ô chat và nhấn <strong>Enter</strong>.</li>
+          <li>${t.step3_note}</li>
+        </ol>
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 4</span><strong>Tự kiểm tra Đáp án &amp; Thử Prompt đẩy sâu</strong></div>
+        <ol style="margin:6px 0 0;">
+          <li>Tích vào Checklist bên dưới và bấm nút <strong>Hiện Đáp án Chuẩn</strong> để đối chiếu.</li>
+          <li>Nếu muốn khai thác sâu hơn, copy tiếp Prompt mở rộng A hoặc B dán nối vào cùng chat.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">4. Hộp Copy Nhanh 1-Click (Skill &amp; Prompt)</h2>
+      <div class="copy-box">
+        <div class="copy-head">
+          <div><strong>Skill nạp Project (<code>02_Skill_Nap_Claude_Project.txt</code>)</strong> · <a href="${t.skill_txt_href}" target="_blank">Mở file .txt</a></div>
+          <button id="btnCopySkill" class="btn btn-primary" onclick="copyText(TASKS[${idx}].skill_text, 'btnCopySkill')">📋 Copy toàn bộ Skill</button>
+        </div>
+        <details>
+          <summary style="cursor:pointer; font-weight:600; color:var(--navy);">Xem trước nội dung Skill (bấm để mở/thu gọn)</summary>
+          <pre style="margin-top:8px;">${esc(t.skill_text)}</pre>
+        </details>
+      </div>
+
+      <div class="copy-box" style="border-color:#99F6E4; background:#F0FDFA;">
+        <div class="copy-head">
+          <div><strong>PROMPT CHÍNH (Copy dán vào ô Chat Claude Pro)</strong> · <a href="${t.prompt_txt_href}" target="_blank">Mở file .txt</a></div>
+          <button id="btnCopyMain" class="btn btn-teal" onclick="copyText(TASKS[${idx}].prompt_main, 'btnCopyMain')">📋 Copy Prompt chính</button>
+        </div>
+        <pre>${esc(t.prompt_main)}</pre>
+      </div>
+
+      ${followupsHtml}
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">5. Checklist Tự chấm &amp; Đáp án Chuẩn (Ẩn/Hiện khi giảng bài)</h2>
+      <div style="margin-bottom:14px;">${checklistHtml}</div>
+
+      <div class="no-print" style="margin-bottom:12px;">
+        <button id="btnToggleAns" class="btn btn-amber" onclick="toggleAnswer()">👁️ Hiện Đáp án Chuẩn để Đối chiếu</button>
+      </div>
+
+      <div id="answerReveal" class="hidden" style="border-top:2px dashed var(--border); padding-top:12px;">
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Nguồn đối chiếu: <strong>${esc(t.answer_source)}</strong></div>
+        ${t.answer_html}
+      </div>
+
+      <div class="box box-danger" style="margin-top:14px;">
+        <div class="box-title">&#9888; Điểm Kỹ sư Chốt (Human Gate) &amp; Lưu ý Thực tế</div>
+        <ul style="margin:0;">${tipsHtml}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function setStepMode(mode) {
+  stepMode = mode;
+  renderMain();
+}
+
+function toggleAnswer() {
+  const box = document.getElementById('answerReveal');
+  const btn = document.getElementById('btnToggleAns');
+  if (!box || !btn) return;
+  const hidden = box.classList.toggle('hidden');
+  btn.textContent = hidden ? '👁️ Hiện Đáp án Chuẩn để Đối chiếu' : '🙈 Ẩn Đáp án Chuẩn';
+}
+
+function renderMain() {
+  const main = document.getElementById('mainArea');
+  if (currentView === 'OVERVIEW') {
+    main.innerHTML = renderOverview();
+  } else {
+    main.innerHTML = renderTaskDetail(currentView);
+  }
+  renderSidebar();
+}
+
+function showView(viewId) {
+  const valid = viewId === 'OVERVIEW' || TASKS.some(t => t.code === viewId);
+  currentView = valid ? viewId : 'OVERVIEW';
+  if (history.replaceState) {
+    history.replaceState(null, '', '#' + currentView);
+  }
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function init() {
+  const hash = (location.hash || '').replace('#', '').trim();
+  if (hash && (hash === 'OVERVIEW' || TASKS.some(t => t.code === hash))) {
+    currentView = hash;
+  }
+  updateProgress();
+  renderMain();
+})();
+</script>
+</body>
+</html>
