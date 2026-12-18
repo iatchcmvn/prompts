@@ -713,8 +713,6 @@ function renderTaskDetail(code) {
     <div class="detail-nav no-print">
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="showView('OVERVIEW')">&larr; Về Tổng quan</button>
-        <a class="btn btn-outline" href="${t.guide_pdf_href}" target="_blank">📄 Mở PDF Hướng dẫn in</a>
-        <a class="btn btn-outline" href="${t.answer_pdf_href}" target="_blank">✅ Mở PDF Đáp án in</a>
       </div>
       <div style="display:flex; gap:8px;">
         ${prev ? `<button class="btn btn-outline" onclick="showView('${prev.code}')">&larr; ${prev.code}</button>` : ''}
@@ -811,7 +809,7 @@ function renderTaskDetail(code) {
       <h2 class="section-title">4. Hộp Copy Nhanh 1-Click (Skill &amp; Prompt)</h2>
       <div class="copy-box">
         <div class="copy-head">
-          <div><strong>Skill nạp Project (<code>02_Skill_Nap_Claude_Project.txt</code>)</strong> · <a href="${t.skill_txt_href}" target="_blank">Mở file .txt</a></div>
+          <div><strong>Skill nạp Project (<code>02_Skill_Nap_Claude_Project.txt</code>)</strong></div>
           <button id="btnCopySkill" class="btn btn-primary" onclick="copyText(TASKS[${idx}].skill_text, 'btnCopySkill')">📋 Copy toàn bộ Skill</button>
         </div>
         <details>
@@ -822,7 +820,7 @@ function renderTaskDetail(code) {
 
       <div class="copy-box" style="border-color:#99F6E4; background:#F0FDFA;">
         <div class="copy-head">
-          <div><strong>PROMPT CHÍNH (Copy dán vào ô Chat Claude Pro)</strong> · <a href="${t.prompt_txt_href}" target="_blank">Mở file .txt</a></div>
+          <div><strong>PROMPT CHÍNH (Copy dán vào ô Chat Claude Pro)</strong></div>
           <button id="btnCopyMain" class="btn btn-teal" onclick="copyText(TASKS[${idx}].prompt_main, 'btnCopyMain')">📋 Copy Prompt chính</button>
         </div>
         <pre>${esc(t.prompt_main)}</pre>
