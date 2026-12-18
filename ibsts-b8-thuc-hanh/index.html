@@ -442,12 +442,23 @@
     .main { padding: 0; max-width: 100%; }
     .card { box-shadow: none; break-inside: avoid; }
   }
+  .logos{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:5px 12px;border-bottom:3px solid #FF6B1A}
+  .logos .alm{height:44px;width:auto;display:block}
+  .logos .iatc{height:30px;width:auto;display:block}
+  .cover{position:relative;max-width:1100px;margin:14px auto 0;border-radius:16px;overflow:hidden;background:#0B1F3A}
+  .cover img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+  .cover .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 14px;background:linear-gradient(transparent,rgba(11,31,58,.92));color:#fff}
+  .cover .tag{display:inline-block;background:#FF6B1A;color:#fff;font-weight:800;font-size:.8rem;padding:3px 11px;border-radius:999px}
+  .cover .ttl{font-size:1.5rem;font-weight:800;margin-top:6px}
+  .cover .sub{font-size:.85rem;opacity:.9}
+  @media(max-width:640px){.logos .alm{height:36px}.logos .iatc{height:24px}.cover .ttl{font-size:1.15rem}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
+    <span class="logos"><img class="alm" src="../ibsts-assets/logo-alm.png" alt="ALM"><img class="iatc" src="../ibsts-assets/logo-iatc.png" alt="IATC"></span>
     <span class="brand-pill">IBST-S</span>
     <span>Bài 8 • Trình chiếu &amp; Thực hành AI (Claude Pro)</span>
   </div>
@@ -457,6 +468,8 @@
     <button class="btn btn-ghost" onclick="window.print()">🖨️ In trang</button>
   </div>
 </header>
+
+<div class="cover"><img src="../ibsts-assets/bai8.jpg" alt="Bài 8"><div class="cap"><span class="tag">Bài 8</span><div class="ttl">Hồ sơ Kiểm định – Thực hành cùng AI</div><div class="sub">Trung tâm IATC – Học viện AI Lab Mastery · Lớp AI ngành xây dựng · IBST/S · 19/12/2026</div></div></div>
 
 <div class="shell">
   <aside class="sidebar">
