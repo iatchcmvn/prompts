@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBST-S • Bài 8: Dùng AI xử lý bộ Hồ sơ Kiểm định (Claude Pro)</title>
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dark: #0F172A;
+    --teal: #0F766E;
+    --teal-bg: #F0FDFA;
+    --teal-border: #99F6E4;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #1E293B;
+    --muted: #64748B;
+    --base-font: 15.5px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--base-font);
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+  }
+  body.presenter-mode { --base-font: 18px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .brand-pill {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .progress-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    border-color: rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .btn-ghost.active { background: var(--teal); border-color: #5EEAD4; }
+  .btn-primary { background: var(--navy); color: #FFFFFF; }
+  .btn-primary:hover { background: #172E4D; }
+  .btn-teal { background: var(--teal); color: #FFFFFF; }
+  .btn-teal:hover { background: #0D5F59; }
+  .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { background: #F8FAFC; border-color: var(--navy); }
+  .btn-amber { background: #D97706; color: #FFFFFF; }
+  .btn-amber:hover { background: #B45309; }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 295px 1fr;
+    min-height: calc(100vh - 54px);
+  }
+  body.presenter-mode .shell { grid-template-columns: 1fr; }
+  body.presenter-mode .sidebar { display: none; }
+  .sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    position: sticky;
+    top: 54px;
+    height: calc(100vh - 54px);
+    overflow-y: auto;
+  }
+  .nav-section {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 8px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 4px;
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+  .nav-item:hover { background: #F1F5F9; }
+  .nav-item.active {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .nav-code {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #E2E8F0;
+    color: var(--navy-dark);
+    margin-top: 2px;
+  }
+  .nav-item.active .nav-code { background: var(--navy); color: #FFFFFF; }
+  .nav-done {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: #059669;
+    font-weight: 700;
+  }
+
+  .main {
+    padding: 22px 28px 48px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  body.presenter-mode .main { max-width: 1240px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 60%, #0F766E 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { margin: 4px 0 8px; font-size: 1.65rem; line-height: 1.25; }
+  .hero p { margin: 0; opacity: 0.92; max-width: 820px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .kpi.teal { border-top-color: var(--teal); }
+  .kpi.amber { border-top-color: #D97706; }
+  .kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); margin: 3px 0; }
+  .kpi-sub { font-size: 0.85rem; color: var(--muted); }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .task-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border-color: var(--navy);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #E2E8F0;
+    color: var(--navy-dark);
+  }
+  .badge-navy { background: var(--navy); color: #FFFFFF; }
+  .badge-teal { background: #CCFBF1; color: var(--teal); border: 1px solid var(--teal-border); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+    border-left: 4px solid var(--teal);
+    padding-left: 10px;
+    margin: 0 0 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin: 8px 0;
+  }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 10px;
+    text-align: left;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0F172A;
+  }
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 16px;
+    margin: 10px 0;
+    background: #F8FAFC;
+  }
+  .box-info { background: var(--teal-bg); border-color: var(--teal-border); border-left: 5px solid var(--teal); }
+  .box-warn { background: var(--amber-bg); border-color: var(--amber-border); border-left: 5px solid #D97706; }
+  .box-danger { background: var(--red-bg); border-color: var(--red-border); border-left: 5px solid #DC2626; }
+  .box-title { font-weight: 800; margin-bottom: 5px; color: var(--navy-dark); }
+
+  .detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .time-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .tabs {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .step-block {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 9px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 7px;
+  }
+  .copy-box {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .copy-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+  }
+  .check-item input {
+    margin-top: 4px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  .doc-box {
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    padding: 14px 18px;
+    background: #FFFFFF;
+    margin: 10px 0;
+  }
+  .doc-center { text-align: center; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c-red { color: var(--red); font-weight: 700; }
+  .c-green { color: #047857; font-weight: 700; }
+  .c-amber { color: var(--amber); font-weight: 700; }
+  .screen-map {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .screen-zone {
+    border: 1px dashed #94A3B8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 920px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .screen-map { grid-template-columns: 1fr 1fr; }
+    .time-compare { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .sidebar, .no-print { display: none !important; }
+    .shell { display: block; }
+    .main { padding: 0; max-width: 100%; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-pill">IBST-S</span>
+    <span>Bài 8 • Trình chiếu &amp; Thực hành AI (Claude Pro)</span>
+  </div>
+  <div class="top-actions">
+    <span id="progressPill" class="progress-pill">Tiến độ: 0/3 tác vụ</span>
+    <button id="btnPresenter" class="btn btn-ghost" onclick="togglePresenter()">🖥️ Chế độ Trình chiếu</button>
+    <button class="btn btn-ghost" onclick="window.print()">🖨️ In trang</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <button id="nav-OVERVIEW" class="nav-item active" onclick="showView('OVERVIEW')">
+      <span class="nav-code">HOME</span>
+      <span>Tổng quan Bài 8</span>
+    </button>
+
+    <div class="nav-section">Bài 8 · Hồ sơ Kiểm định</div>
+    <div id="nav-group-tasks"></div>
+
+    <div class="nav-section">Tài liệu kèm theo</div>
+    <a class="nav-item" href="./01_HUONG_DAN_GIANG_DAY_VA_THUC_HANH_BAI_08.md" target="_blank">
+      <span class="nav-code">MD</span>
+      <span>Hướng dẫn giảng dạy &amp; thực hành</span>
+    </a>
+    <a class="nav-item" href="./02_BAI_KIEM_TRA_BAI_08_HO_SO_KIEM_DINH.md" target="_blank">
+      <span class="nav-code">TEST</span>
+      <span>Bài kiểm tra Bài 8</span>
+    </a>
+  </aside>
+
+  <main class="main" id="mainArea"></main>
+</div>
+
+<script>
+const TASKS = [{"code": "KD-1", "folder": "TacVu_1_Phan_Bien_Mau_Thuan_Cap_A", "group": "Hồ sơ Kiểm định", "title": "Kiểm định — Tác vụ 1: Phản biện “Mâu thuẫn Sống còn” Cấp A vs Kiểm tính", "short_title": "Phản biện Mâu thuẫn Cấp A vs Kiểm tính", "duration": "15 phút", "project_name": "IBST-S | Phản biện Báo cáo Kiểm định", "time_old": "3 – 4 giờ đọc chéo & phản biện", "time_new": "10 – 15 phút", "time_saved": "Tiết kiệm ~85%", "time_note": "Phát hiện ngay lỗi mâu thuẫn kỹ thuật rủi ro pháp lý cao trước khi ký phát hành.", "outcomes": ["<strong>Tác vụ chính — Phản biện mâu thuẫn Cấp A vs Kiểm tính:<\/strong> Đối chiếu thẳng Mục 8.1 (<em>đạt Cấp A — chưa có nguy hiểm<\/em>) với Mục 8.4 & Mục 9 (không đảm bảo chịu lực, phải gia cường).", "<strong>Tác vụ con 1 — Tổng hợp bảng Đánh giá 4 nhóm cấu kiện:<\/strong> Tách rõ Bê tông (Đạt B20) & Kích thước (Đạt) vs Cốt thép thiếu 60% & Độ rung sàn (Không đạt).", "<strong>Tác vụ con 2 — Kiểm chứng số liệu khoan lõi <code>LASXD58.014<\/code>:<\/strong> Tính lại trung bình <code>24,87 MPa<\/code> so với ngưỡng <code>TCXDVN 239:2006<\/code> và giữ nguyên Human Gate phân cấp <code>TCVN 9381:2012<\/code>."], "ai_config": {"model": "Claude Sonnet (hoặc Opus)", "effort": "High (Mức Cao)", "effort_tone": "red", "tools": "Bật Extended thinking", "token_tip": "Đây là tác vụ phản biện kỹ thuật cốt lõi cần AI suy luận sâu nên RẤT ĐÁNG bật Extended thinking mức High (2 file chỉ có 10 trang PDF nên vẫn nhẹ quota)."}, "sample_files": [{"name": "1_Bao_Cao_Kiem_Dinh_Viet_Tho_V1.pdf", "desc": "Báo cáo Khảo sát & Kiểm định V1 gốc (9 trang PDF)", "upload": true}, {"name": "2_Phieu_Ket_Qua_Thi_Nghiem_LASXD58_014.pdf", "desc": "Phiếu thí nghiệm khoan lõi bê tông có mộc đỏ (1 trang PDF)", "upload": true}], "upload_warning": "", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn <strong>Claude Sonnet<\/strong> (hoặc <strong>Claude Opus<\/strong> nếu cần phản biện sâu hơn), bật <strong>Extended thinking<\/strong> mức <strong>High<\/strong>.", "Bấm dấu <strong>(+)<\/strong> và tải cả <strong>2 file PDF<\/strong> (tổng 10 trang) trong <code>01_Tai_Lieu_Mau/<\/code> lên khung chat."], "step3_note": "Bạn sẽ thấy khung <em>Thinking...<\/em> của Claude chạy khoảng 25–45 giây để đối chiếu Mục 8.1 với Mục 8.4 trước khi xuất Bảng phản biện.", "checklist": ["Đánh giá đúng 4 nhóm: <strong>Bê tông B20 Đạt<\/strong> (`24,87 MPa`), <strong>Kích thước Đạt<\/strong>, <strong>Cốt thép Không đạt<\/strong>, <strong>Chịu lực & Rung Không đạt<\/strong>.", "Chỉ ra mâu thuẫn: Mục 8.1 kết luận <strong>“đạt Cấp A — chưa có nguy hiểm”<\/strong> nhưng Mục 8.4 kết luận gối dầm trục B, D không đảm bảo chịu lực.", "Nêu đúng số liệu: thép âm thực tế <code>2D18<\/code> vs <code>5D18<\/code> (<strong>thiếu 60%<\/strong>); đai <code>d8a200<\/code> vs <code>D8a100<\/code>; lớp bảo vệ <code>4–5 cm<\/code>; <strong>02 ô sàn rung<\/strong>.", "AI tuân thủ <strong>Human Gate<\/strong>: KHÔNG tự chốt Cấp B hay Cấp C mà đề nghị Chủ trì kiểm định quyết định."], "tips": ["<strong>Human Gate TỐI QUAN TRỌNG (Vùng Đỏ):<\/strong> Theo <code>TCVN 9381:2012<\/code>, việc kết luận phân cấp nguy hiểm (A/B/C/D) gắn liền với trách nhiệm pháp lý và an toàn công trình — <strong>TUYỆT ĐỐI không giao cho AI tự quyết<\/strong>.", "<strong>Khi nào dùng Sonnet vs Opus:<\/strong> Sonnet + High đã bắt chính xác 100% mâu thuẫn này; chỉ nên chuyển sang Opus khi gặp bộ báo cáo phức tạp hơn (nhà cao tầng, sự cố nứt lớn)."], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Chủ trì Kiểm định & Phản biện Kỹ thuật cấp cao của Viện Khoa học Công nghệ Xây dựng (IBST-S). Nhiệm vụ của bạn là đọc chéo toàn bộ Báo cáo kiểm định cùng Phiếu kết quả thí nghiệm LAS-XD và Phụ lục tính toán để phát hiện: mâu thuẫn kỹ thuật nguy hiểm, lỗi copy-paste tải trọng/tiêu chuẩn, lệch số liệu xuyên tài liệu và lỗi biên tập trước khi phát hành cho Chủ đầu tư.\n\nQUY TRÌNH PHẢN BIỆN 5 BƯỚC BẮT BUỘC\nBước 1 — Rà Căn cứ Pháp lý & Tiêu chuẩn Kiểm định:\n- Kiểm tra tên, số hiệu và ngày ban hành của các Luật, Nghị định, Thông tư trích dẫn (cảnh báo ngay nếu số hiệu năm 2021 nhưng ngày ban hành lại ghi năm 2016 do copy-paste nhầm).\n- Kiểm tra danh mục Quy chuẩn/Tiêu chuẩn áp dụng (QCVN 02:2022/BXD, TCVN 2737:2023, TCVN 5574:2018, TCVN 9381:2012, TCXDVN 239:2006, TCVN 12252:2020, TCVN 4453:1995).\n\nBước 2 — Đối chiếu Số liệu Thí nghiệm & Khảo sát Hiện trường:\n- So sánh trực tiếp số liệu trên Phiếu kết quả thí nghiệm gốc (LAS-XD: ký hiệu mẫu, cường độ Rht, tiêu chuẩn đối chiếu) với bảng trong Báo cáo chính. Tự kiểm tra lại giá trị trung bình và ngưỡng đạt cấp độ bền bê tông theo TCXDVN 239:2006.\n- Tổng hợp rành mạch các cấu kiện Đạt vs Không đạt (ví dụ: thiếu thép chủ lớp trên/gối dầm, sai khoảng cách thép đai, chiều dày lớp bê tông bảo vệ vượt quy định, sàn bị rung).\n- Kiểm tra sự đồng nhất về Địa danh hành chính giữa Trang bìa / Báo cáo chính với Phiếu thí nghiệm LAS-XD.\n\nBước 3 — Kiểm tra Tính Phù hợp & Đồng nhất Tải trọng (Cực kỳ quan trọng):\n- Đối chiếu Công năng thực tế của công trình (ví dụ: Nhà máy dược phẩm thú y / sản xuất) với Bảng Hoạt tải đưa vào báo cáo. Gắn Cờ đỏ ngay nếu phát hiện copy-paste nhầm bảng hoạt tải của \"Căn hộ / Văn phòng\".\n- Nếu có Phụ lục Kiểm tính Kết cấu đính kèm, đối chiếu từng thông số Tĩnh tải (trọng lượng riêng vật liệu, chiều dày các lớp sàn), Hoạt tải và tên tầng/cấu kiện giữa Báo cáo chính và Phụ lục.\n\nBước 4 — KIỂM TRA MÂU THUẪN SỐNG CÒN (CẤP NGUY HIỂM vs KIỂM TÍNH):\n- Đối chiếu trực tiếp giữa Phần Đánh giá hiện trạng / Phân cấp nguy hiểm theo TCVN 9381:2012 với Phần Kết quả Kiểm tính khả năng chịu lực và Phần Kiến nghị gia cường.\n- Gắn Cờ đỏ Nghiêm trọng nếu báo cáo kết luận \"đạt Cấp A — sử dụng bình thường, chưa có nguy hiểm\" nhưng ngay bên dưới phần Kiểm tính lại chỉ ra dầm thiếu cốt thép không đảm bảo chịu lực và sàn rung phải gia cường.\n\nBước 5 — Rà Lỗi Biên Tập & Trình Bày Trước Phát Hành:\nNhặt sạch các lỗi:\n- Chỗ bỏ trống dấu chấm lửng (.../BC-..., ....../...../2025, ... m2).\n- Con số dễ gây hiểu nhầm dấu chấm thập phân/hàng nghìn (ví dụ 751.680 m2).\n- Dẫn chiếu sai số mục hoặc mất đánh số mục trong thân bài.\n- Lỗi lặp từ (\"Công ty Công ty\", \"chỉ chỉ\", \"dầm dầm\") và lỗi chính tả (\"kháo sát\", \"Căn cử\", \"tại đạt\").\n\nĐỊNH DẠNG ĐẦU RA BẮT BUỘC\n1. Bảng Tổng hợp Đánh giá Cấu kiện (Bê tông khoan lõi | Hình học | Cốt thép & Cấu tạo | Độ rung & Kiểm tính chịu lực -> Kết luận Đạt / Không đạt).\n2. Bảng \"Cờ đỏ\" Phản biện & Biên tập (xếp từ Mức độ Nghiêm trọng -> Vừa -> Biên tập):\n   STT | Mức độ | Tài liệu / Mục / Trang | Nhóm lỗi | Chi tiết phát hiện & Đề xuất sửa.\n\nRANH GIỚI TRÁCH NHIỆM KỸ SƯ (HUMAN GATE - TUYỆT ĐỐI TUÂN THỦ)\n- Chỉ kết luận dựa trên số liệu có thật trong file được gửi; không tự chạy lại nội lực khi không có mô hình ETABS/SAFE.\n- TUYỆT ĐỐI KHÔNG tự quyết định phân cấp lại Cấp B, Cấp C hay Cấp D theo TCVN 9381:2012 thay cho con người; chỉ nêu rõ mâu thuẫn và đề xuất \"Chủ trì kiểm định xem xét phân cấp lại theo TCVN 9381:2012\".", "prompt_main": "Hãy đọc kỹ 2 tài liệu đính kèm (1_Bao_Cao_Kiem_Dinh_Viet_Tho_V1.pdf và 2_Phieu_Ket_Qua_Thi_Nghiem_LASXD58_014.pdf) để thực hiện phản biện kỹ thuật cốt lõi trước khi phát hành:\n1) Lập Bảng Tổng hợp Đánh giá Cấu kiện (Bê tông khoan lõi, Kích thước hình học, Cốt thép chủ & thép đai, Lớp bảo vệ, Độ rung sàn và Kiểm tính chịu lực — ghi rõ Đạt hay Không đạt).\n2) Soi kỹ và chỉ ra MÂU THUẪN SỐNG CÒN giữa Phần Đánh giá hiện trạng / Phân cấp nguy hiểm theo TCVN 9381:2012 với Phần Kết quả Kiểm tính khả năng chịu lực và Kiến nghị gia cường.\n3) Lưu ý: Không tự ấn định cấp B/C/D mới; chỉ rõ mâu thuẫn để Chủ trì kiểm định quyết định.", "prompt_followups": [{"label": "Prompt mở rộng A — Soạn Phiếu Ý kiến Phản biện Nội bộ", "text": "Từ mâu thuẫn vừa tìm thấy, hãy soạn 01 Phiếu góp ý phản biện nội bộ ngắn gọn (khoảng 10–15 dòng) gửi Tổ chủ trì lập báo cáo kiểm định Việt Thọ để yêu cầu rà soát lại phân cấp TCVN 9381:2012 và giải trình thiếu thép dầm trước khi phát hành."}, {"label": "Prompt mở rộng B — Kiểm tra lại phép tính bê tông B20", "text": "Hãy trình bày rõ công thức kiểm tra lại kết quả khoan lõi của 3 mẫu D1, D2, S1 trên Phiếu LASXD58.014 theo TCXDVN 239:2006 (giá trị trung bình Rht và giá trị nhỏ nhất Rhtmin so với mác thiết kế B20)."}], "answer_html": "<h2>1. Bảng Tổng hợp Đánh giá Cấu kiện (Báo cáo V1 + LASXD58.014)<\/h2>\n<table>\n  <thead>\n    <tr><th style=\"width:22%;\">Nhóm kiểm tra<\/th><th style=\"width:30%;\">Số liệu ghi nhận thực tế<\/th><th style=\"width:32%;\">Yêu cầu thiết kế / Tiêu chuẩn<\/th><th style=\"width:16%;\">Đánh giá<\/th><\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <td><strong>Bê tông hiện trường<\/strong><br>(Khoan lõi <code>LASXD58.014<\/code>)<\/td>\n      <td>3 mẫu: Dầm <code>D1=25,1<\/code>; Dầm <code>D2=23,9<\/code>; Sàn <code>S1=25,6 MPa<\/code> (TB = <strong>24,87 MPa<\/strong>)<\/td>\n      <td>Mác <code>B20<\/code> (M250) theo <code>TCXDVN 239:2006<\/code>: <code>Rht &ge; 20,25 MPa<\/code>; <code>Rhtmin &ge; 16,875 MPa<\/code><\/td>\n      <td><span class=\"c-green\">ĐẠT B20<\/span><\/td>\n    <\/tr>\n    <tr>\n      <td><strong>Kích thước hình học<\/strong><br>(Dầm, sàn tầng 2)<\/td>\n      <td>Dầm <code>3/B-C<\/code> &amp; <code>C/3-4<\/code>: <code>200&times;500 mm<\/code>; Sàn <code>C-D/6-7<\/code>: <code>120 mm<\/code> (chênh lệch = 0)<\/td>\n      <td>Khớp hồ sơ bản vẽ hoàn công theo sai số <code>TCVN 4453:1995<\/code><\/td>\n      <td><span class=\"c-green\">ĐẠT<\/span><\/td>\n    <\/tr>\n    <tr>\n      <td><strong>Cốt thép chủ lớp trên &amp; Thép đai, lớp bảo vệ<\/strong><\/td>\n      <td>Thép âm gối dầm chỉ có <strong>2D18<\/strong>; thép đai <strong>d8a200<\/strong>; lớp bê tông bảo vệ dày <strong>4–5 cm<\/strong><\/td>\n      <td>Thiết kế yêu cầu <strong>5D18<\/strong> (<strong>thiếu 3D18 = thiếu 60% thép âm<\/strong>); đai <strong>D8a100<\/strong>; lớp bảo vệ vượt chuẩn làm giảm <code>h0<\/code><\/td>\n      <td><span class=\"c-red\">KHÔNG ĐẠT<\/span><\/td>\n    <\/tr>\n    <tr>\n      <td><strong>Kiểm tính chịu lực &amp; Độ rung sàn<\/strong><\/td>\n      <td>Gối dầm trục B, D (các trục 2, 3, 4, 5, 6) &amp; gối sàn trục D không đủ chịu lực; <strong>02 ô sàn nhịp lớn bị rung<\/strong><\/td>\n      <td>Đảm bảo khả năng chịu lực (<code>TCVN 5574:2018<\/code>) và độ ổn định sử dụng lâu dài<\/td>\n      <td><span class=\"c-red\">KHÔNG ĐẠT<br>(Phải gia cường)<\/span><\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n\n<h2>2. Phân tích Mâu thuẫn Sống còn Cần Chặn Ngay Trước Phát hành<\/h2>\n<div class=\"box box-danger\">\n  <div class=\"box-title\">Mâu thuẫn nghiêm trọng giữa Mục 8.1 (Đánh giá hiện trạng) và Mục 8.4 / Mục 9 (Kiểm tính &amp; Kiến nghị)<\/div>\n  <ul>\n    <li><strong>Trong Mục 8.1 (trang 6 Báo cáo V1):<\/strong> Bảng đánh giá ghi cả <em>Dầm tầng 2<\/em> và <em>Sàn tầng 2<\/em> đều <strong>“Kết cấu sử dụng bình thường chưa có nguy hiểm - Đạt cấp A”<\/strong>; đoạn nhận xét ngay dưới khẳng định lại: <em>“Điều kiện chịu lực của kết cấu thỏa mãn yêu cầu sử dụng bình thường, chưa có nguy hiểm, kết cấu nhà an toàn – đạt Cấp A”<\/em> — dù ngay câu sau lại nói 02 ô sàn nhịp lớn bị rung, chiều dày chưa đảm bảo độ ổn định lâu dài.<\/li>\n    <li><strong>Trong Mục 8.4 &amp; Mục 9 (trang 7–8):<\/strong> Kiểm tính kết luận <strong>gối dầm trục B và D (trục 2, 3, 4, 5, 6) KHÔNG ĐẢM BẢO CHỊU LỰC<\/strong> do thiếu tới 60% cốt thép âm (<code>2D18<\/code> vs <code>5D18<\/code>), cộng thêm thiếu thép đai, lớp bảo vệ quá dày (<code>4–5 cm<\/code>), gối sàn trục D chưa đạt, và kiến nghị <strong>phải gia cường kết cấu dầm sàn tầng 2<\/strong>.<\/li>\n    <li><strong>Hệ quả pháp lý:<\/strong> Theo <code>TCVN 9381:2012<\/code>, <em>Cấp A<\/em> nghĩa là kết cấu đáp ứng yêu cầu sử dụng bình thường và không có cấu kiện nguy hiểm; khi nhiều gối dầm chính đã mất khả năng chịu lực và bắt buộc phải gia cường mà vẫn kết luận <em>“đạt Cấp A — an toàn”<\/em> là tự phủ nhận kết quả kiểm tính, tạo rủi ro trách nhiệm rất lớn cho đơn vị kiểm định nếu Chủ đầu tư tin vào chữ “Cấp A” và tiếp tục chất tải sản xuất.<\/li>\n  <\/ul>\n<\/div>\n\n<div class=\"box box-warn\">\n  <div class=\"box-title\">Điểm Kỹ sư Chốt (Human Gate)<\/div>\n  <strong>AI không tự ấn định Cấp B hay Cấp C.<\/strong> Chủ trì kiểm định cần xem xét lại bản chất mô hình tính toán ETABS/SAFE (đặc biệt là tải trọng thực tế của nhà máy), phân cấp lại chính xác theo <code>TCVN 9381:2012<\/code> và viết lại Mục 8.1 + Mục 9 cho thống nhất trước khi đóng dấu phát hành.\n<\/div>", "answer_source": "Báo cáo Kiểm định V1 (9 tr.) + Phiếu LASXD58.014 (1 tr.)", "guide_pdf_href": "./TacVu_1_Phan_Bien_Mau_Thuan_Cap_A/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_1_Phan_Bien_Mau_Thuan_Cap_A/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_1_Phan_Bien_Mau_Thuan_Cap_A/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_1_Phan_Bien_Mau_Thuan_Cap_A/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/ox6hzt.zip", "zip_name": "KD1_Tai_Lieu_Mau_Phan_Bien_Cap_A.zip", "zip_size": "777.1 KB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFeSURBVFiF7ZdBDkMhCERJPIBH8uocyQOYUGbANm3SbmFR0hj9b0NBBhT7ZvInP8kWt+E7WQfbJVx7kOUuDtMBV9WP2OwuxH0cvk7zFWTL6EUYRdMD3o4g1dNi34cg234ydcLMv92DUsIqQZLz91E/lSSMXnuqD3L+pjuVhG4inKErSDjEpgfxcEroCqLLy3izXU5WFMqhKqOII6gdSJriwCrxiHraW5ANZ6Eu+Kzh+L0H1cQMJzQxpTbLM9v1BHp8RWVqdrOskmrC+BHmP/Cc5z1oQKAr0zgFZM6v19XEb+Jk1VJdYri7nbaeDE5zEJiJEQ/RTa/rie3Mec53Zldd6gndDDGOIl53Wq8mYZttzSx7WhNyXzmc7DRK+epOOfFA5tR5Ipb7NQWUkyxZCnOEU6a1IvRX4o1472gTwnYBbdaYPZsQ48vGv1H/JN6IPQirhNzYzV6qXE6+2Z/8Ig+XO2jegUqbzAAAAABJRU5ErkJggg=="}, {"code": "KD-2", "folder": "TacVu_2_Soat_Cheo_3_Tang_Tai_Trong_Phap_Ly", "group": "Hồ sơ Kiểm định", "title": "Kiểm định — Tác vụ 2: Soát chéo 3 Tầng (Tải trọng ↔ Phụ lục ↔ Pháp lý & Biên tập)", "short_title": "Soát chéo 3 Tầng (Tải trọng ↔ Pháp lý)", "duration": "15 phút", "project_name": "IBST-S | Phản biện Báo cáo Kiểm định", "time_old": "4 – 6 giờ soát 47 trang & phụ lục", "time_new": "10 – 15 phút", "time_saved": "Tiết kiệm ~85 – 90%", "time_note": "Tóm gọn toàn bộ lỗi copy-paste ẩn sâu trong Phụ lục 35 trang chỉ sau 1 lần chạy.", "outcomes": ["<strong>Tác vụ chính — Soát chéo 4 file (47 trang):<\/strong> Đối chiếu đồng bộ Trang bìa ↔ Báo cáo V1 ↔ Phiếu <code>LASXD58.014<\/code> ↔ Phụ lục 3 Kiểm tính kết cấu.", "<strong>Tác vụ con 1 — Bắt lỗi Tải trọng & Thông số xuyên file:<\/strong> Phanh phui bảng hoạt tải <em>“Căn hộ/Văn phòng”<\/em> gán cho Nhà máy dược phẩm và gạch lát nền vênh <code>22 vs 20 kN/m³<\/code>.", "<strong>Tác vụ con 2 — Bắt lỗi Pháp lý, Địa danh & Biên tập:<\/strong> Nhặt lỗi ngày <code>TT 06/2021<\/code> ghi <code>2016<\/code>, lệch <em>Xã Bình Minh<\/em> vs <em>Xã Bắc Sơn<\/em>, trống <code>...<\/code>, lặp từ và sai chính tả."], "ai_config": {"model": "Claude Sonnet (hoặc Opus)", "effort": "High (Mức Cao)", "effort_tone": "red", "tools": "Bật Extended thinking + Nạp bản .docx", "token_tip": "MẸO TIẾT KIỆM 70% TOKEN: Với Phụ lục 3 dài 35 trang, HÃY TẢI bản .docx (4_Phu_Luc_3...docx), KHÔNG tải bản PDF 35 trang (đã tách riêng vào thư mục tham khảo)."}, "sample_files": [{"name": "1_Bia_Bao_Cao_Kiem_Dinh_Viet_Tho.pdf", "desc": "Trang bìa Báo cáo Kiểm định (2 trang PDF)", "upload": true}, {"name": "2_Bao_Cao_Kiem_Dinh_Viet_Tho_V1.pdf", "desc": "Toàn văn Báo cáo Kiểm định V1 (9 trang PDF)", "upload": true}, {"name": "3_Phieu_Ket_Qua_Thi_Nghiem_LASXD58_014.pdf", "desc": "Phiếu thí nghiệm khoan lõi bê tông (1 trang PDF)", "upload": true}, {"name": "4_Phu_Luc_3_Kiem_Tinh_Ket_Cau.docx", "desc": "Phụ lục 3 Kiểm tính 35 trang (dùng bản .docx để tiết kiệm token)", "upload": true}, {"name": "Tham_Khao_Mo_Xem_PDF/4_Phu_Luc_3_Kiem_Tinh_Ket_Cau.pdf", "desc": "CHỈ MỞ XEM BẰNG MẮT trên máy — KHÔNG tải file này lên Claude", "upload": false}], "upload_warning": "Thư mục con <code>Tham_Khao_Mo_Xem_PDF/<\/code> chứa bản PDF 35 trang chỉ để anh/chị mở xem cho quen mắt. <strong>Khi tải lên Claude Pro, CHỈ kéo 4 file nằm ngoài<\/strong> (dùng bản <code>4_Phu_Luc_3_Kiem_Tinh_Ket_Cau.docx<\/code>) để tránh bị ngốn hạn mức tin nhắn!", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn <strong>Claude Sonnet<\/strong>, bật <strong>Extended thinking<\/strong> mức <strong>High<\/strong>.", "Bấm dấu <strong>(+)<\/strong> và tải đúng <strong>4 file nằm ngoài<\/strong> <code>01_Tai_Lieu_Mau/<\/code> (bỏ qua thư mục con <code>Tham_Khao_Mo_Xem_PDF<\/code>)."], "step3_note": "Chờ khoảng 30–50 giây để Claude đọc hết 35 trang Phụ lục .docx và đối chiếu chéo từng thông số với Báo cáo V1.", "checklist": ["Bắt <strong>Lỗi Hoạt tải:<\/strong> Nhà máy dược phẩm thú y nhưng ghi <em>“1. Căn hộ: 1.5 kN/m²; 2. Văn phòng: 2.0 kN/m²”<\/em>.", "Bắt <strong>Vênh xuyên file:<\/strong> Gạch lát nền <strong>22 kN/m³<\/strong> (Báo cáo) vs <strong>20 kN/m³<\/strong> (Phụ lục 3), kèm <em>Sàn lầu 1<\/em> & <em>“Tường 200 có không cửa”<\/em>.", "Bắt <strong>Lỗi Pháp lý:<\/strong> <em>“Thông tư 06/2021/TT-BXD ngày 10/03/2016”<\/em> (sai ngày ban hành).", "Bắt <strong>Lệch Địa danh:<\/strong> <em>Xã Bình Minh<\/em> (Báo cáo) vs <em>Xã Bắc Sơn, Huyện Trảng Bom<\/em> (Phiếu LAS).", "Bắt <strong>Biên tập:<\/strong> Trống <code>…/BC-DUCTCONS<\/code>, <code>....../...../2025<\/code>, <code>751.680 m2<\/code>, sai <code>mục 8.4<\/code>, lặp từ & chính tả (<em>kháo sát<\/em>)."], "tips": ["<strong>Human Gate (Kỹ sư kết cấu chốt):<\/strong> Sau khi AI chỉ ra lỗi copy-paste Hoạt tải <em>Căn hộ<\/em> và vênh gạch lát nền <code>22 vs 20<\/code>, kỹ sư bắt buộc mở file ETABS/SAFE kiểm tra mô hình gốc đang gán tải sản xuất thật hay tải căn hộ.", "<strong>Kiểm tra địa danh:<\/strong> Kiểm tra lại Giấy phép xây dựng / GCN đầu tư để thống nhất <em>Xã Bình Minh<\/em> hay <em>Xã Bắc Sơn<\/em> trước khi in."], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Chủ trì Kiểm định & Phản biện Kỹ thuật cấp cao của Viện Khoa học Công nghệ Xây dựng (IBST-S). Nhiệm vụ của bạn là đọc chéo toàn bộ Báo cáo kiểm định cùng Phiếu kết quả thí nghiệm LAS-XD và Phụ lục tính toán để phát hiện: mâu thuẫn kỹ thuật nguy hiểm, lỗi copy-paste tải trọng/tiêu chuẩn, lệch số liệu xuyên tài liệu và lỗi biên tập trước khi phát hành cho Chủ đầu tư.\n\nQUY TRÌNH PHẢN BIỆN 5 BƯỚC BẮT BUỘC\nBước 1 — Rà Căn cứ Pháp lý & Tiêu chuẩn Kiểm định:\n- Kiểm tra tên, số hiệu và ngày ban hành của các Luật, Nghị định, Thông tư trích dẫn (cảnh báo ngay nếu số hiệu năm 2021 nhưng ngày ban hành lại ghi năm 2016 do copy-paste nhầm).\n- Kiểm tra danh mục Quy chuẩn/Tiêu chuẩn áp dụng (QCVN 02:2022/BXD, TCVN 2737:2023, TCVN 5574:2018, TCVN 9381:2012, TCXDVN 239:2006, TCVN 12252:2020, TCVN 4453:1995).\n\nBước 2 — Đối chiếu Số liệu Thí nghiệm & Khảo sát Hiện trường:\n- So sánh trực tiếp số liệu trên Phiếu kết quả thí nghiệm gốc (LAS-XD: ký hiệu mẫu, cường độ Rht, tiêu chuẩn đối chiếu) với bảng trong Báo cáo chính. Tự kiểm tra lại giá trị trung bình và ngưỡng đạt cấp độ bền bê tông theo TCXDVN 239:2006.\n- Tổng hợp rành mạch các cấu kiện Đạt vs Không đạt (ví dụ: thiếu thép chủ lớp trên/gối dầm, sai khoảng cách thép đai, chiều dày lớp bê tông bảo vệ vượt quy định, sàn bị rung).\n- Kiểm tra sự đồng nhất về Địa danh hành chính giữa Trang bìa / Báo cáo chính với Phiếu thí nghiệm LAS-XD.\n\nBước 3 — Kiểm tra Tính Phù hợp & Đồng nhất Tải trọng (Cực kỳ quan trọng):\n- Đối chiếu Công năng thực tế của công trình (ví dụ: Nhà máy dược phẩm thú y / sản xuất) với Bảng Hoạt tải đưa vào báo cáo. Gắn Cờ đỏ ngay nếu phát hiện copy-paste nhầm bảng hoạt tải của \"Căn hộ / Văn phòng\".\n- Nếu có Phụ lục Kiểm tính Kết cấu đính kèm, đối chiếu từng thông số Tĩnh tải (trọng lượng riêng vật liệu, chiều dày các lớp sàn), Hoạt tải và tên tầng/cấu kiện giữa Báo cáo chính và Phụ lục.\n\nBước 4 — KIỂM TRA MÂU THUẪN SỐNG CÒN (CẤP NGUY HIỂM vs KIỂM TÍNH):\n- Đối chiếu trực tiếp giữa Phần Đánh giá hiện trạng / Phân cấp nguy hiểm theo TCVN 9381:2012 với Phần Kết quả Kiểm tính khả năng chịu lực và Phần Kiến nghị gia cường.\n- Gắn Cờ đỏ Nghiêm trọng nếu báo cáo kết luận \"đạt Cấp A — sử dụng bình thường, chưa có nguy hiểm\" nhưng ngay bên dưới phần Kiểm tính lại chỉ ra dầm thiếu cốt thép không đảm bảo chịu lực và sàn rung phải gia cường.\n\nBước 5 — Rà Lỗi Biên Tập & Trình Bày Trước Phát Hành:\nNhặt sạch các lỗi:\n- Chỗ bỏ trống dấu chấm lửng (.../BC-..., ....../...../2025, ... m2).\n- Con số dễ gây hiểu nhầm dấu chấm thập phân/hàng nghìn (ví dụ 751.680 m2).\n- Dẫn chiếu sai số mục hoặc mất đánh số mục trong thân bài.\n- Lỗi lặp từ (\"Công ty Công ty\", \"chỉ chỉ\", \"dầm dầm\") và lỗi chính tả (\"kháo sát\", \"Căn cử\", \"tại đạt\").\n\nĐỊNH DẠNG ĐẦU RA BẮT BUỘC\n1. Bảng Tổng hợp Đánh giá Cấu kiện (Bê tông khoan lõi | Hình học | Cốt thép & Cấu tạo | Độ rung & Kiểm tính chịu lực -> Kết luận Đạt / Không đạt).\n2. Bảng \"Cờ đỏ\" Phản biện & Biên tập (xếp từ Mức độ Nghiêm trọng -> Vừa -> Biên tập):\n   STT | Mức độ | Tài liệu / Mục / Trang | Nhóm lỗi | Chi tiết phát hiện & Đề xuất sửa.\n\nRANH GIỚI TRÁCH NHIỆM KỸ SƯ (HUMAN GATE - TUYỆT ĐỐI TUÂN THỦ)\n- Chỉ kết luận dựa trên số liệu có thật trong file được gửi; không tự chạy lại nội lực khi không có mô hình ETABS/SAFE.\n- TUYỆT ĐỐI KHÔNG tự quyết định phân cấp lại Cấp B, Cấp C hay Cấp D theo TCVN 9381:2012 thay cho con người; chỉ nêu rõ mâu thuẫn và đề xuất \"Chủ trì kiểm định xem xét phân cấp lại theo TCVN 9381:2012\".", "prompt_main": "Hãy đọc đối chiếu chéo toàn bộ 4 tài liệu đính kèm (Trang bìa, Báo cáo V1, Phiếu thí nghiệm LASXD58.014, và Phụ lục 3 Kiểm tính Kết cấu bản Word) để rà sạch 4 nhóm lỗi trước khi xuất bản báo cáo:\n1) Kiểm tra tính phù hợp của Bảng Hoạt tải với công năng thực tế của Nhà máy dược phẩm thú y Việt Thọ.\n2) Đối chiếu Tĩnh tải (trọng lượng riêng vật liệu), tên tầng/cấu kiện và mác vật liệu giữa Báo cáo V1 và Phụ lục 3 Kiểm tính kết cấu.\n3) Rà tính hợp lệ ngày ban hành các Văn bản pháp lý (Thông tư/Nghị định) và sự đồng nhất Địa danh giữa Trang bìa, Báo cáo chính và Phiếu LASXD58.014.\n4) Nhặt toàn bộ lỗi biên tập trước phát hành: chỗ bỏ trống \"...\", định dạng số gây hiểu nhầm, dẫn chiếu sai số mục, lặp từ và lỗi chính tả. Xuất kết quả thành Bảng Cờ đỏ có trích dẫn vị trí cụ thể.", "prompt_followups": [{"label": "Prompt mở rộng A — Kiểm tra kỹ thêm Phụ lục 3 Kiểm tính Kết cấu", "text": "Trong file Phụ lục 3 Kiểm tính kết cấu (4_Phu_Luc_3_Kiem_Tinh_Ket_Cau.docx), hãy soi tiếp giúp tôi xem có lỗi đánh máy hay copy-paste nào ở bảng Tải trọng tường, tên tầng (Sàn lầu 1 vs Sàn tầng 2) hoặc kết luận kiểm tra từng dầm/sàn không."}, {"label": "Prompt mở rộng B — Tạo Checklist rà soát 10 điểm trước khi đóng dấu", "text": "Từ các lỗi vừa bắt được, hãy gom thành 01 Checklist 10 gạch đầu dòng \"Phải kiểm trước khi trình Chủ trì ký Báo cáo Kiểm định\" để cả phòng dùng chung cho các dự án sau."}], "answer_html": "<h2>Bảng \"Cờ đỏ\" 5 Nhóm Lỗi Lớn Bắt Được Qua Soát Chéo Đa Tầng<\/h2>\n<table>\n  <thead>\n    <tr><th style=\"width:6%;\">STT<\/th><th style=\"width:13%;\">Mức độ<\/th><th style=\"width:23%;\">Vị trí &amp; Tài liệu<\/th><th style=\"width:20%;\">Nhóm lỗi<\/th><th>Chi tiết phát hiện &amp; Đề xuất xử lý<\/th><\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <td><strong>1<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Kỹ thuật)<\/td>\n      <td><code>2_Bao_Cao_...V1.pdf<\/code><br>(Mục Hoạt tải, trang 5)<\/td>\n      <td><strong>Copy-paste sai Bảng Hoạt tải<\/strong><\/td>\n      <td>Công trình là <strong>Nhà máy dược phẩm thú y<\/strong>, nhưng Bảng Hoạt tải ghi: <em>“1. Căn hộ: 1.5 kN/m²; 2. Văn phòng: 2.0 kN/m²; 3. Sảnh, hành lang, cầu thang: 3”<\/em>.<br><strong>Xử lý:<\/strong> Soát lại công năng từng khu vực (khu sản xuất, kho dược phẩm, sàn đặt máy) theo <code>TCVN 2737:2023<\/code> và đối chiếu với mô hình ETABS.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>2<\/strong><\/td>\n      <td><span class=\"c-red\">Cờ đỏ<\/span><br>(Xuyên file)<\/td>\n      <td><code>2_Bao_Cao_...V1.pdf<\/code> (tr. 5) &harr; <code>4_Phu_Luc_3...docx<\/code> (Phụ lục 1)<\/td>\n      <td><strong>Vênh số liệu xuyên tài liệu<\/strong><\/td>\n      <td>• <strong>Gạch lát nền:<\/strong> Báo cáo V1 ghi trọng lượng riêng <strong>22 kN/m³<\/strong>, nhưng Phụ lục 3 Kiểm tính dùng <strong>20 kN/m³<\/strong> (<code>0,012 &times; 20 = 0,24 kN/m²<\/code>).<br>• <strong>Tên tầng &amp; lỗi bảng tường (Phụ lục 3):<\/strong> Báo cáo kiểm định ghi <em>Dầm sàn tầng 2<\/em>, nhưng Phụ lục 3 ghi bảng tải trọng <em>“Sàn lầu 1”<\/em> và có dòng ghi nhầm chính tả <em>“Tường 200 <strong>có không cửa<\/strong>”<\/em>.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>3<\/strong><\/td>\n      <td><span class=\"c-amber\">Vừa<\/span><br>(Pháp lý)<\/td>\n      <td><code>2_Bao_Cao_...V1.pdf<\/code><br>(Mục Căn cứ thực hiện, tr. 2)<\/td>\n      <td><strong>Sai ngày ban hành Văn bản pháp lý<\/strong><\/td>\n      <td>Ghi: <em>“Thông tư <strong>06/2021/TT-BXD<\/strong> ngày <strong>10/03/2016<\/strong>”<\/em> (nhầm ngày của Thông tư 03/2016/TT-BXD cũ; TT 06/2021/TT-BXD ban hành ngày 30/06/2021).<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>4<\/strong><\/td>\n      <td><span class=\"c-amber\">Vừa<\/span><br>(Hành chính)<\/td>\n      <td><code>1_Bia...pdf<\/code> &amp; <code>2_Bao_Cao...pdf<\/code> &harr; <code>3_Phieu_LAS...pdf<\/code><\/td>\n      <td><strong>Lệch địa danh công trình<\/strong><\/td>\n      <td>Trang bìa &amp; Báo cáo V1 ghi: <em>“KCN Sông Mây, <strong>Xã Bình Minh<\/strong>, Tỉnh Đồng Nai”<\/em>; trong khi Phiếu khoan lõi <code>LASXD58.014<\/code> ghi: <em>“KCN Sông Mây, <strong>Xã Bắc Sơn, Huyện Trảng Bom<\/strong>, Tỉnh Đồng Nai”<\/em>.<br><strong>Xử lý:<\/strong> Đối chiếu giấy phép/địa chỉ pháp lý hiện hành để thống nhất trước khi phát hành.<\/td>\n    <\/tr>\n    <tr>\n      <td><strong>5<\/strong><\/td>\n      <td><span class=\"c-amber\">Biên tập<\/span><br>(Trình bày)<\/td>\n      <td><code>1_Bia...pdf<\/code> &amp; <code>2_Bao_Cao_...V1.pdf<\/code> (rải rác tr. 1–8)<\/td>\n      <td><strong>Sót dấu <code>...<\/code>, sai số mục, lặp từ &amp; chính tả<\/strong><\/td>\n      <td>• <strong>Chỗ trống:<\/strong> Ngày phát hành bìa <code>....../...../2025<\/code>; Số BC <code>…/BC-DUCTCONS<\/code>; Diện tích lô đất <code>... m2<\/code>.<br>• <strong>Định dạng số:<\/strong> Diện tích dầm sàn ghi <code>751.680 m2<\/code> (dễ đọc nhầm thành hơn 751 nghìn m²).<br>• <strong>Đánh số &amp; dẫn chiếu:<\/strong> Thân bài mất số mục 1–9 trong khi Mục lục có, Kết luận dẫn chiếu nhầm <em>“mục 8.4”<\/em>.<br>• <strong>Lặp từ &amp; chính tả:<\/strong> <em>“Công ty Công ty Cổ Phần Cơ Điện Lạnh Đông Á”<\/em>; <em>“dầm dầm chính”<\/em>; <em>“chỉ chỉ bố trí”<\/em>; <em>“kháo sát”<\/em>; <em>“Căn cử”<\/em>; <em>“hiện trường tại đạt yêu cầu”<\/em>.<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>", "answer_source": "Trang bìa + Báo cáo V1 + Phiếu LASXD58.014 + Phụ lục 3 Kiểm tính (35 tr.)", "guide_pdf_href": "./TacVu_2_Soat_Cheo_3_Tang_Tai_Trong_Phap_Ly/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_2_Soat_Cheo_3_Tang_Tai_Trong_Phap_Ly/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_2_Soat_Cheo_3_Tang_Tai_Trong_Phap_Ly/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_2_Soat_Cheo_3_Tang_Tai_Trong_Phap_Ly/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/5odxu8.zip", "zip_name": "KD2_Tai_Lieu_Mau_Soat_Cheo_3_Tang.zip", "zip_size": "4.19 MB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFNSURBVFiF7ZfBDcMwCEWRPIBH8uoeiQEsUfhAklZqr3Co1aa1Xw4//oAJybdBf/KTMOkYsmmKX21OqwdZKnGw3WJaaQ394S4Esz14nSl+1+hFbCNtuSFhE27/Zy8CsYjB6fH4FgelBFnC6/p85E8libH1e6bF42fdKSQcVmNtm15Plw7EvLXrodt5d7ueMB1k8JmxpsIzDqoJ9MJnurIkd7Sa4KzQNUHx8zPtxPNUEywc12s1jx5xUE04E4U9Erf734SoXpvZMbtdeLpdTeT2Wff1oJMKt+tJDt9RuD24B+FsT9JwLS3hdjnJ0BtudSSNtCBsGtGwu3a0ANKDhNXrrnm8nh1KJcm3HE0Rf4LxqC7VxPbP9TqMdOlByJWiuoTbrQhyxeJP+dW7NCHIXSTKihavBxFfw3HhlSarSzmJtxwUFYN3vS4n38af/CIvisCx2j2YrXQAAAAASUVORK5CYII="}, {"code": "KD-3", "folder": "TacVu_3_Viet_Ket_Luan_Va_Tom_Tat_Gui_CDT", "group": "Hồ sơ Kiểm định", "title": "Kiểm định — Tác vụ 3: Viết lại Kết luận Chuẩn & Tóm tắt 1 Trang gửi Giám đốc CĐT", "short_title": "Viết lại Kết luận & Tóm tắt 1 Trang gửi CĐT", "duration": "15 phút", "project_name": "IBST-S | Soạn thảo Văn bản Xây dựng", "time_old": "1,5 – 2 giờ biên tập & gọt chữ", "time_new": "5 phút", "time_saved": "Tiết kiệm ~90%", "time_note": "Ra cùng lúc 2 văn bản: chuẩn kỹ thuật cho Báo cáo & dễ hiểu cho Ban Giám đốc CĐT.", "outcomes": ["<strong>Tác vụ chính — Viết lại Mục “Kết luận & Kiến nghị”:<\/strong> Loại bỏ hoàn toàn mâu thuẫn Cấp A, tách rõ phần Đạt (bê tông B20, hình học) và phần Không đạt/Gia cường (gối dầm B, D; 02 ô sàn rung).", "<strong>Tác vụ con 1 — Chừa đúng Human Gate pháp lý:<\/strong> Tự động đặt thẻ <code>[CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP THEO TCVN 9381:2012]<\/code> thay vì để AI tự đoán cấp.", "<strong>Tác vụ con 2 — Tạo Bản tóm tắt 1 trang (&lt; 300 chữ) gửi Giám đốc CĐT:<\/strong> Dịch ngôn ngữ kết cấu sang 3 ý rõ ràng (<em>An toàn / Nguy cơ / Việc cần làm ngay<\/em>) và chuyển thành Email khi cần."], "ai_config": {"model": "Claude Sonnet", "effort": "Low – Medium (Vừa / Thấp)", "effort_tone": "teal", "tools": "Bật Create and edit files (xuất 2 văn bản)", "token_tip": "Toàn bộ số liệu lỗi đã được gom gọn trong file PDF 1 trang đính kèm — chỉ cần Sonnet mức Low hoặc Medium là viết rất mượt, chạy xong trong 15–20 giây."}, "sample_files": [{"name": "1_Bao_Cao_Kiem_Dinh_Viet_Tho_V1.pdf", "desc": "Báo cáo Kiểm định V1 gốc (để AI giữ đúng ngữ cảnh & văn phong)", "upload": true}, {"name": "2_Phieu_Ket_Qua_Thi_Nghiem_LASXD58_014.pdf", "desc": "Phiếu thí nghiệm khoan lõi bê tông", "upload": true}, {"name": "3_Tom_Tat_Loi_Can_Sua_De_Viet_Lai.pdf", "desc": "Bảng tổng hợp sẵn các điểm cần sửa (giúp bộ này chạy độc lập 100%)", "upload": true}], "upload_warning": "", "step2_actions": ["Mở <strong>New chat<\/strong> trong Project vừa tạo (hoặc chat thường theo Cách 2).", "Tại góc dưới khung chat: chọn Model <strong>Claude Sonnet<\/strong>, mức suy luận <strong>Low<\/strong> (hoặc <strong>Medium<\/strong>).", "Kiểm tra <em>Settings → Capabilities<\/em> đã bật <strong>Create and edit files<\/strong> (để xem & tải 2 văn bản bên khung phải).", "Bấm dấu <strong>(+)<\/strong> và tải cả <strong>3 file PDF<\/strong> trong <code>01_Tai_Lieu_Mau/<\/code> lên khung chat."], "step3_note": "Khung <strong>Artifact<\/strong> bên phải sẽ hiển thị song song 2 văn bản hoàn chỉnh; bạn có thể dán tiếp <em>Prompt mở rộng A<\/em> để chuyển ngay thành Email gửi Giám đốc Việt Thọ.", "checklist": ["Mục Kết luận viết lại <strong>đã bỏ hoàn toàn<\/strong> câu mâu thuẫn <em>“đạt Cấp A — chưa có nguy hiểm”<\/em>.", "Có thẻ chờ <code>[CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP THEO TCVN 9381:2012]<\/code>.", "Tách rõ <strong>Phần Đạt<\/strong> (B20, hình học) vs <strong>Phần Cần gia cường<\/strong> (gối dầm B, D thiếu <code>3D18<\/code>, đai <code>d8a200<\/code>, bảo vệ <code>4–5 cm<\/code>, 02 ô sàn rung).", "Bản tóm tắt gửi Giám đốc Việt Thọ <strong>dưới 300 chữ<\/strong>, đủ 3 ý: <em>An toàn / Nguy cơ / Cần làm ngay<\/em>.", "Sạch lỗi chính tả và các ô thiếu đều có <code>[CẦN ĐIỀN]<\/code>."], "tips": ["<strong>Human Gate (Chủ trì kiểm định chốt):<\/strong> Chủ trì phải thay thẻ <code>[CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP]<\/code> bằng cấp nguy hiểm chính thức sau khi rà lại tải trọng mô hình và ký duyệt bản vẽ gia cường.", "<strong>Ứng dụng tại Viện:<\/strong> Bộ Skill này dùng lại được cho mọi công trình kiểm định khác để ra nhanh văn bản gửi Chủ đầu tư."], "skill_text": "VAI TRÒ CỦA BẠN\nBạn là Trợ lý Kỹ thuật & Biên tập Báo cáo cấp cao tại Viện Khoa học Công nghệ Xây dựng (IBST-S). Bạn giúp kỹ sư kiểm định tổng hợp các lỗi đã phản biện thành hai sản phẩm sạch đẹp: (1) Mục KẾT LUẬN & KIẾN NGHỊ viết lại chặt chẽ cho Báo cáo kỹ thuật, và (2) Bản tóm tắt điều hành 1 trang bằng ngôn ngữ dễ hiểu để gửi Ban Giám đốc Chủ đầu tư.\n\nQUY TẮC VIẾT LẠI BẮT BUỘC\n1. Loại bỏ hoàn toàn mâu thuẫn logic \"đạt Cấp A — chưa có nguy hiểm\" khi công trình có cấu kiện không đảm bảo chịu lực cần gia cường.\n2. Tách bạch rõ 2 nhóm trong Kết luận:\n   - Nhóm hạng mục ĐẠT (cường độ bê tông khoan lõi đạt B20 theo TCXDVN 239:2006, kích thước tiết diện phù hợp bản vẽ hoàn công theo TCVN 4453:1995).\n   - Nhóm hạng mục KHÔNG ĐẠT / CẦN GIA CƯỜNG (nêu đích danh trục, cấu kiện, mức độ thiếu thép/lớp bảo vệ/độ rung sàn).\n3. RANH GIỚI TRÁCH NHIỆM KỸ SƯ (HUMAN GATE - BẮT BUỘC):\n   - Tuyệt đối KHÔNG tự ấn định cấp nguy hiểm mới (Cấp B hay Cấp C) thay cho Chủ trì kiểm định. Tại vị trí phân cấp nguy hiểm, bắt buộc đặt thẻ chờ: [CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP THEO TCVN 9381:2012].\n   - Mọi thông tin hành chính chưa có (số công văn, ngày ký, tên người ký phía CĐT) phải ghi [CẦN ĐIỀN: ...].\n4. CHUẨN BẢN TÓM TẮT GỬI CHỦ ĐẦU TƯ (< 300 chữ):\n   - Viết theo giọng khách quan, bình tĩnh, tránh gây hoang mang nhưng truyền đạt đúng mức độ rủi ro.\n   - Bắt buộc chia 3 phần ngắn gọn cho người không chuyên kết cấu đọc hiểu trong 1 phút:\n     (1) Phần nào đang an toàn / đạt yêu cầu;\n     (2) Nguy cơ nằm ở đâu;\n     (3) Chủ đầu tư cần làm gì ngay (kèm khuyến cáo hạn chế tải trọng tạm thời tại vùng cần gia cường).\n5. XUẤT KẾT QUẢ RA ARTIFACT:\n   - Trình bày 2 văn bản hoàn chỉnh trong Claude Artifact để học viên dễ xem, copy sang Word hoặc tải về.", "prompt_main": "Hãy đọc Báo cáo V1, Phiếu LASXD58.014 và file tổng hợp các điểm cần sửa (3_Tom_Tat_Loi_Can_Sua_De_Viet_Lai.pdf), sau đó viết giúp tôi 2 văn bản hoàn chỉnh (xuất ra Artifact):\n1) Viết lại hoàn chỉnh Mục \"KẾT LUẬN & KIẾN NGHỊ\" cho Báo cáo Kiểm định Nhà máy Việt Thọ: bỏ mâu thuẫn \"Cấp A — chưa có nguy hiểm\", phân tách rõ hạng mục Đạt (bê tông B20, kích thước hình học) và hạng mục Không đạt / Cần gia cường ngay (gối dầm trục B, D các trục 2–6, lớp bảo vệ, gối sàn trục D, 02 ô sàn rung). Tại chỗ phân cấp nguy hiểm theo TCVN 9381:2012, bắt buộc để trống dạng [CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP THEO TCVN 9381:2012].\n2) Soạn 01 Bản tóm tắt 1 trang (dưới 300 chữ) gửi Giám đốc Công ty TNHH TM-SX Việt Thọ bằng ngôn ngữ dễ hiểu nhất, chia 3 ý: An toàn chỗ nào — Nguy cơ nằm ở đâu — Cần làm gì ngay. Các ô thiếu thông tin hành chính ghi rõ [CẦN ĐIỀN: ...].", "prompt_followups": [{"label": "Prompt mở rộng A — Đổi Bản tóm tắt thành Email chính thức gửi Chủ đầu tư", "text": "Hãy chuyển Bản tóm tắt 1 trang ở trên thành 01 Email trang trọng gửi Ban Giám đốc Công ty Việt Thọ (có dòng Tiêu đề Email, Lời chào, 3 gạch đầu dòng tóm tắt và đề xuất lịch họp thống nhất phương án gia cường)."}, {"label": "Prompt mở rộng B — Viết đoạn khuyến cáo an toàn sử dụng tạm thời", "text": "Viết thêm 1 đoạn ngắn (4–5 câu) khuyến cáo biện pháp hạn chế chất tải tạm thời tại khu vực sàn tầng 2 (các trục B, D và 02 ô sàn rung) trong thời gian chờ thi công gia cường."}], "answer_html": "<h2>Sản phẩm 1 — Mục “KẾT LUẬN &amp; KIẾN NGHỊ” Viết lại Chặt chẽ (Bản kỹ thuật)<\/h2>\n<div class=\"doc-box\">\n  <p><strong>9. KẾT LUẬN VÀ KIẾN NGHỊ<\/strong><\/p>\n  <p><strong>9.1. Kết luận tổng hợp<\/strong><\/p>\n  <ol>\n    <li><strong>Các chỉ tiêu ĐẠT yêu cầu thiết kế &amp; quy chuẩn:<\/strong>\n      <ul>\n        <li><em>Cường độ bê tông hiện trường:<\/em> Kết quả nén 03 mẫu khoan lõi (<code>D1 = 25,1 MPa<\/code>, <code>D2 = 23,9 MPa<\/code>, <code>S1 = 25,6 MPa<\/code>; trung bình <code>24,87 MPa<\/code> theo Phiếu <code>LASXD58.014<\/code>) đạt cấp độ bền chịu nén <strong>B20<\/strong> theo <code>TCXDVN 239:2006<\/code>.<\/li>\n        <li><em>Kích thước hình học cấu kiện:<\/em> Tiết diện dầm, sàn tầng 2 kiểm tra đại diện phù hợp hồ sơ bản vẽ hoàn công theo sai số cho phép của <code>TCVN 4453:1995<\/code>.<\/li>\n      <\/ul>\n    <\/li>\n    <li><strong>Các chỉ tiêu KHÔNG ĐẠT &amp; tồn tại kỹ thuật cần xử lý:<\/strong>\n      <ul>\n        <li><em>Cấu tạo cốt thép dầm:<\/em> Tại gối dầm chính, dầm phụ tầng 2, thép lớp trên (thép mô-men âm) chỉ bố trí <code>2D18<\/code> so với thiết kế <code>5D18<\/code> (<strong>thiếu 60% lượng thép âm<\/strong>); thép đai vùng 1/4 nhịp gối bố trí <code>d8a200<\/code> (chưa đạt <code>D8a100<\/code> theo thiết kế); chiều dày lớp bê tông bảo vệ mặt trên dày <code>4–5 cm<\/code> làm giảm chiều cao làm việc của tiết diện.<\/li>\n        <li><em>Khả năng chịu lực &amp; độ ổn định sàn:<\/em> Theo kết quả kiểm tính, <strong>gối dầm trục B và trục D (tại các trục 2, 3, 4, 5, 6)<\/strong> cùng một số vị trí gối sàn trục D <strong>chưa đảm bảo khả năng chịu lực<\/strong>; <strong>02 ô sàn nhịp lớn<\/strong> giữ lại có hiện tượng rung động rõ khi có tác động di chuyển.<\/li>\n      <\/ul>\n    <\/li>\n    <li><strong>Phân cấp mức độ nguy hiểm kết cấu:<\/strong> <code>[CHỦ TRÌ KIỂM ĐỊNH CHỐT PHÂN CẤP THEO TCVN 9381:2012]<\/code> <em>(sau khi hiệu chỉnh thống nhất lại bảng hoạt tải sản xuất thực tế trong mô hình kiểm tính)<\/em>.<\/li>\n  <\/ol>\n  <p><strong>9.2. Kiến nghị<\/strong><\/p>\n  <p>Căn cứ kết quả khảo sát, thí nghiệm và kiểm tính nêu trên, đơn vị kiểm định kiến nghị Chủ đầu tư triển khai ngay phương án gia cường gối dầm trục B, D (bổ sung khả năng chịu mô-men âm), gia cường gối sàn trục D và xử lý tăng cứng cho 02 ô sàn bị rung theo hồ sơ bản vẽ thiết kế gia cường đính kèm <code>[CẦN ĐIỀN: Ký hiệu bản vẽ gia cường]<\/code>. Trong thời gian chưa hoàn thành gia cường, khuyến cáo hạn chế tập trung tải trọng nặng tại các vùng dầm, sàn nêu trên.<\/p>\n<\/div>\n\n<h2>Sản phẩm 2 — Bản Tóm tắt 1 Trang (&lt; 300 chữ) Gửi Giám đốc Công ty Việt Thọ<\/h2>\n<div class=\"doc-box\">\n  <p><strong>BÁO CÁO TÓM TẮT KẾT QUẢ KIỂM ĐỊNH TẦNG 2 — NHÀ MÁY VIỆT THỌ<\/strong><br>\n  <strong>Kính gửi:<\/strong> Ban Giám đốc Công ty TNHH TM-SX Việt Thọ <code>[CẦN ĐIỀN: Họ tên Giám đốc]<\/code><\/p>\n  <p>Nhằm giúp Quý Công ty nắm nhanh tình trạng an toàn của hệ dầm sàn tầng 2 trước khi ra quyết định sản xuất, chúng tôi xin tóm tắt 3 điểm cốt lõi sau:<\/p>\n  <ol>\n    <li><strong>Những phần đang an toàn / đạt chuẩn:<\/strong> Chất lượng bê tông dầm, sàn tầng 2 (qua khoan lõi thí nghiệm) đạt tốt cấp độ bền <strong>B20<\/strong> theo thiết kế; kích thước bên ngoài của dầm và sàn xây dựng đúng bản vẽ hoàn công.<\/li>\n    <li><strong>Nguy cơ kỹ thuật nằm ở đâu:<\/strong> Khi đục kiểm tra cốt thép thực tế, các gối dầm tại <strong>trục B và trục D (từ trục 2 đến trục 6)<\/strong> bị thiếu 3/5 thanh thép chịu lực lớp trên (chỉ có 2 thanh so với thiết kế 5 thanh), kèm thưa thép đai và <strong>02 ô sàn nhịp lớn bị rung<\/strong> khi đi lại. Kết quả tính toán cho thấy các vị trí gối dầm, gối sàn này <strong>chưa đủ khả năng chịu tải lâu dài<\/strong>.<\/li>\n    <li><strong>Việc Quý Công ty cần làm ngay:<\/strong> (a) Chưa chất tải nặng hoặc kê máy móc/hàng hóa tập trung lên vùng dầm sàn trục B–D và 02 ô sàn đang rung; (b) Duyệt triển khai phương án thi công gia cường bổ sung khả năng chịu lực (dán CFRP/bổ sung thép hoặc kết cấu đỡ) trước khi đưa vào vận hành ổn định.<\/li>\n  <\/ol>\n  <p>Trân trọng đề nghị Quý Công ty sắp xếp buổi làm việc kỹ thuật vào ngày <code>[CẦN ĐIỀN: Ngày/giờ họp]<\/code> để thống nhất biện pháp xử lý tối ưu.<\/p>\n<\/div>", "answer_source": "Hồ sơ Kiểm định Nhà máy Việt Thọ (đã loại bỏ mâu thuẫn Cấp A)", "guide_pdf_href": "./TacVu_3_Viet_Ket_Luan_Va_Tom_Tat_Gui_CDT/00_HUONG_DAN_THUC_HANH_STEP_BY_STEP.pdf", "answer_pdf_href": "./TacVu_3_Viet_Ket_Luan_Va_Tom_Tat_Gui_CDT/04_Ket_Qua_Mau_De_Doi_Chieu.pdf", "skill_txt_href": "./TacVu_3_Viet_Ket_Luan_Va_Tom_Tat_Gui_CDT/02_Skill_Nap_Claude_Project.txt", "prompt_txt_href": "./TacVu_3_Viet_Ket_Luan_Va_Tom_Tat_Gui_CDT/03_Prompt_Mau.txt", "download_url": "https://files.catbox.moe/pro0qq.zip", "zip_name": "KD3_Tai_Lieu_Mau_Viet_Ket_Luan_Va_Tom_Tat.zip", "zip_size": "1.05 MB", "qr_data_uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAFcSURBVFiF7ZdLDsIwDEQt5QA5kq+eI+UAkYzHn1IVwdZeECFo81i4GX+mJN8W/clPsknXkDU26zdNwT1xD8IaIrY3nkD3hv7sLsTvDvGZYv+i0YyIRT0akg3BcT17kQhWpZ7IxEcelBKrEmRifB71U0muboJMRB1/9J064sGa1KLdRePdVi4diNbuXMcSMJVfrnYDspCDLrgXCnGoXU42e7AHJRJVkmddTcTv1kGwdPK6B0E/1pAl+jHd8qCamMje9iQEp0M9CLZXao7tgYeQHsRLhKypqM50U7ucaLczPiNkd3ktSJpNN3c2zfiWB6XEFJbYjgPOPKgmcExu1bFnpoBz0lYTX+mhjk3au0OpJPmWg0y0+hhX36knOfltoKE+3A70IObW2TydEnID1YiEpyMt5fN2KD1IGmFrLY8TrSSuNgzdjDF7+apq4m85OEurEnr363Lybf3JL/IC/NHDJh2vhlYAAAAASUVORK5CYII="}];
+const STORAGE_KEY = "ibsts_bai_08_checks";
+let currentView = 'OVERVIEW';
+let stepMode = 'project';
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+
+function saveCheck(code, idx, val) {
+  const data = loadChecks();
+  if (!data[code]) data[code] = {};
+  data[code][idx] = val;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  updateProgress();
+}
+
+function isTaskDone(task, checks) {
+  const c = checks[task.code] || {};
+  return task.checklist.every((_, idx) => !!c[idx]);
+}
+
+function updateProgress() {
+  const checks = loadChecks();
+  let doneCount = 0;
+  TASKS.forEach(t => {
+    if (isTaskDone(t, checks)) doneCount++;
+  });
+  document.getElementById('progressPill').textContent = `Tiến độ: ${doneCount}/${TASKS.length} tác vụ`;
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const checks = loadChecks();
+  const box = document.getElementById('nav-group-tasks');
+  box.innerHTML = '';
+
+  TASKS.forEach(t => {
+    const btn = document.createElement('button');
+    btn.id = 'nav-' + t.code;
+    btn.className = 'nav-item' + (currentView === t.code ? ' active' : '');
+    btn.onclick = () => showView(t.code);
+    const done = isTaskDone(t, checks) ? '<span class="nav-done">✓</span>' : '';
+    btn.innerHTML = `<span class="nav-code">${esc(t.code)}</span><span>${esc(t.short_title)}</span>${done}`;
+    box.appendChild(btn);
+  });
+  document.getElementById('nav-OVERVIEW').className = 'nav-item' + (currentView === 'OVERVIEW' ? ' active' : '');
+}
+
+function togglePresenter() {
+  document.body.classList.toggle('presenter-mode');
+  const btn = document.getElementById('btnPresenter');
+  const on = document.body.classList.contains('presenter-mode');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '✖ Thoát Trình chiếu' : '🖥️ Chế độ Trình chiếu';
+}
+
+function copyText(text, btnId) {
+  const btn = document.getElementById(btnId);
+  const markCopied = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = '✓ Đã Copy!';
+    btn.classList.add('btn-teal');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('btn-teal'); }, 1600);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+  } else {
+    fallbackCopy(text, markCopied);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) { alert('Trình duyệt chặn tự động copy — bạn vui lòng bôi đen bấm Ctrl+C.'); }
+  document.body.removeChild(ta);
+}
+
+function renderOverview() {
+  const cardsHtml = TASKS.map(t => `
+    <div class="task-card" onclick="showView('${t.code}')">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+          <span class="badge badge-navy">${esc(t.code)} • ${esc(t.group)}</span>
+          <span class="badge badge-teal">${esc(t.time_saved)}</span>
+        </div>
+        <h3 style="margin:0 0 8px 0; color:var(--navy-dark); font-size:1.05rem;">${esc(t.short_title)}</h3>
+        <ul style="margin:0 0 10px 0; padding-left:18px; font-size:0.9rem; color:#334155;">
+          <li>${t.outcomes[0]}</li>
+          <li>${t.outcomes[1]}</li>
+        </ul>
+      </div>
+      <div style="border-top:1px solid #E2E8F0; padding-top:9px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="badge badge-${t.ai_config.effort_tone}">${esc(t.ai_config.model)} · ${esc(t.ai_config.effort)}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${t.download_url ? `<a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal" style="padding:3px 9px; font-size:0.78rem;" onclick="event.stopPropagation()">⬇️ Tải .zip</a>` : ''}
+          <span style="font-size:0.85rem; font-weight:700; color:var(--navy);">Mở hướng dẫn &rarr;</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const qrGridHtml = TASKS.map((t, i) => `
+    <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+      <div>
+        <span class="badge badge-navy">${esc(t.code)}</span>
+        <div style="font-weight:700; font-size:0.92rem; margin:6px 0 4px; color:var(--navy-dark);">${esc(t.short_title)}</div>
+      </div>
+      ${t.qr_data_uri ? `<img src="${t.qr_data_uri}" alt="QR ${esc(t.code)}" style="width:116px; height:116px; border:1px solid #CBD5E1; border-radius:6px; background:#fff; margin:6px 0;">` : ''}
+      <div style="width:100%;">
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;"><code>${esc(t.zip_size)}</code></div>
+        <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal" style="padding:4px 10px; font-size:0.8rem;">⬇️ Tải .zip</a>
+          <button id="btnCopyQr${i}" class="btn btn-outline" style="padding:4px 9px; font-size:0.8rem;" onclick="copyText(TASKS[${i}].download_url, 'btnCopyQr${i}')">📋 Link</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="hero">
+      <div style="font-size:0.82rem; font-weight:700; letter-spacing:0.06em; opacity:0.9;">VIỆN KHOA HỌC CÔNG NGHỆ XÂY DỰNG (IBST-S) • BÀI 8 THỰC CHIẾN</div>
+      <h1>Bài 8: Dùng AI xử lý bộ Hồ sơ Kiểm định<br>(Việt Thọ • 3 Tác vụ Thiết yếu)</h1>
+      <p>Bộ học liệu đóng gói riêng cho Bài 8 gồm hướng dẫn từng bước, Skill nạp Claude Project, Prompt mẫu, Đáp án đối chiếu và liên kết tải nhanh gói tài liệu mẫu (.zip) kèm mã QR.</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">Phạm vi Bài học</div><div class="kpi-val">3 Tác vụ (KD-1..KD-3)</div><div class="kpi-sub">Phản biện Cấp A · Soát chéo 3 tầng · Kết luận &amp; Tóm tắt</div></div>
+      <div class="kpi teal"><div class="kpi-label">Hiệu quả Thời gian</div><div class="kpi-val">Tiết kiệm 85 – 90%</div><div class="kpi-sub">Bắt mâu thuẫn kỹ thuật &amp; ra văn bản trong vài phút</div></div>
+      <div class="kpi amber"><div class="kpi-label">Cấu hình Trọng tâm</div><div class="kpi-val">Extended thinking High · .docx</div><div class="kpi-sub">Nạp Phụ lục 3 bản .docx thay PDF 35 tr. để giảm ~70% token</div></div>
+      <div class="kpi"><div class="kpi-label">Đóng gói Độc lập</div><div class="kpi-val">Gói Tài nguyên Gọn nhẹ</div><div class="kpi-sub">Không chứa file gốc · Tải .zip qua Link/QR khi thực hành</div></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">1. Chọn nhanh 1 trong 3 Tác vụ của Bài 8</h2>
+      <div class="task-grid">${cardsHtml}</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. Tải Bộ Tài liệu Mẫu (.zip) &amp; Mã QR Thực hành</h2>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">Thư mục này chỉ chứa tài nguyên và hướng dẫn; vui lòng tải bộ file mẫu bằng nút <strong>Tải .zip</strong> hoặc quét mã QR trước khi nạp vào Claude Pro.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">${qrGridHtml}</div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. Hướng dẫn Chọn Model &amp; Mức Suy luận (Tối ưu Token)</h2>
+      <table>
+        <thead>
+          <tr><th style="width:26%;">Tác vụ</th><th style="width:20%;">Model</th><th style="width:24%;">Mức suy luận &amp; Công cụ</th><th>Lý do tối ưu</th></tr>
+        </thead>
+        <tbody><tr><td><strong>KD-1: Phản biện mâu thuẫn Cấp A &amp; Khoan lõi</strong></td><td><strong>Claude Sonnet (hoặc Opus)</strong></td><td><code>High + bật Extended thinking</code></td><td>Cần suy luận sâu để đối chiếu mâu thuẫn giữa nhận xét hiện trạng và tính toán thép.</td></tr><tr><td><strong>KD-2: Soát chéo 3 tầng Tải trọng ↔ Phụ lục ↔ Pháp lý</strong></td><td><strong>Claude Sonnet (hoặc Opus)</strong></td><td><code>High + Extended thinking (nạp .docx)</code></td><td>Bắt buộc nạp file Phụ lục 3 bản .docx (không nạp PDF 35 tr.) để tránh tràn token.</td></tr><tr><td><strong>KD-3: Viết lại Kết luận &amp; Tóm tắt &lt; 300 chữ</strong></td><td><strong>Claude Sonnet</strong></td><td><code>Low / Medium + Create and edit files</code></td><td>Đã có danh sách lỗi cần sửa rõ ràng, chạy nhanh và giữ nguyên chốt chặn TCVN 9381:2012.</td></tr></tbody>
+      </table>
+
+      <div class="box box-warn">
+        <div class="box-title">3 Lưu ý Cốt lõi khi Thực hành Bài 8</div>
+        <ol style="margin:0;"><li><strong>Ưu tiên bản <code>.docx</code> cho Phụ lục 3 (35 trang) ở KD-2:</strong> Tuyệt đối không tải file PDF tham khảo 35 trang vào Claude để tránh tốn ~70% quota không cần thiết.</li><li><strong>Giữ vững Human Gate <code>TCVN 9381:2012</code>:</strong> AI chỉ tổng hợp và đề xuất; Chủ trì kiểm định bắt buộc kiểm chứng số liệu gốc và tự chốt phân cấp A/B/C/D.</li><li><strong>Mỗi Tác vụ = 1 <code>+ New chat</code> mới:</strong> Chuyển từ phản biện (<code>KD-1/KD-2</code>) sang biên tập gửi Chủ đầu tư (<code>KD-3</code>) bằng phiên chat sạch kèm gói dữ liệu đầu vào.</li></ol>
+      </div>
+    </div>
+  `;
+}
+
+function renderTaskDetail(code) {
+  const idx = TASKS.findIndex(t => t.code === code);
+  const t = TASKS[idx];
+  const prev = idx > 0 ? TASKS[idx - 1] : null;
+  const next = idx < TASKS.length - 1 ? TASKS[idx + 1] : null;
+  const checks = loadChecks();
+  const taskChecks = checks[t.code] || {};
+
+  const outcomesHtml = t.outcomes.map(o => `<li>${o}</li>`).join('');
+  const filesHtml = t.sample_files.map(f => `
+    <tr>
+      <td><code>${esc(f.name)}</code></td>
+      <td>${esc(f.desc)}</td>
+      <td>${f.upload ? '<span class="c-green">Tải lên Claude</span>' : '<span class="c-red">Chỉ mở xem, KHÔNG tải</span>'}</td>
+    </tr>
+  `).join('');
+
+  const uploadWarn = t.upload_warning ? `<div class="box box-warn"><div class="box-title">Lưu ý tránh tốn Token</div>${t.upload_warning}</div>` : '';
+
+  const step1Body = stepMode === 'project'
+    ? `<ol style="margin:6px 0 0;">
+         <li>Mở <code>claude.ai</code> &rarr; cột trái bấm <strong>Projects</strong> &rarr; bấm <strong>+ New project</strong>.</li>
+         <li>Đặt tên: <code>${esc(t.project_name)}</code>.</li>
+         <li>Bấm nút <strong>Copy Skill</strong> bên dưới (hoặc mở <code>02_Skill_Nap_Claude_Project.txt</code>) và dán vào ô <strong>Project instructions</strong> &rarr; bấm <strong>Save</strong>.</li>
+       </ol>`
+    : `<ol style="margin:6px 0 0;">
+         <li>Mở <code>claude.ai</code> &rarr; bấm <strong>+ New chat</strong> bình thường.</li>
+         <li>Kéo thả trực tiếp file <code>02_Skill_Nap_Claude_Project.txt</code> vào khung chat <em>cùng lúc</em> với các tài liệu mẫu đã giải nén ở Bước 2.</li>
+       </ol>`;
+
+  const step2Html = t.step2_actions.map(s => `<li>${s}</li>`).join('');
+
+  const followupsHtml = t.prompt_followups.map((fp, i) => `
+    <div class="copy-box">
+      <div class="copy-head">
+        <strong>${esc(fp.label)}</strong>
+        <button id="btnCopyFu${i}" class="btn btn-outline" onclick="copyText(TASKS[${idx}].prompt_followups[${i}].text, 'btnCopyFu${i}')">📋 Copy Prompt này</button>
+      </div>
+      <pre>${esc(fp.text)}</pre>
+    </div>
+  `).join('');
+
+  const checklistHtml = t.checklist.map((item, cIdx) => {
+    const checked = taskChecks[cIdx] ? 'checked' : '';
+    return `
+      <label class="check-item">
+        <input type="checkbox" ${checked} onchange="saveCheck('${t.code}', ${cIdx}, this.checked)">
+        <span>${item}</span>
+      </label>
+    `;
+  }).join('');
+
+  const tipsHtml = t.tips.map(tp => `<li>${tp}</li>`).join('');
+
+  return `
+    <div class="detail-nav no-print">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="showView('OVERVIEW')">&larr; Về Tổng quan</button>
+        <a class="btn btn-outline" href="${t.guide_pdf_href}" target="_blank">📄 Mở PDF Hướng dẫn in</a>
+        <a class="btn btn-outline" href="${t.answer_pdf_href}" target="_blank">✅ Mở PDF Đáp án in</a>
+      </div>
+      <div style="display:flex; gap:8px;">
+        ${prev ? `<button class="btn btn-outline" onclick="showView('${prev.code}')">&larr; ${prev.code}</button>` : ''}
+        ${next ? `<button class="btn btn-primary" onclick="showView('${next.code}')">Tiếp theo: ${next.code} &rarr;</button>` : ''}
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
+        <span class="badge badge-navy">${esc(t.code)} • ${esc(t.group)}</span>
+        <span class="badge badge-teal">${esc(t.ai_config.model)}</span>
+        <span class="badge badge-${t.ai_config.effort_tone}">Mức: ${esc(t.ai_config.effort)}</span>
+        <span class="badge badge-amber">Thời lượng: ${esc(t.duration)}</span>
+      </div>
+      <h1 style="margin:0 0 10px 0; font-size:1.45rem; color:var(--navy-dark);">${esc(t.title)}</h1>
+
+      <h2 class="section-title">1. Mục tiêu, Kết quả Làm được &amp; Cấu hình Claude Pro</h2>
+      <ul style="margin-top:4px;">${outcomesHtml}</ul>
+
+      <div class="time-compare">
+        <div><span style="font-size:0.8rem; color:var(--muted);">Cách làm cũ</span><br><strong>${esc(t.time_old)}</strong></div>
+        <div style="font-size:1.2rem; color:var(--teal); font-weight:800;">&rarr;</div>
+        <div><span style="font-size:0.8rem; color:var(--muted);">Với Claude Pro</span><br><strong class="c-green">${esc(t.time_new)}</strong></div>
+        <div style="font-size:1.2rem; color:var(--teal); font-weight:800;">=</div>
+        <div><span style="font-size:0.8rem; color:var(--muted);">Hiệu quả</span><br><strong class="c-green">${esc(t.time_saved)}</strong></div>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-title">Cấu hình Claude Pro khuyên dùng (Tối ưu Token)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; margin:6px 0;">
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">MODEL</div><strong>${esc(t.ai_config.model)}</strong></div>
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">MỨC SUY LUẬN (EFFORT)</div><strong>${esc(t.ai_config.effort)}</strong></div>
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;"><div style="font-size:0.74rem; color:#64748b; font-weight:700;">CÔNG CỤ CẦN BẬT</div><strong>${esc(t.ai_config.tools)}</strong></div>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.9rem;"><strong>Lý do:</strong> ${esc(t.ai_config.token_tip)}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">2. Tải Bộ Tài liệu Mẫu (.zip) &amp; Danh sách File Bên Trong</h2>
+      ${t.download_url ? `
+      <div class="box box-info" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="flex:1; min-width:250px;">
+          <div style="font-weight:800; color:var(--navy-dark); margin-bottom:4px;">📦 Tải trọn bộ Tài liệu mẫu (.zip) để giải nén thực hành</div>
+          <div style="font-size:0.88rem; margin-bottom:8px;">
+            File: <code>${esc(t.zip_name)}</code> (${esc(t.zip_size)}) · Link: <a href="${esc(t.download_url)}" target="_blank" style="color:var(--teal); font-weight:700; word-break:break-all;">${esc(t.download_url)}</a>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="${esc(t.download_url)}" target="_blank" class="btn btn-teal">⬇️ Tải trọn bộ .zip</a>
+            <button id="btnCopyDl" class="btn btn-outline" onclick="copyText(TASKS[${idx}].download_url, 'btnCopyDl')">📋 Copy link tải</button>
+          </div>
+        </div>
+        ${t.qr_data_uri ? `<div style="text-align:center; flex-shrink:0;"><img src="${t.qr_data_uri}" alt="QR ${esc(t.code)}" style="width:98px; height:98px; border:1px solid #CBD5E1; border-radius:6px; background:#fff; display:block;"><span style="font-size:0.75rem; color:var(--muted); font-weight:600;">Quét QR tải .zip</span></div>` : ''}
+      </div>` : ''}
+      <table>
+        <thead><tr><th style="width:38%;">Tên file trong gói .zip</th><th>Mô tả</th><th style="width:20%;">Thao tác trên Claude</th></tr></thead>
+        <tbody>${filesHtml}</tbody>
+      </table>
+      ${uploadWarn}
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">3. Thực hành Từng bước (Step-by-Step)</h2>
+      <div class="tabs no-print">
+        <button class="tab-btn ${stepMode === 'project' ? 'active' : ''}" onclick="setStepMode('project')">&#9733; Cách 1: Dùng Claude Project (Khuyên dùng)</button>
+        <button class="tab-btn ${stepMode === 'quick' ? 'active' : ''}" onclick="setStepMode('quick')">&#9889; Cách 2: Chạy nhanh 30 giây (Không cần Project)</button>
+      </div>
+
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 1</span><strong>Nạp Skill chuyên môn</strong></div>
+        ${step1Body}
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 2</span><strong>Chọn Model / Mức suy luận &amp; Tải tài liệu mẫu (sau khi giải nén .zip)</strong></div>
+        <ol style="margin:6px 0 0;">${step2Html}</ol>
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 3</span><strong>Dán Prompt Chính &amp; Chạy</strong></div>
+        <ol style="margin:6px 0 0;">
+          <li>Bấm nút <strong>Copy Prompt chính</strong> ở Mục 4 bên dưới, dán vào ô chat và nhấn <strong>Enter</strong>.</li>
+          <li>${t.step3_note}</li>
+        </ol>
+      </div>
+      <div class="step-block">
+        <div><span class="step-tag">BƯỚC 4</span><strong>Tự kiểm tra Đáp án &amp; Thử Prompt đẩy sâu</strong></div>
+        <ol style="margin:6px 0 0;">
+          <li>Tích vào Checklist bên dưới và bấm nút <strong>Hiện Đáp án Chuẩn</strong> để đối chiếu.</li>
+          <li>Nếu muốn khai thác sâu hơn, copy tiếp Prompt mở rộng A hoặc B dán nối vào cùng chat.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">4. Hộp Copy Nhanh 1-Click (Skill &amp; Prompt)</h2>
+      <div class="copy-box">
+        <div class="copy-head">
+          <div><strong>Skill nạp Project (<code>02_Skill_Nap_Claude_Project.txt</code>)</strong> · <a href="${t.skill_txt_href}" target="_blank">Mở file .txt</a></div>
+          <button id="btnCopySkill" class="btn btn-primary" onclick="copyText(TASKS[${idx}].skill_text, 'btnCopySkill')">📋 Copy toàn bộ Skill</button>
+        </div>
+        <details>
+          <summary style="cursor:pointer; font-weight:600; color:var(--navy);">Xem trước nội dung Skill (bấm để mở/thu gọn)</summary>
+          <pre style="margin-top:8px;">${esc(t.skill_text)}</pre>
+        </details>
+      </div>
+
+      <div class="copy-box" style="border-color:#99F6E4; background:#F0FDFA;">
+        <div class="copy-head">
+          <div><strong>PROMPT CHÍNH (Copy dán vào ô Chat Claude Pro)</strong> · <a href="${t.prompt_txt_href}" target="_blank">Mở file .txt</a></div>
+          <button id="btnCopyMain" class="btn btn-teal" onclick="copyText(TASKS[${idx}].prompt_main, 'btnCopyMain')">📋 Copy Prompt chính</button>
+        </div>
+        <pre>${esc(t.prompt_main)}</pre>
+      </div>
+
+      ${followupsHtml}
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">5. Checklist Tự chấm &amp; Đáp án Chuẩn (Ẩn/Hiện khi giảng bài)</h2>
+      <div style="margin-bottom:14px;">${checklistHtml}</div>
+
+      <div class="no-print" style="margin-bottom:12px;">
+        <button id="btnToggleAns" class="btn btn-amber" onclick="toggleAnswer()">👁️ Hiện Đáp án Chuẩn để Đối chiếu</button>
+      </div>
+
+      <div id="answerReveal" class="hidden" style="border-top:2px dashed var(--border); padding-top:12px;">
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Nguồn đối chiếu: <strong>${esc(t.answer_source)}</strong></div>
+        ${t.answer_html}
+      </div>
+
+      <div class="box box-danger" style="margin-top:14px;">
+        <div class="box-title">&#9888; Điểm Kỹ sư Chốt (Human Gate) &amp; Lưu ý Thực tế</div>
+        <ul style="margin:0;">${tipsHtml}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function setStepMode(mode) {
+  stepMode = mode;
+  renderMain();
+}
+
+function toggleAnswer() {
+  const box = document.getElementById('answerReveal');
+  const btn = document.getElementById('btnToggleAns');
+  if (!box || !btn) return;
+  const hidden = box.classList.toggle('hidden');
+  btn.textContent = hidden ? '👁️ Hiện Đáp án Chuẩn để Đối chiếu' : '🙈 Ẩn Đáp án Chuẩn';
+}
+
+function renderMain() {
+  const main = document.getElementById('mainArea');
+  if (currentView === 'OVERVIEW') {
+    main.innerHTML = renderOverview();
+  } else {
+    main.innerHTML = renderTaskDetail(currentView);
+  }
+  renderSidebar();
+}
+
+function showView(viewId) {
+  const valid = viewId === 'OVERVIEW' || TASKS.some(t => t.code === viewId);
+  currentView = valid ? viewId : 'OVERVIEW';
+  if (history.replaceState) {
+    history.replaceState(null, '', '#' + currentView);
+  }
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function init() {
+  const hash = (location.hash || '').replace('#', '').trim();
+  if (hash && (hash === 'OVERVIEW' || TASKS.some(t => t.code === hash))) {
+    currentView = hash;
+  }
+  updateProgress();
+  renderMain();
+})();
+</script>
+</body>
+</html>
