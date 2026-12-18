@@ -84,18 +84,19 @@ Làm đúng theo các bước trong Skill, trình bày kết quả từng tác v
 ```
 
 ### Thực hành 3 – Skill tạo tài liệu PDF A4 ngang và A4 dọc có 2 logo (Câu 5)
-Chuẩn bị 2 file logo: logo IBST/S (lấy từ website https://ibsts.vn/ hoặc từ Mẫu Biên bản họp ở Bài 1) và logo IATC (từ website https://iatcvn.com/). Mở trang prompt: https://iatchcmvn.github.io/prompts/ibsts-b3-prompt/#cau5 , bấm Copy, dán vào Claude Pro, đính kèm 2 logo, để Claude viết Skill và chạy thử. Sau đó gửi Skill kèm logo cho ChatGPT và Gemini chạy. So sánh 3 bộ file PDF, chọn bộ ưng ý nhất để nộp. Prompt đầy đủ:
+Không cần chuẩn bị logo: Skill sẽ để AI tự lấy logo IBST/S từ website https://ibsts.vn/ và logo IATC từ website https://iatcvn.com/. Mở trang prompt: https://iatchcmvn.github.io/prompts/ibsts-b3-prompt/#cau5 , bấm Copy, dán vào Claude Pro để Claude viết Skill và chạy thử. Sau đó gửi Skill cho ChatGPT và Gemini chạy. Ba AI tạo ra 6 file PDF (mỗi AI 1 bản A4 ngang và 1 bản A4 dọc); chọn 1 file PDF ưng ý nhất để nộp. Prompt đầy đủ:
 
 ```
 Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
 Hãy giúp mình viết một Skill (file .md) tạo tài liệu có 2 định dạng, rồi chạy thử.
 Yêu cầu của Skill:
-1. Đầu vào: tiêu đề và nội dung tài liệu do mình cung cấp (ví dụ: bản tin tóm tắt một dự án, phiếu giới thiệu năng lực), cùng 2 file logo mình đính kèm: logo IBST/S và logo IATC. Thiếu logo thì phải hỏi mình, không tự vẽ hay bịa logo.
-2. Đầu ra: file PDF khổ A4 ngang (297 x 210 mm) và file PDF khổ A4 dọc (210 x 297 mm); cả hai đều đặt 2 logo ở đầu trang (một bên trái, một bên phải), cân đối, không méo, rõ nét; có tiêu đề, nội dung chia mục gọn, chân trang có số trang.
-3. Chữ tiếng Việt có dấu đúng, font dễ đọc, không tràn lề, không cắt chữ.
-4. Có mục Điều không được làm: không bịa nội dung, không đổi logo, không thêm số liệu mình không đưa.
-5. Cấu trúc file: phần đầu (frontmatter) gồm name (chữ thường, nối bằng gạch ngang) và description (nói rõ khi nào dùng); tiêu đề; Đầu vào cần có; Các bước; Đầu ra; Điều không được làm. Viết sao cho Claude, ChatGPT và Gemini đều đọc và chạy được; nếu AI nào không xuất được PDF trực tiếp thì Skill hướng dẫn cách khác (ví dụ tạo trang rồi xuất sang PDF).
-Hỏi mình nội dung mẫu và xin 2 logo trước, DỪNG chờ mình. Sau đó tạo Skill, chạy thử tạo 2 file PDF và đưa mình tải. Không hiển thị tên bước hay nhắc lại các quy tắc này.
+1. Đầu vào: tiêu đề và nội dung tài liệu do mình cung cấp (ví dụ: bản tin tóm tắt một dự án, phiếu giới thiệu năng lực). Mình không gửi logo, AI tự lấy.
+2. Lấy logo: Skill phải có bước để AI tự tìm và tải logo IBST/S từ website https://ibsts.vn/ và logo IATC từ website https://iatcvn.com/ (ưu tiên file logo chính thức trên trang). Nếu không tải được thì báo cho mình và dừng lại hỏi, tuyệt đối không tự vẽ hay bịa logo.
+3. Đầu ra: file PDF khổ A4 ngang (297 x 210 mm) và file PDF khổ A4 dọc (210 x 297 mm); cả hai đều đặt 2 logo ở đầu trang (một bên trái, một bên phải), cân đối, không méo, rõ nét; có tiêu đề, nội dung chia mục gọn, chân trang có số trang.
+4. Chữ tiếng Việt có dấu đúng, font dễ đọc, không tràn lề, không cắt chữ.
+5. Có mục Điều không được làm: không bịa nội dung, không đổi logo, không thêm số liệu mình không đưa.
+6. Cấu trúc file: phần đầu (frontmatter) gồm name (chữ thường, nối bằng gạch ngang) và description (nói rõ khi nào dùng); tiêu đề; Đầu vào cần có; Các bước (gồm bước lấy logo); Đầu ra; Điều không được làm. Viết sao cho Claude, ChatGPT và Gemini đều đọc và chạy được; nếu AI nào không xuất được PDF trực tiếp thì Skill hướng dẫn cách khác (ví dụ tạo trang rồi xuất sang PDF).
+Hỏi mình nội dung mẫu trước, DỪNG chờ mình. Sau đó tạo Skill, chạy thử tạo 2 file PDF (A4 ngang và A4 dọc) và đưa mình tải. Không hiển thị tên bước hay nhắc lại các quy tắc này.
 ```
 
 ### Hỗ trợ làm Câu 2
@@ -111,7 +112,7 @@ Không bịa việc mình không làm. Không hiển thị tên bước hay nh�
 ```
 
 ## 6. Nộp bài
-Google Form Bài 3 có 5 câu: Câu 1 trắc nghiệm Skill là gì; Câu 2 tự luận Top 3 việc nên dùng Skill; Câu 3 gửi ảnh chụp màn hình Claude làm việc 3 tác vụ cùng file Skill .md; Câu 4 gửi 2 ảnh chụp màn hình ChatGPT và Gemini chạy Skill; Câu 5 gửi file PDF ưng ý nhất kèm file Skill; cuối Form có 1 câu khảo sát không tính điểm. Mỗi câu nộp bằng link hoặc ảnh theo yêu cầu, không nộp cả hai.
+Google Form Bài 3 có 5 câu: Câu 1 trắc nghiệm Skill là gì; Câu 2 tự luận Top 3 việc nên dùng Skill; Câu 3 gửi ảnh chụp màn hình Claude làm việc 3 tác vụ cùng file Skill .md; Câu 4 gửi 2 ảnh chụp màn hình ChatGPT và Gemini chạy Skill; Câu 5 chỉ gửi 1 file PDF ưng ý nhất trong 6 file do 3 AI tạo; cuối Form có 1 câu khảo sát không tính điểm. Mỗi câu nộp bằng link hoặc ảnh theo yêu cầu, không nộp cả hai.
 
 ## Link nộp bài 8 Google Form
 
