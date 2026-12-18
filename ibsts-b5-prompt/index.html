@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5 – Prompt mẫu Hồ sơ Thiết kế</title><style>
+:root{--navy:#0B1F3A;--org:#FF6B1A;--ok:#00A86B}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fa;color:#1b2333;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}h1{color:var(--navy);font-size:24px;margin:6px 0}h2{color:var(--navy);font-size:19px;margin:30px 0 6px;border-bottom:2px solid var(--org);padding-bottom:4px}
+.tag{background:#fde9dc;color:#b34100;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}nav a{background:#fff;border:1px solid #e3e8f1;border-radius:10px;padding:8px 12px;color:var(--navy);font-weight:600;text-decoration:none;font-size:14px}
+.g{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:10px 16px;margin:8px 0;font-size:15px}.g a{color:#1a3fb8;overflow-wrap:anywhere}
+button{width:100%;display:block;border:0;border-radius:12px;padding:13px;background:var(--org);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:8px 0}button.done{background:var(--ok)}
+.p{background:#fff;border:1px solid #e3e8f1;border-left:4px solid var(--org);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+footer{text-align:center;color:#5d6779;font-size:13px;padding-bottom:30px}</style></head>
+<body><main><span class="tag">Lớp AI ngành xây dựng · IBST/S · 19/12/2026</span><h1>Bài 5 – Hồ sơ Thiết kế: Prompt mẫu</h1><nav><a href="#cau1">Câu 1</a><a href="#cau2">Câu 2</a><a href="#cau3">Câu 3</a><a href="#cau4">Câu 4</a><a href="#cau5">Câu 5</a></nav><div class="g"><b>Tài liệu Bài 5</b>: <a href="https://iatchcmvn.github.io/prompts/ibsts-b5-giao-trinh/">Giáo trình Bài 5</a> · <a href="https://drive.google.com/drive/folders/1XAoqXlSG4V3d6k-bayEqF2DJ87BBXioH">Thư mục hồ sơ mẫu</a> · <a href="https://ibsts.vn/">Website IBST/S</a></div><h2 id="cau1">Câu 1 – Prompt lập Bảng hiện trạng từ ảnh</h2><div class="g">Dán vào Claude, gửi kèm 8 ảnh Anh_056 đến Anh_064 (bỏ ảnh 065) trong thư mục Ảnh Nhà CLB. Nộp file Excel. <a href="https://drive.google.com/drive/folders/14NMjsDo4XdIVeZZr2DLgErjYFb8s88M4">Mở file mẫu</a></div><button type="button" data-t="cau1">Copy Prompt Câu 1</button><div class="p" id="t_cau1">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm 8 ảnh hiện trạng Nhà câu lạc bộ (Cung Văn hóa Lao động TP.HCM, 55B Nguyễn Thị Minh Khai) để lập báo cáo kinh tế - kỹ thuật sửa chữa.
+1. Xem từng ảnh, lập BẢNG HIỆN TRẠNG gồm các cột: STT, Ảnh số, Vị trí, Hư hỏng quan sát được, Mức độ (Nhẹ / Trung bình / Nặng), Giải pháp sơ bộ.
+2. Mỗi ảnh một dòng. Chỉ ghi điều nhìn thấy trong ảnh; chỗ không chắc thì ghi &quot;cần kiểm tra thêm&quot;, không đoán.
+3. Giải pháp sơ bộ chỉ gợi ý hướng xử lý chung (ví dụ: đục bỏ bê tông bong, xử lý cốt thép gỉ, trát vá bằng vữa sửa chữa, sơn lại), không đưa số liệu.
+4. Xuất thành file Excel (.xlsx) và cho mình đường tải.
+Không bịa số liệu hay thông tin. Chữ tiếng Việt có dấu đúng. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau2">Câu 2 – Prompt lập Bảng tổng mức đầu tư từ file dự toán</h2><div class="g">Dán vào Claude, gửi kèm file dự toán 0.3 Du toan sua chua 55B.xls. Nộp file Excel. <a href="https://drive.google.com/file/d/1YBdQjo5ENzFCwoist2Jkn8K7k40Tyt0E/view">Mở file mẫu</a></div><button type="button" data-t="cau2">Copy Prompt Câu 2</button><div class="p" id="t_cau2">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm file dự toán &quot;0.3 Du toan sua chua 55B.xls&quot;. Hãy mở sheet &quot;TH kinh phí&quot; và lập BẢNG TỔNG MỨC ĐẦU TƯ gồm các cột: STT, Khoản mục, Giá trị (đồng), với đúng 5 khoản mục: Chi phí xây dựng; Chi phí quản lý dự án; Chi phí tư vấn đầu tư xây dựng; Chi phí khác; Chi phí dự phòng; và một dòng Tổng cộng.
+1. Lấy số đúng từ sheet (cột giá trị đã gồm thuế), làm tròn đến đồng; không tự tính lại số gốc.
+2. Dòng Tổng cộng là công thức Excel cộng 5 khoản.
+3. Kiểm tra và ghi kết quả dưới bảng: (a) dự phòng có bằng 3% tổng 4 khoản đầu không; (b) tổng cộng có vượt kinh phí được duyệt 5.820.000.000 đồng không, còn dư hay thiếu bao nhiêu.
+4. Xuất thành file Excel (.xlsx) và cho mình đường tải.
+Không bịa số liệu hay thông tin. Chữ tiếng Việt có dấu đúng. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau3">Câu 3 – Prompt lập Bảng quy chuẩn, tiêu chuẩn áp dụng</h2><div class="g">Dán vào Claude, gửi kèm file PDF báo cáo thẩm tra. Nộp file Word. <a href="https://drive.google.com/file/d/1zBeuqi7zxnsRiEufsw9ADLnEWJUli5Vq/view">Mở file mẫu</a></div><button type="button" data-t="cau3">Copy Prompt Câu 3</button><div class="p" id="t_cau3">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm file PDF Báo cáo kết quả thẩm tra BCKTKT sửa chữa 55B. Hãy lập BẢNG QUY CHUẨN, TIÊU CHUẨN ÁP DỤNG.
+1. Tìm mục &quot;Quy chuẩn, tiêu chuẩn chủ yếu áp dụng&quot; và lập bảng gồm các cột: STT, Nhóm (Quy chuẩn kỹ thuật / Tiêu chuẩn kiến trúc / Tiêu chuẩn kết cấu / nhóm khác nếu có), Số hiệu, Tên văn bản.
+2. Chép đúng số hiệu và tên như trong PDF, không tự thêm văn bản không có trong PDF. Ghi tổng số văn bản của từng nhóm.
+3. Cuối bảng thêm mục &quot;Điểm cần xem lại&quot;: những chỗ không nhất quán bạn thấy trong PDF (ví dụ tên đơn vị trên trang bìa). Chỉ nêu điều có thật và ghi rõ nằm ở trang nào.
+4. Xuất thành file Word (.docx) và cho mình đường tải.
+Không bịa số liệu hay thông tin. Chữ tiếng Việt có dấu đúng. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau4">Câu 4 – Prompt soạn Thuyết minh BCKTKT rút gọn</h2><div class="g">Dán vào Claude, gửi kèm 3 bảng từ Câu 1, 2, 3 và vài ảnh hiện trạng. Nộp file PDF.</div><button type="button" data-t="cau4">Copy Prompt Câu 4</button><div class="p" id="t_cau4">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình gửi kèm 3 bảng đã làm: Bảng hiện trạng (Câu 1), Bảng tổng mức đầu tư (Câu 2), Bảng quy chuẩn tiêu chuẩn (Câu 3), cùng vài ảnh hiện trạng. Hãy soạn THUYẾT MINH BÁO CÁO KINH TẾ - KỸ THUẬT rút gọn.
+THÔNG TIN DỰ ÁN (dùng đúng như sau):
+- Tên: Sửa chữa, cải tạo cơ sở 55B Nguyễn Thị Minh Khai, phường Bến Thành, TP.HCM
+- Chủ đầu tư: Cung Văn hóa Lao động TP.HCM; đơn vị lập báo cáo kinh tế - kỹ thuật (thiết kế): Công ty CP Kỹ thuật Xây dựng Phương Nam
+- Công trình dân dụng cấp III, dự án nhóm C
+- Quy mô gồm 3 nhóm công việc: (1) tháo dỡ nhà bảo vệ, cải tạo cổng, hàng rào, phòng tuyển sinh; (2) sửa chữa nhà câu lạc bộ; (3) sửa chữa bên trong nhà văn phòng
+- Nguồn vốn: Quỹ phát triển hoạt động sự nghiệp của Cung Văn hóa Lao động; kinh phí được duyệt 5.820.000.000 đồng
+- Thời gian thực hiện: Quý IV/2026 đến Quý I/2027, thi công 45 ngày
+Cấu trúc đúng 5 mục: I. Giới thiệu dự án; II. Căn cứ và tiêu chuẩn áp dụng (từ bảng Câu 3); III. Quy mô và hiện trạng (từ bảng Câu 1, chèn ít nhất 3 ảnh kèm chú thích); IV. Tổng mức đầu tư (từ bảng Câu 2); V. Kế hoạch thực hiện, kết luận và kiến nghị.
+Quy tắc: số liệu và bảng lấy đúng từ 3 bảng của mình, không đổi; thông tin dự án lấy đúng đoạn trên; chỗ nào thiếu thông tin thì ghi [cần bổ sung], không bịa; văn phong hành chính, khổ A4. Soạn trên Word rồi xuất PDF, cho mình đường tải file PDF.
+Không bịa số liệu hay thông tin. Chữ tiếng Việt có dấu đúng. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau5">Câu 5 – Prompt tạo Skill gộp 4 tác vụ thành một</h2><div class="g">Dán vào Claude. Nộp file SKILL.md và file PDF do Skill sinh ra (tối đa 2 tệp). <a href="https://raw.githubusercontent.com/iatchcmvn/prompts/main/ibsts-b5-skill/SKILL.md">Mở file Skill mẫu</a></div><button type="button" data-t="cau5">Copy Prompt Câu 5</button><div class="p" id="t_cau5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Mình muốn đóng gói 4 tác vụ vừa làm (Câu 1 đến Câu 4) thành một Skill để lần sau chạy một lượt.
+1. Hãy tạo cho mình một Skill từ nội dung SKILL.md dưới đây (cài vào AI của mình theo cách bạn cài được; nếu không cài trực tiếp được thì lưu thành file SKILL.md để mình tải về và cài).
+2. Sau khi cài, chạy thử Skill trên bộ file thực hành của Bài 5 (ảnh Anh_056 đến Anh_064, file dự toán, báo cáo thẩm tra, thông tin dự án) để ra file PDF Thuyết minh.
+3. Báo mình các chỗ [cần bổ sung] và điểm cần xem lại để mình duyệt.
+Không bịa số liệu hay thông tin. Chữ tiếng Việt có dấu đúng. Không hiển thị tên bước hay nhắc lại các quy tắc này.
+
+NỘI DUNG SKILL.md:
+---
+name: ho-so-thiet-ke-thuyet-minh
+description: Lập Thuyết minh Báo cáo kinh tế - kỹ thuật (BCKTKT) rút gọn dạng PDF cho công trình sửa chữa, cải tạo, chạy một lượt 4 tác vụ từ ảnh hiện trạng, file dự toán, báo cáo thẩm tra và thông tin dự án. Dùng khi người dùng nói lập thuyết minh BCKTKT, hồ sơ thiết kế, báo cáo kinh tế kỹ thuật.
+---
+# Skill: Thuyết minh BCKTKT rút gọn (chạy một lượt 4 tác vụ)
+
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao việc này cho AI làm cùng. AI làm nháp và đối chiếu, người dùng quyết định và duyệt.
+
+## Bước 0 - Hỏi và nhận đầu vào (DỪNG chờ trả lời)
+Hỏi người dùng gửi đủ: (1) 5 đến 10 ảnh hiện trạng; (2) file dự toán (Excel) có bảng tổng hợp kinh phí; (3) báo cáo thẩm tra (PDF) có mục quy chuẩn, tiêu chuẩn; (4) thông tin dự án: tên công trình, chủ đầu tư, đơn vị lập, cấp công trình, các hạng mục, nguồn vốn, kinh phí được duyệt, thời gian thi công. Thiếu thứ nào thì nói rõ thiếu gì, không tự bịa.
+
+## Bước 1 - Bảng hiện trạng (từ ảnh)
+Mỗi ảnh một dòng: STT, Ảnh số, Vị trí, Hư hỏng quan sát được, Mức độ (Nhẹ/Trung bình/Nặng), Giải pháp sơ bộ. Chỉ ghi điều thấy trong ảnh; không chắc thì ghi &quot;cần kiểm tra thêm&quot;.
+
+## Bước 2 - Bảng tổng mức đầu tư (từ dự toán)
+Lấy đúng số từ bảng tổng hợp kinh phí: Chi phí xây dựng, Quản lý dự án, Tư vấn đầu tư xây dựng, Chi phí khác, Dự phòng, Tổng cộng (cộng bằng công thức). Kiểm tra dự phòng so với 3% của 4 khoản đầu và so với kinh phí được duyệt; ghi kết quả.
+
+## Bước 3 - Bảng quy chuẩn, tiêu chuẩn (từ báo cáo thẩm tra)
+Chép đúng số hiệu và tên văn bản theo nhóm (quy chuẩn, tiêu chuẩn kiến trúc, kết cấu, nhóm khác). Cuối bảng ghi &quot;Điểm cần xem lại&quot; chỉ với điều có thật, nêu rõ trang.
+
+## Bước 4 - Thuyết minh BCKTKT rút gọn (file cuối)
+Soạn đúng 5 mục: I Giới thiệu dự án; II Căn cứ và tiêu chuẩn áp dụng (từ bước 3); III Quy mô và hiện trạng (từ bước 1, chèn ít nhất 3 ảnh có chú thích); IV Tổng mức đầu tư (từ bước 2); V Kế hoạch thực hiện, kết luận và kiến nghị. Xuất Word và PDF khổ A4.
+
+## Bước 5 - Tự kiểm tra rồi giao
+Trước khi giao, kiểm tra: số liệu mục IV khớp bước 2; mục III khớp bước 1; mục II khớp bước 3; chữ tiếng Việt đúng dấu, không tràn lề. Báo người dùng các chỗ [cần bổ sung] và điểm cần xem lại để người dùng quyết.
+
+## Quy tắc
+- Không bịa số liệu, căn cứ pháp lý hay tên đơn vị; thiếu thì ghi [cần bổ sung].
+- Số liệu pháp lý, tài chính chỉ để tham khảo, người dùng chịu trách nhiệm duyệt.
+- Không nhập mật khẩu, thông tin thanh toán; không gửi hồ sơ ra ngoài khi chưa được người dùng cho phép.
+- Chạy một lượt từ bước 1 đến 5, chỉ dừng ở bước 0 và khi cần người dùng quyết định.
+</div></main>
+<footer>Trung tâm IATC – Học viện AI Lab Mastery</footer>
+<script>
+function ok(b){var o=b.textContent;b.className="done";b.textContent="Đã copy! Dán vào AI và gửi";setTimeout(function(){b.className="";b.textContent=o},3500)}
+function old(x){var a=document.createElement("textarea");a.value=x;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return r}
+Array.prototype.forEach.call(document.querySelectorAll("button[data-t]"),function(b){b.onclick=function(){var box=document.getElementById("t_"+b.getAttribute("data-t")),x=box.textContent;
+if(navigator.clipboard&&isSecureContext){navigator.clipboard.writeText(x).then(function(){ok(b)},function(){old(x)?ok(b):sel(box)})}else{old(x)?ok(b):sel(box)}}});
+function sel(box){var g=document.createRange();g.selectNodeContents(box);var s=getSelection();s.removeAllRanges();s.addRange(g);alert("Đã bôi đen. Nhấn giữ vào chữ rồi chọn Sao chép.")}
+</script></body></html>
