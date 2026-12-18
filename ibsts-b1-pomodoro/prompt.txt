@@ -1,0 +1,11 @@
+Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Hãy tạo cho mình một app hẹn giờ phiên làm việc kiểu Pomodoro, chạy trong 1 file HTML.
+1. Mở đầu, hỏi mình 2 điều: tên của mình, và câu slogan yêu thích. Nếu mình chưa nghĩ ra, hãy gợi ý 5 slogan để mình chọn, ví dụ "Thời gian là tiền bạc", "Sức khỏe là vàng". DỪNG chờ mình trả lời.
+2. Đề xuất 3 tên riêng cho app, mình chọn 1 tên.
+3. Mặc định đếm ngược 25 phút. Cho mình tự đặt thời gian từ 5 đến 180 phút. Có nút Bắt đầu, Tạm dừng, Đặt lại.
+4. Khi hết giờ: màn hình nhấp nháy và phát âm thanh bíp bíp.
+5. Hiện tên mình, slogan và tên app trên giao diện.
+6. Lấy logo IATC từ website https://iatcvn.com và đặt ở đầu app.
+7. Giao diện theo màu IATC: nền navy #0B1F3A, nhấn cam #FF6B1A, xanh lá #00D68F, xanh cyan #00C2FF; bố cục sạch, dễ đọc trên điện thoại.
+8. Cuối cùng, hướng dẫn mình lấy một đường link để chia sẻ app, vì mình sẽ nộp bài bằng link.
+Không hiển thị tên bước hay nhắc lại các quy tắc này.
