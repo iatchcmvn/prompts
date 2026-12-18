@@ -24,15 +24,16 @@ Việc mẫu, nếu mình không đổi: mình gửi ghi chú một buổi họp
 Không đưa dữ liệu bí mật của khách hàng vào Skill. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div><h2 id="cau4">Câu 4 – Lệnh gửi Skill cho ChatGPT và Gemini chạy</h2><div class="g">Gửi lệnh này kèm file Skill .md và dữ liệu đầu vào cho ChatGPT, rồi cho Gemini. Mỗi AI chụp 1 ảnh màn hình.</div><button type="button" data-t="cau4">Copy Prompt Câu 4</button><div class="p" id="t_cau4">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
 Mình gửi kèm 2 thứ: (1) file Skill (.md); (2) dữ liệu đầu vào mình đã dùng ở Câu 3 (ghi chú họp hoặc đoạn hồ sơ mẫu).
 Hãy chạy Skill này.
-Làm đúng theo các bước trong Skill, trình bày kết quả từng tác vụ. Nếu thiếu thông tin thì hỏi mình trước khi làm, không bịa.</div><h2 id="cau5">Câu 5 – Prompt viết Skill tạo tài liệu PDF A4 ngang và A4 dọc có 2 logo</h2><div class="g">Chuẩn bị sẵn 2 file logo IBST/S và IATC. Dán vào Claude Pro, rồi gửi Skill cho cả 3 AI chạy, chọn file PDF ưng ý nhất để nộp.</div><button type="button" data-t="cau5">Copy Prompt Câu 5</button><div class="p" id="t_cau5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+Làm đúng theo các bước trong Skill, trình bày kết quả từng tác vụ. Nếu thiếu thông tin thì hỏi mình trước khi làm, không bịa.</div><h2 id="cau5">Câu 5 – Prompt viết Skill tạo tài liệu PDF A4 ngang và A4 dọc có 2 logo</h2><div class="g">Dán vào Claude Pro để viết Skill (AI tự lấy logo IBST/S và IATC, bạn không cần chuẩn bị). Gửi Skill cho cả 3 AI chạy, được 6 file PDF; chọn 1 file ưng ý nhất để nộp.</div><button type="button" data-t="cau5">Copy Prompt Câu 5</button><div class="p" id="t_cau5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
 Hãy giúp mình viết một Skill (file .md) tạo tài liệu có 2 định dạng, rồi chạy thử.
 Yêu cầu của Skill:
-1. Đầu vào: tiêu đề và nội dung tài liệu do mình cung cấp (ví dụ: bản tin tóm tắt một dự án, phiếu giới thiệu năng lực), cùng 2 file logo mình đính kèm: logo IBST/S và logo IATC. Thiếu logo thì phải hỏi mình, không tự vẽ hay bịa logo.
-2. Đầu ra: file PDF khổ A4 ngang (297 x 210 mm) và file PDF khổ A4 dọc (210 x 297 mm); cả hai đều đặt 2 logo ở đầu trang (một bên trái, một bên phải), cân đối, không méo, rõ nét; có tiêu đề, nội dung chia mục gọn, chân trang có số trang.
-3. Chữ tiếng Việt có dấu đúng, font dễ đọc, không tràn lề, không cắt chữ.
-4. Có mục Điều không được làm: không bịa nội dung, không đổi logo, không thêm số liệu mình không đưa.
-5. Cấu trúc file: phần đầu (frontmatter) gồm name (chữ thường, nối bằng gạch ngang) và description (nói rõ khi nào dùng); tiêu đề; Đầu vào cần có; Các bước; Đầu ra; Điều không được làm. Viết sao cho Claude, ChatGPT và Gemini đều đọc và chạy được; nếu AI nào không xuất được PDF trực tiếp thì Skill hướng dẫn cách khác (ví dụ tạo trang rồi xuất sang PDF).
-Hỏi mình nội dung mẫu và xin 2 logo trước, DỪNG chờ mình. Sau đó tạo Skill, chạy thử tạo 2 file PDF và đưa mình tải. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div></main>
+1. Đầu vào: tiêu đề và nội dung tài liệu do mình cung cấp (ví dụ: bản tin tóm tắt một dự án, phiếu giới thiệu năng lực). Mình không gửi logo, AI tự lấy.
+2. Lấy logo: Skill phải có bước để AI tự tìm và tải logo IBST/S từ website https://ibsts.vn/ và logo IATC từ website https://iatcvn.com/ (ưu tiên file logo chính thức trên trang). Nếu không tải được thì báo cho mình và dừng lại hỏi, tuyệt đối không tự vẽ hay bịa logo.
+3. Đầu ra: file PDF khổ A4 ngang (297 x 210 mm) và file PDF khổ A4 dọc (210 x 297 mm); cả hai đều đặt 2 logo ở đầu trang (một bên trái, một bên phải), cân đối, không méo, rõ nét; có tiêu đề, nội dung chia mục gọn, chân trang có số trang.
+4. Chữ tiếng Việt có dấu đúng, font dễ đọc, không tràn lề, không cắt chữ.
+5. Có mục Điều không được làm: không bịa nội dung, không đổi logo, không thêm số liệu mình không đưa.
+6. Cấu trúc file: phần đầu (frontmatter) gồm name (chữ thường, nối bằng gạch ngang) và description (nói rõ khi nào dùng); tiêu đề; Đầu vào cần có; Các bước (gồm bước lấy logo); Đầu ra; Điều không được làm. Viết sao cho Claude, ChatGPT và Gemini đều đọc và chạy được; nếu AI nào không xuất được PDF trực tiếp thì Skill hướng dẫn cách khác (ví dụ tạo trang rồi xuất sang PDF).
+Hỏi mình nội dung mẫu trước, DỪNG chờ mình. Sau đó tạo Skill, chạy thử tạo 2 file PDF (A4 ngang và A4 dọc) và đưa mình tải. Không hiển thị tên bước hay nhắc lại các quy tắc này.</div></main>
 <footer>Trung tâm IATC – Học viện AI Lab Mastery</footer>
 <script>
 function ok(b){var o=b.textContent;b.className="done";b.textContent="Đã copy! Dán vào AI và gửi";setTimeout(function(){b.className="";b.textContent=o},3500)}
