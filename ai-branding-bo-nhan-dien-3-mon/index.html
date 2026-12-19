@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ nhận diện thương hiệu 3 món</title>
+<meta name="claude:search" content="Giáo trình online 20 phút hướng dẫn chủ doanh nghiệp dùng AI biến logo thành bộ nhận diện: thẻ thương hiệu, ảnh đại diện Facebook sáng và tối, name card, ảnh bìa Facebook, template slide. Mỗi bước có Prompt mẫu với nút Copy đổi màu, Skill mẫu và ảnh thành phẩm minh họa. Giống một trang bài học có các khối prompt để sao chép.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0a1526);--card:light-dark(#fff,#12223b);--ink:light-dark(#0B1F3A,#e8eef7);--mut:light-dark(#566278,#9fb0c8);--line:light-dark(#dfe5ee,#223655);--navy:#0B1F3A;--or:#FF6B1A;--ok:#00A86B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(45deg,#081A34,#0B2D4F 50%,#0A5681 75%,#0980B2);color:#fff;padding:28px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:40px}.top span{font-size:14px;color:#cfe0f2}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px 0 34px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:6px 0 14px;font-weight:800}
+.hero p{color:#d6e3f3;margin:0 0 10px;max-width:58ch}
+.eye{color:#FFB48A;font-weight:700;font-size:14px;margin:0}
+.hero .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero .pics img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero .pics img.w{grid-column:1/-1}
+.band{display:flex;height:10px}.band i{display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--bg)}
+nav a:hover{background:var(--or);color:#fff}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.lbl{color:var(--or);font-weight:700;font-size:14px;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:4px 0 10px}
+h3{font-size:18px;margin:22px 0 10px}
+.plan{display:grid;gap:8px;margin:14px 0 0}
+.plan div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan b{color:var(--or);font-size:15px}
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.prep div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.prep b{display:block;margin-bottom:4px}
+.pbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:14px;margin:16px 0;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;max-height:320px;overflow:auto}
+.pnote{margin:0;padding:10px 16px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.copy{font:700 15px "Be Vietnam Pro",sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--or);color:#fff;cursor:pointer;transition:background .2s}
+.copy:hover{filter:brightness(1.05)}.copy:focus-visible{outline:3px solid #00C2FF;outline-offset:2px}
+.copy.done{background:var(--ok)}
+figure{margin:0 0 14px}figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.kit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.kitcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kitcard h4{margin:0 0 10px;font-size:17px}.kitcard p{margin:8px 0;font-size:15px}
+.sw{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:15px}.sw span{width:34px;height:34px;border-radius:8px;flex:none;border:1px solid var(--line)}
+.tip{background:light-dark(#fff4ec,#2a1e17);border-radius:12px;padding:12px 14px;font-size:15px}
+.chk{list-style:none;padding:0;display:grid;gap:8px}.chk li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.chk li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:22px}.cta h2{color:#fff}.cta p{color:#d6e3f3}
+footer{padding:26px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero,.kit{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><img src="img/logo-trang.png" alt="IATC"><span>AI Branding · Thanhs × IATC · Nội dung số 2</span></div>
+<div class="hero"><div><p class="eye">Học 20 phút · tự làm · nộp bài qua Google Form</p><h1>Bộ nhận diện thương hiệu 3 món dùng được ngay</h1>
+<p>Từ logo, dùng AI và bộ Prompt, Skill có sẵn để làm đồng bộ những ấn phẩm đầu tiên của doanh nghiệp: cùng một màu sắc, một kiểu chữ, một tính cách.</p>
+<p>Mang về: <b>name card</b>, <b>ảnh đại diện</b> và <b>ảnh bìa Facebook</b>, kèm <b>template slide</b> trình chiếu.</p>
+<p style="font-size:14px">Giảng viên: Thầy Nguyễn Thăng Long, Giám đốc Đào tạo, Trung tâm Đào tạo AI Công nghiệp IATC</p></div>
+<div class="pics"><img src="img/Avatar-toi-1080.png" alt="Avatar bản tối"><img src="img/NameCard-mat-sau.png" alt="Name card" style="align-self:center"><img class="w" src="img/Anh-bia-Facebook-1640x624.png" alt="Ảnh bìa Facebook"></div></div></div>
+<div class="band"><i style="flex:64;background:#1E3C6E"></i><i style="flex:12;background:#00C2FF"></i><i style="flex:12;background:#00D68F"></i><i style="flex:12;background:#FF6B1A"></i></div></header>
+<nav><div class="wrap"><a href="#lo-trinh">Lộ trình</a><a href="#b1">Thẻ thương hiệu</a><a href="#b2">Avatar</a><a href="#b3">Name card</a><a href="#b4">Ảnh bìa</a><a href="#b5">Slide</a><a href="#skill">Skill mẫu</a><a href="#nop-bai">Nộp bài</a></div></nav>
+<section id="lo-trinh"><div class="wrap"><p class="lbl">Trước khi bắt đầu</p><h2>Lộ trình 20 phút</h2>
+<div class="plan"><div><b>0–3 phút</b><span>Vì sao phải đồng bộ: 1 màu, 1 chữ, 1 tính cách</span></div><div><b>3–6 phút</b><span>Bước 1: Thẻ thương hiệu từ logo</span></div><div><b>6–10 phút</b><span>Món 1: Avatar sáng + tối</span></div><div><b>10–14 phút</b><span>Món 2: Name card</span></div><div><b>14–17 phút</b><span>Món 3: Ảnh bìa Facebook</span></div><div><b>17–19 phút</b><span>Thêm: Template slide, Skill dùng lại</span></div><div><b>19–20 phút</b><span>Hướng dẫn nộp bài</span></div></div>
+<h3>Chuẩn bị 3 thứ</h3><div class="prep">
+<div><b>1. File logo</b>PNG nền trong suốt, làm ở phiên 1 cùng Cô Vân. Chưa có nền trong suốt thì nhờ AI tách nền trước.</div>
+<div><b>2. Thông tin liên hệ</b>Họ tên, chức danh, điện thoại, email, website, địa chỉ, slogan.</div>
+<div><b>3. Một tài khoản AI</b>Claude, Gemini hoặc ChatGPT, bản miễn phí cũng làm được.</div></div>
+<p class="tip">Cách dùng mỗi Prompt: bấm <b>Copy Prompt</b> (nút chuyển xanh là đã copy) → dán vào AI → sửa chỗ <b>[điền]</b> → gửi kèm logo. Muốn chỉnh gì cứ nói tiếp với AI như nói với một cộng sự.</p></div></section>
+<section id="b1"><div class="wrap"><p class="lbl">Bước 1 · 3 phút</p><h2>Thẻ thương hiệu 1 trang</h2><p>Trước khi làm ấn phẩm, cho AI đọc logo và chốt <b>màu, kiểu chữ, tính cách</b>. Thẻ này là "luật chơi" chung, các bước sau chỉ việc dán vào.</p><div class="pbox"><div class="phead"><b>Prompt 1 – Thẻ thương hiệu</b><button class="copy" data-src="p1" type="button">Copy Prompt</button></div>
+<pre id="p1">Chào bạn. Mình là chủ doanh nghiệp, mình vừa có logo (gửi kèm). Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình: lập THẺ THƯƠNG HIỆU 1 trang từ logo, để dùng chung cho name card, ảnh đại diện, ảnh bìa Facebook và slide, sao cho mọi thứ cùng một màu sắc, một kiểu chữ, một tính cách.
+
+Thông tin của mình:
+- Tên doanh nghiệp: [điền]
+- Ngành, sản phẩm chính: [điền]
+- Khách hàng chính: [điền]
+- Slogan (nếu có): [điền hoặc để trống]
+
+Bạn làm giúp mình 5 mục:
+1. MÀU: đọc màu trên logo, ghi mã HEX của màu chính và màu nhấn. Đề xuất thêm 2 màu phụ hợp logo (không lấn át). Đề xuất 1 nền chuyển màu từ màu chính, ghi 3 mã HEX: góc dưới trái (tối nhất) → giữa → góc trên phải (sáng nhất).
+2. KIỂU CHỮ: chọn 1 font miễn phí trên Google Fonts có đủ dấu tiếng Việt (vd Be Vietnam Pro, Montserrat, Inter); ghi kiểu đậm cho tiêu đề, kiểu thường cho nội dung.
+3. TÍNH CÁCH: 3 tính từ mô tả thương hiệu và 1 câu mô tả giọng văn khi viết.
+4. QUY TẮC DÙNG LOGO: bản màu gốc trên nền sáng; bản trắng (đổi phần màu tối thành trắng, giữ màu nhấn) trên nền tối; khoảng trống quanh logo; những điều không làm (kéo méo, đổi màu, thêm bóng, thêm viền).
+5. DẢI MÀU NHẬN DIỆN: thứ tự các màu và tỷ lệ (vd 64:12:12:12) để đặt ở mép dưới name card, ảnh bìa và slide.
+
+Trình bày gọn trong 1 khung để mình copy, tiêu đề &quot;THẺ THƯƠNG HIỆU – [tên doanh nghiệp]&quot;. Không bịa thông tin mình chưa cho. Nếu thiếu gì quan trọng thì hỏi mình 1 lần rồi làm tiếp.</pre><p class="pnote">Gửi kèm file logo. Dùng được với Claude, ChatGPT, Gemini.</p></div><h3>Thành phẩm minh họa</h3><div class="kit"><div class="kitcard">
+<h4>Thẻ thương hiệu – IATC (mẫu)</h4>
+<div class="sw"><span style="background:#0B1F3A"></span><div><b>Màu chính</b> Navy #0B1F3A</div></div>
+<div class="sw"><span style="background:#FF6B1A"></span><div><b>Màu nhấn</b> Cam #FF6B1A</div></div>
+<div class="sw"><span style="background:#00C2FF"></span><div><b>Màu phụ</b> Cyan #00C2FF · Green #00D68F</div></div>
+<div class="sw"><span style="background:linear-gradient(45deg,#081A34,#0B2D4F 50%,#0A5681 75%,#0980B2)"></span><div><b>Nền chuyển màu</b> #081A34 → #0B2D4F → #0980B2</div></div>
+<p><b>Kiểu chữ</b> Be Vietnam Pro: Bold cho tiêu đề, Regular cho nội dung.</p>
+<p><b>Tính cách</b> công nghệ cao · năng động · đáng tin cậy. Giọng văn: rõ ràng, thực chiến, tích cực.</p>
+<p><b>Dải màu</b> Navy · Cyan · Green · Cam, tỷ lệ 64:12:12:12.</p>
+<div class="band"><i style="flex:64;background:#1E3C6E"></i><i style="flex:12;background:#00C2FF"></i><i style="flex:12;background:#00D68F"></i><i style="flex:12;background:#FF6B1A"></i></div>
+</div><figure><img src="img/logo-mau.png" alt="Logo IATC bản màu gốc"><figcaption>Logo mẫu (xem như logo làm ở phiên 1 cùng Cô Vân)</figcaption></figure></div></div></section><section id="b2"><div class="wrap"><p class="lbl">Món 1 · 4 phút</p><h2>Ảnh đại diện Facebook: bản sáng và bản tối</h2><p>AI viết cho mình một công cụ nhỏ: chọn logo là ra ngay 2 ảnh 1080 x 1080 px. Logo được <b>giữ nguyên bản gốc</b>, AI không vẽ lại nên không méo chữ.</p><div class="pbox"><div class="phead"><b>Prompt 2 – Avatar sáng + tối</b><button class="copy" data-src="p2" type="button">Copy Prompt</button></div>
+<pre id="p2">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình: tạo ẢNH ĐẠI DIỆN Facebook từ logo, 2 bản SÁNG và TỐI, giữ nguyên logo gốc, không vẽ lại logo.
+
+Thẻ thương hiệu của mình:
+[dán THẺ THƯƠNG HIỆU ở đây]
+
+Bạn viết giúp mình 1 trang web HTML (gói trong 1 file, chạy ngay trong khung xem trước Canvas / Artifact), làm đúng các việc sau:
+1. Có nút &quot;Chọn logo&quot; để mình tải file logo PNG nền trong suốt.
+2. Tự vẽ 2 ảnh vuông 1080 x 1080 px bằng canvas:
+   - BẢN SÁNG: nền trắng, logo màu gốc.
+   - BẢN TỐI: nền chuyển màu chéo theo 3 mã HEX nền trong Thẻ thương hiệu, tối ở góc dưới trái, sáng dần lên góc trên phải. Logo đổi thành bản trắng: điểm ảnh nào có độ sáng dưới 45% thì đổi thành trắng, giữ nguyên các màu nhấn tươi (vd cam), giữ nguyên độ trong suốt.
+   - Cả 2 bản: cắt bỏ phần trong suốt thừa quanh logo, đặt logo chính giữa, rộng 76% cạnh ảnh, giữ đúng tỷ lệ, không kéo méo, không thêm chữ, không thêm hiệu ứng, không thêm viền.
+3. Hiện mỗi ảnh ở 2 dạng: vuông và khung tròn (giống Facebook cắt tròn) để mình kiểm tra logo không bị mất góc.
+4. Mỗi ảnh có nút &quot;Tải PNG&quot;. Ghi thêm 1 dòng: nếu nút tải không chạy thì nhấn chuột phải (điện thoại: nhấn giữ) vào ảnh → Lưu hình ảnh.
+
+Giao diện tiếng Việt, đơn giản, dùng màu trong Thẻ thương hiệu. Chỉ trả về code và 3 dòng hướng dẫn dùng.</pre><p class="pnote">Claude: kết quả hiện ở khung Artifact. Gemini / ChatGPT: bấm Xem trước (Preview) trong Canvas.</p></div><h3>Thành phẩm minh họa</h3><div class="g2"><figure><img src="img/Avatar-sang-1080.png" alt="Avatar bản sáng"><figcaption>Bản sáng 1080 x 1080 · dùng cho nhóm Zalo, cộng đồng, kênh nền tối</figcaption></figure>
+<figure><img src="img/Avatar-toi-1080.png" alt="Avatar bản tối"><figcaption>Bản tối 1080 x 1080 · dùng cho Fanpage, tài khoản Google, Zoom</figcaption></figure></div>
+<figure><img src="img/Avatar-xem-truoc-tron.png" alt="Xem trước khung tròn"><figcaption>Kiểm tra khung tròn: logo không mất góc</figcaption></figure>
+<p class="tip">2 ảnh trên được dựng lại đúng theo thông số trong Prompt 2 (nền, vị trí, logo rộng 76%), khớp với Avatar IATC đang dùng.</p></div></section><section id="b3"><div class="wrap"><p class="lbl">Món 2 · 4 phút</p><h2>Name card 2 mặt</h2><p>Khổ chuẩn 90 x 55 mm, cộng lề xén 3 mm mỗi bên để nhà in cắt không lẹm. Mặt trước để nhận diện, mặt sau để liên lạc.</p><div class="pbox"><div class="phead"><b>Prompt 3 – Name card</b><button class="copy" data-src="p3" type="button">Copy Prompt</button></div>
+<pre id="p3">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình: thiết kế NAME CARD 2 mặt đồng bộ với logo và Thẻ thương hiệu.
+
+Thẻ thương hiệu của mình:
+[dán THẺ THƯƠNG HIỆU ở đây]
+
+Thông tin in trên card (in đúng từng chữ, không tự thêm, không tự sửa):
+- Họ tên: [điền]
+- Chức danh: [điền]
+- Điện thoại (ghi kèm Zalo / WhatsApp nếu có): [điền]
+- Email: [điền]
+- Website: [điền]
+- Địa chỉ: [điền]
+- Tên doanh nghiệp đầy đủ: [điền]
+- 1 dòng mô tả ngắn dưới logo (vd tên tiếng Anh của doanh nghiệp): [điền]
+
+Bạn viết 1 trang web HTML (gói trong 1 file) có nút &quot;Chọn logo&quot;, rồi vẽ 2 mặt card khổ 90 x 55 mm, cộng lề xén 3 mm mỗi bên (file 96 x 61 mm, xuất PNG 1134 x 720 px, tương đương 300 dpi):
+- MẶT TRƯỚC: nền màu chính tối; logo bản trắng ở giữa (đổi phần màu tối của logo thành trắng, giữ màu nhấn); dòng mô tả ngắn chữ in hoa, giãn chữ, màu nhạt dưới logo; 1 hình trang trí lớn lấy từ 1 chi tiết của logo, đặt mờ ở góc dưới phải, cắt ra ngoài mép; dải màu nhận diện ở mép dưới.
+- MẶT SAU: nền trắng; họ tên chữ đậm cỡ lớn, chức danh ngay dưới; 1 gạch ngắn màu nhấn; các dòng liên hệ có biểu tượng nét mảnh màu nhấn ở đầu dòng; logo màu gốc ở góc trên phải; mã QR trỏ về website ở góc dưới phải, kèm chữ nhỏ &quot;Quét để xem website&quot;; tên doanh nghiệp đầy đủ chữ nhỏ ở cuối; dải màu nhận diện ở mép dưới.
+- Chữ và logo cách mép xén ít nhất 4 mm; font theo Thẻ thương hiệu (tải từ Google Fonts); chữ nhỏ nhất không dưới 7 pt; mã QR dùng thư viện từ cdnjs.
+
+Có nút &quot;Tải PNG mặt trước&quot;, &quot;Tải PNG mặt sau&quot; và nút &quot;In / Lưu PDF&quot; (khổ giấy đúng 96 x 61 mm, mỗi mặt 1 trang). Nếu nút tải không chạy thì hướng dẫn mình nhấn chuột phải vào ảnh → Lưu hình ảnh. Chỉ trả về code và 3 dòng hướng dẫn dùng.</pre><p class="pnote">Mang file PDF ra tiệm in, dặn: "khổ 90 x 55, file đã có lề xén 3 mm".</p></div><h3>Thành phẩm minh họa</h3><div class="g2"><figure><img src="img/NameCard-mat-truoc.png" alt="Name card mặt trước"><figcaption>Mặt trước: nền navy, logo trắng, đồng hồ đo mờ, dải 4 màu</figcaption></figure>
+<figure><img src="img/NameCard-mat-sau.png" alt="Name card mặt sau"><figcaption>Mặt sau: tên, chức danh, liên hệ, QR về website</figcaption></figure></div></div></section><section id="b4"><div class="wrap"><p class="lbl">Món 3 · 3 phút</p><h2>Ảnh bìa Facebook</h2><p>Ảnh bìa dùng cùng nền với avatar bản tối, nên trang Facebook nhìn liền một khối. Chữ đặt ở vùng giữa, tránh góc dưới trái vì avatar sẽ đè lên.</p><div class="pbox"><div class="phead"><b>Prompt 4 – Ảnh bìa Facebook</b><button class="copy" data-src="p4" type="button">Copy Prompt</button></div>
+<pre id="p4">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình: tạo ẢNH BÌA Fanpage Facebook đồng bộ với ảnh đại diện bản tối.
+
+Thẻ thương hiệu của mình:
+[dán THẺ THƯƠNG HIỆU ở đây]
+- Slogan: [điền]
+- 1 dòng mô tả dịch vụ: [điền]
+- Website: [điền]
+
+Bạn viết 1 trang web HTML (gói trong 1 file) có nút &quot;Chọn logo&quot;, rồi vẽ ảnh 1640 x 624 px (gấp đôi khổ 820 x 312 cho nét):
+- Nền chuyển màu chéo giống bản tối của ảnh đại diện (3 mã HEX nền trong Thẻ thương hiệu, tối góc dưới trái, sáng góc trên phải).
+- Khối nội dung đặt ở vùng an toàn chính giữa (khoảng 1100 x 400 px), tránh góc dưới bên trái vì ảnh đại diện sẽ che: logo bản trắng (đổi phần màu tối thành trắng, giữ màu nhấn), dưới logo là 1 gạch ngắn màu nhấn, slogan chữ đậm màu trắng, dòng mô tả dịch vụ và website chữ nhỏ màu nhạt.
+- Góc dưới phải: 1 hình trang trí lớn, mờ, lấy từ 1 chi tiết của logo, cắt ra ngoài mép.
+- Mép dưới: dải màu nhận diện đúng thứ tự và tỷ lệ trong Thẻ thương hiệu.
+- Chữ chỉ lấy từ thông tin mình đưa, không tự thêm khẩu hiệu; font theo Thẻ thương hiệu.
+
+Có nút &quot;Xem thử trên Facebook&quot;: hiện khung giả lập trang Facebook, ảnh đại diện tròn đè ở góc dưới bên trái, để mình kiểm tra chữ không bị che. Có nút &quot;Tải PNG&quot;; nếu nút tải không chạy thì hướng dẫn mình nhấn chuột phải vào ảnh → Lưu hình ảnh. Chỉ trả về code và 3 dòng hướng dẫn dùng.</pre></div><h3>Thành phẩm minh họa</h3><figure><img src="img/Anh-bia-Facebook-1640x624.png" alt="Ảnh bìa Facebook"><figcaption>Ảnh bìa 1640 x 624 px</figcaption></figure>
+<figure><img src="img/Anh-bia-xem-truoc-Facebook.png" alt="Xem thử trên Facebook"><figcaption>Xem thử khi lên trang: avatar không che chữ</figcaption></figure></div></section><section id="b5"><div class="wrap"><p class="lbl">Thêm · 2 phút</p><h2>Template slide trình chiếu</h2><p>Không bắt buộc nộp, nhưng rất nên có: mỗi lần chào hàng, báo giá, thuyết trình là một lần khách thấy thương hiệu của bạn.</p><div class="pbox"><div class="phead"><b>Prompt 5 – Template slide</b><button class="copy" data-src="p5" type="button">Copy Prompt</button></div>
+<pre id="p5">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình: tạo TEMPLATE SLIDE PowerPoint 16:9 đồng bộ với bộ nhận diện (gửi kèm logo).
+
+Thẻ thương hiệu của mình:
+[dán THẺ THƯƠNG HIỆU ở đây]
+
+Tạo file .pptx gồm 5 slide mẫu, mọi chữ là ô chữ sửa được (không dán ảnh chụp slide):
+1. Bìa: nhãn nhỏ, tiêu đề 2 dòng, 1 câu mô tả, dòng &quot;Người trình bày · Chức danh · Ngày&quot;.
+2. Chương: số thứ tự lớn màu nhấn + tên phần.
+3. Nội dung: tiêu đề + 1 dòng dẫn + 3 thẻ ý.
+4. Số liệu: 4 ô con số lớn màu nhấn kèm dòng mô tả.
+5. Cảm ơn: logo lớn, gạch màu nhấn, lời cảm ơn, thông tin liên hệ, mã QR trỏ về website.
+
+Quy tắc chung: nền màu chính tối; logo bản trắng (đổi phần màu tối thành trắng, giữ màu nhấn) ở góc trên trái mọi slide; nhãn nhỏ chữ in hoa màu nhấn đặt trên tiêu đề; tiêu đề chữ trắng đậm; chữ phụ màu xám xanh nhạt; thẻ nền màu chính sáng hơn 1 bậc, bo góc; dải màu nhận diện ở mép dưới mọi slide; font theo Thẻ thương hiệu. Chữ mẫu là chỗ giữ chỗ, không bịa số liệu. Gửi file .pptx để mình tải về.</pre><p class="pnote">Claude và ChatGPT tạo được file .pptx. Gemini: dùng Canvas tạo bài thuyết trình rồi xuất sang Google Slides.</p></div><h3>Thành phẩm minh họa</h3><div class="deck"><figure><img src="img/Slide-mau-1.png" alt="Slide mẫu 1"><figcaption>Bìa</figcaption></figure><figure><img src="img/Slide-mau-2.png" alt="Slide mẫu 2"><figcaption>Chương</figcaption></figure><figure><img src="img/Slide-mau-3.png" alt="Slide mẫu 3"><figcaption>Nội dung 3 thẻ</figcaption></figure><figure><img src="img/Slide-mau-4.png" alt="Slide mẫu 4"><figcaption>4 con số</figcaption></figure><figure><img src="img/Slide-mau-5.png" alt="Slide mẫu 5"><figcaption>Cảm ơn + QR</figcaption></figure></div></div></section>
+<section id="skill"><div class="wrap"><p class="lbl">Dùng lại nhiều lần</p><h2>Skill mẫu: cả bộ trong 1 lần gọi</h2>
+<p>Skill là "bản hướng dẫn nghề" cài vào Claude. Cài 1 lần, lần sau chỉ cần gửi logo và nói <b>"làm bộ nhận diện cho mình"</b>, Claude tự đi đủ các bước trên.</p>
+<p>Cách cài: lưu nội dung dưới đây thành file <b>SKILL.md</b> trong thư mục <b>bo-nhan-dien-3-mon</b>, nén thành file .zip → Claude → Cài đặt (Settings) → Capabilities → Skills → Upload skill. Chưa dùng Claude thì dán nội dung này vào Gem (Gemini) hoặc GPT (ChatGPT) làm hướng dẫn.</p>
+<div class="pbox"><div class="phead"><b>Skill mẫu – SKILL.md</b><button class="copy" data-src="sk" type="button">Copy Skill</button></div>
+<pre id="sk">---
+name: bo-nhan-dien-3-mon
+description: Từ logo của doanh nghiệp, làm bộ nhận diện thương hiệu dùng được ngay, cùng một màu sắc, một kiểu chữ, một tính cách - Thẻ thương hiệu 1 trang, ảnh đại diện Facebook bản sáng và tối, name card 2 mặt, ảnh bìa Facebook và template slide. Dùng khi người dùng gửi logo và nói &quot;làm bộ nhận diện&quot;, &quot;làm name card&quot;, &quot;làm avatar Facebook&quot;, &quot;làm ảnh bìa&quot;, &quot;template slide theo logo&quot;.
+---
+
+# Bộ nhận diện thương hiệu 3 món (AI Branding – Thanhs × IATC)
+
+Người dùng là chủ doanh nghiệp, mới làm quen với AI. Xưng &quot;mình – bạn&quot;, giọng thân thiện, câu ngắn. Mục tiêu: người dùng tự tin cộng tác với AI, làm nhanh mà vẫn hiệu quả.
+
+## Nguyên tắc vàng
+- Logo là bản gốc: KHÔNG vẽ lại, không kéo méo, không đổi màu tùy ý. Chỉ được: thu phóng giữ tỷ lệ, và làm bản trắng (điểm ảnh có độ sáng dưới 45% đổi thành trắng, giữ màu nhấn tươi và độ trong suốt).
+- Chữ in lên ấn phẩm lấy đúng từng chữ người dùng đưa; không tự thêm khẩu hiệu, số liệu, danh hiệu.
+- Làm từng bước; xong mỗi bước gửi ảnh xem trước và hỏi &quot;Bạn ưng chưa?&quot; rồi mới sang bước sau.
+- Xuất file thật (PNG, PDF, PPTX) bằng code (Python + Pillow, python-pptx, qrcode) nếu có công cụ chạy code; nếu không có thì viết 1 trang HTML có nút &quot;Chọn logo&quot; và &quot;Tải PNG&quot;.
+
+## Bước 1 – Hỏi đủ thông tin (1 lần, câu hỏi đánh số, rồi dừng chờ trả lời)
+1. File logo PNG nền trong suốt.
+2. Tên doanh nghiệp, ngành, khách hàng chính, slogan.
+3. Thông tin name card: họ tên, chức danh, điện thoại (Zalo/WhatsApp?), email, website, địa chỉ, tên doanh nghiệp đầy đủ.
+
+## Bước 2 – Thẻ thương hiệu 1 trang
+- Màu chính, màu nhấn (đọc từ logo, mã HEX); 2 màu phụ; nền chuyển màu 3 mã HEX (góc dưới trái tối nhất → giữa → góc trên phải sáng nhất).
+- Font Google Fonts có đủ dấu tiếng Việt (đậm cho tiêu đề, thường cho nội dung).
+- 3 tính từ tính cách + 1 câu giọng văn.
+- Quy tắc dùng logo; dải màu nhận diện (thứ tự + tỷ lệ, mặc định 64:12:12:12).
+
+## Bước 3 – Ảnh đại diện Facebook (2 bản, 1080 x 1080 px)
+- Sáng: nền trắng, logo gốc. Tối: nền chuyển màu chéo, logo bản trắng.
+- Cắt phần trong suốt thừa quanh logo; logo chính giữa, rộng 76% cạnh ảnh.
+- Gửi kèm ảnh xem trước khung tròn để kiểm tra không mất góc.
+
+## Bước 4 – Name card 2 mặt (90 x 55 mm + lề xén 3 mm = 96 x 61 mm; PNG 1134 x 720 px, 300 dpi; kèm PDF in)
+- Mặt trước: nền màu chính tối, logo trắng giữa, dòng mô tả in hoa giãn chữ, hình trang trí mờ từ 1 chi tiết logo ở góc dưới phải, dải màu ở mép dưới.
+- Mặt sau: nền trắng, họ tên đậm, chức danh, gạch ngắn màu nhấn, các dòng liên hệ có biểu tượng màu nhấn, logo gốc góc trên phải, QR về website + &quot;Quét để xem website&quot;, tên doanh nghiệp chữ nhỏ ở cuối, dải màu ở mép dưới.
+- Chữ cách mép xén ≥ 4 mm; chữ nhỏ nhất ≥ 7 pt.
+
+## Bước 5 – Ảnh bìa Facebook (1640 x 624 px)
+- Nền chuyển màu như avatar tối; khối logo trắng + gạch màu nhấn + slogan + 1 dòng mô tả + website ở vùng an toàn giữa; tránh góc dưới trái (avatar che).
+- Hình trang trí lớn mờ từ chi tiết logo ở góc dưới phải; dải màu ở mép dưới.
+- Gửi kèm ảnh giả lập trang Facebook có avatar tròn đè góc để kiểm tra.
+
+## Bước 6 – Template slide (thêm, nếu người dùng muốn)
+- File .pptx 16:9, 5 slide mẫu: bìa, chương, nội dung 3 thẻ, 4 con số, cảm ơn + liên hệ + QR. Chữ là ô sửa được, chữ mẫu là chỗ giữ chỗ.
+
+## Bước 7 – Tự kiểm tra trước khi giao
+- [ ] Logo không méo, không bị cắt, màu đúng.
+- [ ] Cả bộ cùng màu, cùng font, cùng dải màu.
+- [ ] Chữ tiếng Việt đủ dấu; số điện thoại, email đúng từng ký tự.
+- [ ] Đúng kích thước từng món.
+Cuối cùng nhắc người dùng nộp 3 món (name card, ảnh đại diện, ảnh bìa) vào Google Form của lớp.</pre></div></div></section>
+<section id="nop-bai"><div class="wrap"><div class="cta"><p class="lbl">Bài tập</p><h2>Nộp 3 món qua Google Form</h2>
+<p>(1) Name card 2 mặt · (2) Ảnh đại diện Facebook bản sáng và bản tối · (3) Ảnh bìa Facebook. Template slide là phần thêm, có thì nộp để được cộng điểm.</p>
+<p>Link Google Form do Ban tổ chức gửi trong nhóm lớp. Nộp nhiều lần được, Tổ chấm lấy lần nộp có điểm cao nhất.</p></div>
+<h3>Tự kiểm tra trước khi nộp</h3><ul class="chk">
+<li>Logo giữ nguyên bản gốc: không méo, không bị cắt, không đổi màu tùy ý.</li>
+<li>3 món cùng màu, cùng kiểu chữ, cùng dải màu: đặt cạnh nhau thấy là "một nhà".</li>
+<li>Đúng kích thước: avatar vuông, logo không mất góc khi cắt tròn; name card 90 x 55 mm; ảnh bìa ngang, avatar không che chữ.</li>
+<li>Chữ tiếng Việt đủ dấu; số điện thoại, email, website đúng từng ký tự.</li>
+<li>Thông tin trên ấn phẩm là thông tin thật của doanh nghiệp bạn.</li></ul></div></section>
+<footer><div class="wrap">Trung tâm Đào tạo AI Công nghiệp IATC · iatcvn.com · hcm@iatcvn.com · 038 997 3818<br>Dự án AI Branding hợp tác Công ty Thanhs và IATC. Thành phẩm minh họa dùng logo IATC làm mẫu.</div></footer>
+<script>
+{
+const btns=document.querySelectorAll('.copy');
+function legacy(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';a.style.fontSize='16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+function selectPre(p){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+btns.forEach(b=>b.addEventListener('click',()=>{
+ const p=document.getElementById(b.dataset.src),t=p.textContent;
+ const done=()=>{b.classList.add('done');b.textContent='✓ Đã copy';};
+ const fail=()=>{selectPre(p);b.textContent='Đã bôi đen, nhấn giữ → Sao chép'};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>legacy(t)?done():fail())}else{legacy(t)?done():fail()}
+}));
+}
+</script></body></html>
