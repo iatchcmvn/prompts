@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3 · Tổ Trợ lý AI vẽ sơ đồ SOP thành file .SVG</title><meta name="description" content="Prompt mẫu cho học viên K3 NutriNest – Module 6: Tổ Trợ lý AI vẽ sơ đồ SOP thành file .SVG"><meta property="og:title" content="Câu 3 · Tổ Trợ lý AI vẽ sơ đồ SOP thành file .SVG"><meta property="og:description" content="Prompt mẫu cho học viên K3 NutriNest – Module 6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--acc:#FF6B1A;--ok:#00A870;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f1;--bg:#f5f7fb}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:10px 16px;font-size:13px;text-align:center}header b{font-size:15px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.btn-copy{width:100%;border:0;border-radius:12px;padding:15px 16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,26,.35);transition:background .2s}
+.btn-copy.done{background:var(--ok);box-shadow:0 4px 14px rgba(0,168,112,.35)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tag{display:inline-block;background:#FFE3D1;color:#c4500f;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:10px 0 6px;color:var(--navy);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.guide h2{font-size:16px;margin:0 0 8px;color:var(--navy)}.guide ol{margin:0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .tips{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.prompt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.65}
+footer{max-width:760px;margin:0 auto;padding:0 16px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;text-align:center;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header><b>IATC – ALM</b> · Lớp AI K3 NutriNest · Module 6 · Thứ Ba 22/12/2026</header>
+<div class="bar"><div class="bar-in">
+<button class="btn-copy" id="copyBtn" type="button">📋 COPY PROMPT</button>
+<div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div></div>
+<main><span class="tag">Câu 3 – Prompt mẫu</span><h1>Tổ Trợ lý AI vẽ sơ đồ SOP thành file .SVG</h1><p class="meta">Module 6 · Câu 3 (30 điểm) · Nộp file .SVG</p>
+<section class="guide"><h2>📌 Cách dùng</h2><ol><li>Bấm <b>COPY PROMPT</b> (nút đổi màu xanh lá).</li><li><b>Có Claude Pro:</b> mở Claude, bật Claude in Chrome, đăng nhập sẵn ChatGPT hoặc Gemini trên Chrome. Dán prompt, <b>đính kèm file PDF Câu 2</b>, gửi.</li><li><b>Chưa có Claude Pro:</b> dán prompt và đính kèm PDF Câu 2 vào ChatGPT, Gemini hoặc Claude Free. AI sẽ tự vẽ.</li><li>Xem sơ đồ, nhắn điểm cần sửa. Đúng rồi thì tải file <b>.svg</b> và tải lên Câu 3 của Google Form.</li></ol><p class="tips">💡 Bắt buộc là file .SVG do AI viết bằng mã. Không dùng công cụ tạo ảnh (Nano Banana, DALL·E, GPT Image) vì không ra file .SVG và hay sai chữ tiếng Việt.</p></section>
+<div class="prompt" id="promptBox"></div></main>
+<footer>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery – ALM</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="text/plain" id="src">Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình. Mình gửi kèm bản mô tả dự án mini nhúng AI vào SOP của mình (bài Câu 2). Hãy giúp mình vẽ sơ đồ SOP thành file .SVG.
+
+NẾU BẠN LÀ CLAUDE VÀ ĐIỀU KHIỂN ĐƯỢC CHROME: bạn là Tổ trưởng Tổ Trợ lý AI của mình.
+1. Đọc mục 5 (các khâu SOP) và viết lệnh vẽ theo YÊU CẦU VẼ bên dưới.
+2. Mở ChatGPT (hoặc Gemini) mình đã đăng nhập sẵn trên Chrome, gửi lệnh đó, nhận mã SVG về.
+3. Kiểm tra: đủ khâu, đúng tên, chữ tiếng Việt không lỗi, đúng màu 3 mức AI. Sai thì yêu cầu ChatGPT/Gemini sửa.
+4. Lưu thành file SOP_[Họ tên].svg, hiển thị cho mình xem và báo kết quả.
+
+NẾU KHÔNG: bạn tự viết mã SVG theo YÊU CẦU VẼ bên dưới.
+
+YÊU CẦU VẼ
+⚠️ Phải là MÃ SVG viết tay (code <svg>...</svg>). KHÔNG dùng công cụ tạo ảnh.
+- Khổ NGANG 4:3: viewBox="0 0 1200 900", nền trắng, font Arial/sans-serif, chữ từ 16px, tiếng Việt có dấu đúng chính tả.
+- Trên cùng: tiêu đề "SOP CÓ AI – [tên dự án]"; dòng phụ: họ tên, bộ phận NutriNest.
+- Mỗi khâu là hộp chữ nhật bo góc, nối bằng mũi tên có đầu nhọn theo đúng thứ tự; dưới hộp ghi người làm và thời gian. Quá 6 khâu thì xếp 2 hàng hình chữ S.
+- Tô màu theo mức AI: xám #E5E7EB = chưa dùng AI; xanh dương nhạt #DBEAFE = AI hỗ trợ; xanh lá nhạt #D1FAE5 = AI làm cùng; cam nhạt #FFE3D1 = AI làm thay. Ghi tên công cụ AI trong hộp (vd "🤖 Claude").
+- Khâu chính: vẽ thêm 3 hộp nhỏ cạnh nhau, có mũi tên "ít → nhiều": AI hỗ trợ → AI làm cùng → AI làm thay, mỗi hộp 1 dòng mô tả.
+- Góc dưới: chú thích màu và dòng "Tiết kiệm: … giờ/tuần".
+- Chữ không tràn ra ngoài hộp (xuống dòng bằng <tspan>).
+- Xuất mã SVG hoàn chỉnh trong 1 khối code; nếu được thì tạo file .svg để tải về.
+
+Sau khi vẽ xong, hỏi mình: "Bạn xem kỹ sơ đồ và cho biết điểm cần sửa (sai chữ, thiếu khâu, sai thứ tự, sai màu…). Nếu đã đúng, bạn nhắn OK." Sửa đến khi mình nhắn OK rồi hướng dẫn mình tải file .svg.
+</script>
+<script>
+(function(){var LABEL="📋 COPY PROMPT";var box=document.getElementById("promptBox"),t=document.getElementById("src").textContent.trim();box.textContent=t;
+var b=document.getElementById("copyBtn"),toast=document.getElementById("toast"),tm;
+function show(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove("show")},3000)}
+function ok(){b.classList.add("done");b.textContent="✅ ĐÃ COPY";show("✅ Đã copy prompt. Dán vào AI và đính kèm PDF Câu 2.");setTimeout(function(){b.classList.remove("done");b.textContent=LABEL},4000)}
+function legacy(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return r}
+function fail(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);show("Đã bôi đen nội dung. Nhấn giữ → Sao chép.")}
+b.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){legacy()?ok():fail()});return}legacy()?ok():fail()});
+})();
+</script></body></html>
