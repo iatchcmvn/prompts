@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Giáo trình Module 6 · Dự án mini nhúng AI vào SOP · K3 NutriNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#F4F7FB;color:#1b2333;line-height:1.6}
+.rib{display:flex;height:6px}.rib i:nth-child(1){flex:46;background:#0B1F3A}.rib i:nth-child(2){flex:18;background:#00C2FF}.rib i:nth-child(3){flex:18;background:#00D68F}.rib i:nth-child(4){flex:18;background:#FF6B1A}
+header{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 1px 6px rgba(11,31,58,.08)}header .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+header b{color:#0B1F3A}header span{color:#5d6779;font-size:14px;flex:1}header button,header a.f{background:#0B1F3A;color:#fff;border:0;border-radius:9px;padding:8px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none}header a.f{background:#FF6B1A}
+nav{max-width:900px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;overflow-x:auto}nav a{white-space:nowrap;font-size:13.5px;text-decoration:none;color:#0B1F3A;background:#E8EEF7;border-radius:14px;padding:4px 11px}
+main{max-width:900px;margin:0 auto;padding:10px 16px 30px}
+section{background:#fff;border:1px solid #e3e8f1;border-radius:16px;padding:20px 22px;margin:16px 0;border-top:6px solid var(--c,#0B1F3A)}
+h1{color:#0B1F3A;font-size:clamp(25px,5vw,36px);line-height:1.25;margin:8px 0}h2{color:#0B1F3A;font-size:clamp(21px,4vw,27px);margin:4px 0 10px}h3{color:#0B1F3A;font-size:17px;margin:16px 0 6px}
+.tag{display:inline-block;background:var(--c,#0B1F3A);color:#fff;font-weight:700;font-size:12.5px;padding:3px 11px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.card{border:1px solid #e3e8f1;border-radius:12px;padding:10px;text-decoration:none;color:inherit;background:#FAFCFF}.card img{width:100%;height:110px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #e3e8f1}.card b{display:block;color:#0B1F3A;font-size:14.5px;margin-top:6px}.card small{color:#5d6779}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:700px){.end{grid-template-columns:1fr}}
+.end img{width:100%;border:1px solid #e3e8f1;border-radius:10px}
+.box{background:#F4F7FB;border-left:5px solid var(--c,#0B1F3A);border-radius:10px;padding:10px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}td,th{border:1px solid #dfe5ef;padding:7px 9px;text-align:left;vertical-align:top}th{background:#0B1F3A;color:#fff}
+.lv{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid #9aa5b8}
+.go{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.go a{text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14.5px;background:#0B1F3A;color:#fff}.go a.s{background:#fff;color:#0B1F3A;border:1px solid #0B1F3A}
+.comp{font-size:13.5px;color:#5d6779;border-top:1px dashed #dfe5ef;margin-top:12px;padding-top:8px}
+footer{text-align:center;color:#5d6779;font-size:13px;padding:0 16px 30px}footer .rib{max-width:900px;margin:0 auto 8px;height:10px;border-radius:6px}
+body.show header,body.show nav,body.show footer{display:none}body.show main{max-width:1100px}body.show section{min-height:96vh;margin:2vh 0;font-size:19px}body.show h2{font-size:34px}
+.exit{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:#0B1F3A;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-family:inherit;cursor:pointer}body.show .exit{display:block}</style></head><body>
+<header><div class="in"><b>IATC – ALM</b><span>Lớp AI K3 NutriNest · Module 6 · Thứ Ba 22/12/2026</span><button onclick="document.body.classList.add('show');document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})">▶ Trình chiếu</button><a class="f" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Làm bài</a></div><div class="rib"><i></i><i></i><i></i><i></i></div><nav><a href="#dich">Đích đến</a><a href="#p1">1 · Bảo mật</a><a href="#p2">2 · Dự án mini</a><a href="#p3">3 · SOP SVG</a><a href="#p4">4 · Hệ thống</a><a href="#p5">5 · Ảnh A4</a><a href="#kq">Nộp bài</a></nav></header>
+<main><h1>Module 6 · Dự án mini nhúng AI vào quy trình làm việc (SOP) của bạn</h1>
+<section id="dich" style="--c:#0B1F3A"><span class="tag">Bắt đầu từ đích đến</span><h2>Cuối buổi, Anh Chị có 5 sản phẩm này</h2>
+<p>Module 6 học theo cách <b>"Begin with the end in mind"</b>: nhìn kết quả trước, học lý thuyết sau. Mỗi phần dưới đây ứng với 1 câu trong bài tập. Kết quả mẫu là của nhân vật giả định <b>Lê Minh Thư</b>, Sales Admin, dự án "Báo cáo doanh số tuần gửi BOD".</p>
+<div class="grid">
+<a class="card" href="#p1"><b>Câu 1 · 10đ</b><small>Chọn cách đưa dữ liệu vào AI an toàn</small></a>
+<a class="card" href="#p2"><img src="img/c2.jpg" alt="Kết quả mẫu Câu 2"><b>Câu 2 · 30đ</b><small>Bản mô tả dự án mini (PDF)</small></a>
+<a class="card" href="#p3"><img src="img/c3.jpg" alt="Kết quả mẫu Câu 3"><b>Câu 3 · 30đ</b><small>Sơ đồ SOP 3 mức AI (.SVG)</small></a>
+<a class="card" href="#p4"><img src="img/c4.jpg" alt="Kết quả mẫu Câu 4"><b>Câu 4 · 15đ</b><small>Phân tích Tư duy Hệ thống (.md)</small></a>
+<a class="card" href="#p5"><img src="img/c5.jpg" alt="Kết quả mẫu Câu 5"><b>Câu 5 · 15đ</b><small>Ảnh bài thu hoạch A4 ngang (PNG)</small></a>
+</div>
+<div class="box">Các câu nối tiếp nhau: Câu 2 là gốc. Câu 3 vẽ lại Câu 2 thành sơ đồ. Câu 4 nhìn SOP trong cả công ty. Câu 5 kể lại Câu 4 bằng một bức hình. Làm theo thứ tự 1 → 5 là nhanh nhất.</div>
+<table><tr><th>Gợi ý thời gian (08:30–11:45)</th><th>Nội dung</th></tr>
+<tr><td>08:30 – 08:45</td><td>Phần 1 · Bảo mật dữ liệu · làm Câu 1</td></tr>
+<tr><td>08:45 – 09:40</td><td>Phần 2 · Dự án mini, phỏng vấn ngược, 3 mức AI · làm Câu 2</td></tr>
+<tr><td>09:40 – 09:55</td><td>Giải lao</td></tr>
+<tr><td>09:55 – 10:45</td><td>Phần 3 · Sơ đồ SOP dạng SVG với Tổ trợ lý AI · làm Câu 3</td></tr>
+<tr><td>10:45 – 11:15</td><td>Phần 4 · Tư duy Hệ thống · làm Câu 4</td></tr>
+<tr><td>11:15 – 11:45</td><td>Phần 5 · Ảnh bài thu hoạch · làm Câu 5 · nộp bài</td></tr></table>
+<div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Mở bài tập Google Form</a></div></section><section id="p1" style="--c:#FF6B1A"><span class="tag">Phần 1 · Câu 1</span><h2>Đưa dữ liệu công ty vào AI an toàn</h2>
+<p>Dự án mini nào cũng dùng dữ liệu thật: danh sách nhà phân phối, công nợ, doanh số. Trước khi dán vào AI, tự hỏi 3 câu:</p>
+<ol><li>Dữ liệu này có tên người, số điện thoại, số tiền thật của khách hàng hay công ty không?</li><li>AI có thật sự cần đủ các cột này để làm việc không?</li><li>Tài khoản AI mình đang dùng do ai quản lý: công ty hay cá nhân?</li></ol>
+<h3>Nguyên tắc 3 lớp bảo vệ</h3>
+<table><tr><th>Lớp</th><th>Làm gì</th><th>Ví dụ</th></tr>
+<tr><td>1. Tài khoản</td><td>Dùng tài khoản AI công ty cấp, có quản trị và chính sách dữ liệu</td><td>Claude Pro / Enterprise NutriNest cấp</td></tr>
+<tr><td>2. Ẩn danh</td><td>Thay tên, số điện thoại bằng mã</td><td>"Đại lý Minh Phát" → NPP01</td></tr>
+<tr><td>3. Tối thiểu</td><td>Chỉ đưa cột cần cho việc; làm tròn số</td><td>Bỏ cột SĐT, địa chỉ; 152.380.000 → 152 triệu</td></tr></table>
+<div class="box"><b>Vì sao các cách khác chưa đủ?</b> Gói trả phí không tự làm dữ liệu hết nhạy cảm. Chế độ trò chuyện tạm thời vẫn gửi dữ liệu lên máy chủ. Ảnh chụp màn hình vẫn chứa đủ dữ liệu, vì AI đọc được chữ trong ảnh.</div>
+<p>Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ 01/01/2026, nên ẩn danh hóa vừa là thói quen tốt vừa là yêu cầu tuân thủ.</p>
+<p class="comp">Năng lực: UNESCO AI Competency Framework – Đạo đức AI (Ethics of AI); Khung năng lực số người học Bộ GDĐT – An toàn số.</p></section><section id="p2" style="--c:#00A870"><span class="tag">Phần 2 · Câu 2</span><h2>Dự án mini và cách "phỏng vấn ngược" AI</h2><div class="end"><div>
+<p><b>Dự án mini</b> là 1 quy trình làm việc (SOP) thật của Anh Chị: nhỏ, lặp lại hằng tuần, đo được thời gian. Ví dụ: báo cáo doanh số tuần, chấm công trưng bày, đối soát công nợ.</p>
+<h3>Phỏng vấn ngược là gì?</h3>
+<p>Thay vì tự viết một prompt thật dài, Anh Chị giao AI <b>hỏi mình từng 1–2 câu</b> cho đến khi đủ thông tin, rồi AI mới viết. Cách này giúp không sót ý và AI hiểu đúng bối cảnh.</p>
+<div class="box">Công thức: Mình là ai + muốn làm gì + "bạn hỏi mình từng 1–2 câu" + danh sách điều cần hỏi + định dạng kết quả. Câu mở đầu quen thuộc: <i>"Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình."</i></div>
+</div><img src="img/c2.jpg" alt="Kết quả mẫu Câu 2"></div>
+<h3>5 mục của bản mô tả</h3>
+<ol><li>Mục tiêu: SOP nào, hiện làm thế nào, vướng ở đâu.</li><li>Lợi ích bằng con số: giờ tiết kiệm mỗi tuần, lỗi giảm.</li><li>Công cụ AI và mỗi công cụ làm việc gì.</li><li>Bảo mật dữ liệu (áp dụng Phần 1).</li><li>Các khâu SOP và mức AI của từng khâu.</li></ol>
+<h3>4 mức áp dụng AI cho một khâu</h3>
+<table><tr><th>Mức</th><th>Ai làm chính</th><th>Ví dụ khâu "Lập bảng doanh số"</th></tr>
+<tr><td><span class="lv" style="background:#E5E7EB"></span>Chưa dùng AI</td><td>Người làm toàn bộ</td><td>Tự gõ công thức Excel</td></tr>
+<tr><td><span class="lv" style="background:#DBEAFE"></span>AI hỗ trợ</td><td>Người làm, AI gợi ý</td><td>Hỏi AI công thức SUMIFS</td></tr>
+<tr><td><span class="lv" style="background:#D1FAE5"></span>AI làm cùng</td><td>Chia việc, người kiểm tra từng bước</td><td>AI làm sạch file NPP, người soát số</td></tr>
+<tr><td><span class="lv" style="background:#FFE3D1"></span>AI làm thay</td><td>AI làm trọn khâu, người duyệt cuối</td><td>Skill tự gộp file, lập bảng, viết 3 nhận định</td></tr></table>
+<div class="go"><a href="https://iatchcmvn.github.io/prompts/k3-m6-cau2-du-an-mini/" target="_blank" rel="noopener">Prompt mẫu Câu 2</a><a class="s" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Nộp Câu 2 (PDF)</a></div>
+<p class="comp">Năng lực: ILO Core Skills – Giải quyết vấn đề, Kỹ năng số; UNESCO – Ứng dụng kỹ thuật AI; AI Kaizen – cải tiến liên tục quy trình.</p></section><section id="p3" style="--c:#00C2FF"><span class="tag">Phần 3 · Câu 3</span><h2>Vẽ sơ đồ SOP dạng SVG cùng Tổ trợ lý AI</h2><div class="end"><div>
+<h3>Vì sao là file SVG?</h3>
+<ul><li>Là hình vector: phóng to, in A4 không vỡ.</li><li>Là mã văn bản: AI đọc và sửa được từng chữ, từng màu.</li><li>Mở bằng trình duyệt Chrome, không cần phần mềm vẽ.</li></ul>
+<h3>Quy ước màu</h3>
+<p><span class="lv" style="background:#E5E7EB"></span>Chưa AI · <span class="lv" style="background:#DBEAFE"></span>AI hỗ trợ · <span class="lv" style="background:#D1FAE5"></span>AI làm cùng · <span class="lv" style="background:#FFE3D1"></span>AI làm thay. Khổ ngang 4:3 để phiếu điểm đặt 2 sơ đồ cạnh nhau.</p>
+</div><img src="img/c3.jpg" alt="Kết quả mẫu Câu 3"></div>
+<h3>Hai cách làm, chung một prompt</h3>
+<table><tr><th>Cách A · có Claude Pro điều khiển Chrome</th><th>Cách B · chưa có Claude Pro</th></tr>
+<tr><td>Claude là Tổ trưởng: giao ChatGPT hoặc Gemini vẽ, tự kiểm tra màu và chữ, sửa rồi nghiệm thu. Anh Chị chỉ duyệt và tải file.</td><td>Dán prompt vào ChatGPT hoặc Gemini, AI viết mã SVG. Copy mã vào Notepad, lưu tên <b>sop.svg</b> (chọn All files, mã UTF-8), mở bằng Chrome để kiểm tra.</td></tr></table>
+<div class="box">Không dùng công cụ tạo ảnh (vẽ ra PNG). Câu này cần đúng file .svg.</div>
+<div class="go"><a href="https://iatchcmvn.github.io/prompts/k3-m6-cau3-sop-svg/" target="_blank" rel="noopener">Prompt mẫu Câu 3</a><a class="s" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Nộp Câu 3 (.SVG)</a></div>
+<p class="comp">Năng lực: UNESCO – Thiết kế hệ thống AI; ILO – Hợp tác, Kỹ năng số; cách làm việc "Tổ trợ lý AI" (Claude + ChatGPT + Gemini).</p></section><section id="p4" style="--c:#7C3AED"><span class="tag">Phần 4 · Câu 4</span><h2>Tư duy Hệ thống: SOP của mình nằm ở đâu trong công ty</h2><div class="end"><div>
+<p>Không SOP nào đứng một mình. Mỗi SOP nhận đầu vào từ người khác và giao đầu ra cho người khác. Nhìn được cả chuỗi thì nhúng AI mới không làm vướng bộ phận bên cạnh.</p>
+<div class="box"><b>Nhà cung cấp → Đầu vào → SOP của mình → Đầu ra → Người nhận</b><br>(mô hình SIPOC quen thuộc trong quản lý chất lượng)</div>
+</div><img src="img/c4.jpg" alt="Kết quả mẫu Câu 4"></div>
+<h3>Ba câu hỏi phải trả lời</h3>
+<ol><li><b>Đầu vào:</b> ai, bộ phận nào đưa cho mình cái gì, lúc nào?</li><li><b>Đầu ra:</b> ai nhận kết quả của mình, họ dùng để làm gì?</li><li><b>Vòng phản hồi và điểm nghẽn:</b> khi AI làm nhanh khâu của mình, bộ phận nào bị ảnh hưởng? Đầu vào sai thì đầu ra sai ra sao?</li></ol>
+<h3>File .md là gì?</h3>
+<p>Markdown là văn bản thường có ký hiệu đơn giản: <code>#</code> cho tiêu đề, <code>|</code> cho bảng, <code>**</code> cho chữ đậm. AI đọc và viết rất tốt, mở bằng Notepad. Lưu tên <b>he-thong.md</b>.</p>
+<div class="go"><a href="https://iatchcmvn.github.io/prompts/k3-m6-cau4-tu-duy-he-thong/" target="_blank" rel="noopener">Prompt mẫu Câu 4</a><a class="s" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Nộp Câu 4 (.md)</a></div>
+<p class="comp">Năng lực: ILO – Tư duy phản biện, Tư duy hệ thống; Khung kiến thức–kỹ năng số cho người lao động doanh nghiệp (Bộ KHCN).</p></section><section id="p5" style="--c:#E11D74"><span class="tag">Phần 5 · Câu 5</span><h2>Kể lại dự án bằng một bức ảnh A4</h2><img src="img/c5.jpg" alt="Kết quả mẫu Câu 5" style="width:100%;border:1px solid #e3e8f1;border-radius:10px">
+<h3>Bố cục 4 vùng</h3>
+<ul><li><b>Trên cùng:</b> banner đúng nguyên văn "BÀI THU HOẠCH KHÓA AI LỚP K3 NUTRINEST 2026".</li><li><b>Bên trái:</b> các bộ phận đưa đầu vào. <b>Giữa:</b> SOP của mình, có biểu tượng AI. <b>Bên phải:</b> các bộ phận nhận đầu ra.</li><li><b>Dưới cùng:</b> 2–3 lợi ích bằng con số, họ tên, bộ phận.</li></ul>
+<div class="box">Công cụ tạo ảnh hay sai chữ tiếng Việt. Nếu sai, nhờ AI vẽ bằng HTML hoặc SVG rồi xuất PNG. Khổ A4 ngang: 3508 × 2480 px (in 300 dpi).</div>
+<div class="go"><a href="https://iatchcmvn.github.io/prompts/k3-m6-cau5-anh-a4/" target="_blank" rel="noopener">Prompt mẫu Câu 5</a><a class="s" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Nộp Câu 5 (PNG)</a></div>
+<p class="comp">Năng lực: ILO – Giao tiếp; UNESCO – Tư duy lấy con người làm trung tâm; trình bày, thuyết phục bằng hình ảnh.</p></section><section id="kq" style="--c:#0B1F3A"><span class="tag">Nộp bài và xem kết quả</span><h2>Sau khi nộp</h2>
+<ul><li>Nộp tất cả trong <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzPUOHnnMCiFI1GePokvrHZ2CqRxg7g9klnQAZN059o-rxgw/viewform" target="_blank" rel="noopener">Google Form M6</a>. Được nộp lại nhiều lần, Tổ chấm lấy lần có điểm cao nhất.</li>
+<li>Thang điểm K3: 100 Xuất sắc · 90–99 Giỏi · 80–89 Đạt · dưới 80 làm lại (được dùng AI hỗ trợ).</li>
+<li>Phiếu điểm gửi về Gmail cá nhân Anh Chị khai trên Form, kèm mã số cá nhân.</li>
+<li>Xem điểm toàn khóa trong <a href="https://is.gd/Gy8MuG" target="_blank" rel="noopener">Sổ học bạ cá nhân</a>, đăng nhập bằng mã số cá nhân. Nếu trang báo "không thể mở tệp", mở bằng cửa sổ ẩn danh.</li>
+<li>Cần cập nhật điểm: email <b>hcm@iatcvn.com</b> (Tổ trợ lý IATC – ALM), tiêu đề "K3 – M6 – [Mã NV] – Cập nhật điểm".</li></ul></section></main>
+<footer><div class="rib"><i></i><i></i><i></i><i></i></div>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery – ALM</footer>
+<button class="exit" onclick="document.body.classList.remove('show');document.fullscreenElement&&document.exitFullscreen()">✕ Thoát trình chiếu</button>
+<script>document.addEventListener('keydown',e=>{if(!document.body.classList.contains('show'))return;const s=[...document.querySelectorAll('section')];const y=window.scrollY+10;let i=s.findIndex(x=>x.offsetTop>y);if(i<0)i=s.length;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();(s[i]||s[s.length-1]).scrollIntoView({behavior:'smooth'})}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();(s[Math.max(i-2,0)]).scrollIntoView({behavior:'smooth'})}if(e.key==='Escape')document.body.classList.remove('show')});</script>
+</body></html>
