@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 5 · Viết tin nhắn giao việc cho Tổ trưởng Claude</title><meta name="description" content="Prompt mẫu cho học viên K3 NutriNest – Mini-game 26/12: Viết tin nhắn giao việc cho Tổ trưởng Claude"><meta property="og:title" content="Câu 5 · Viết tin nhắn giao việc cho Tổ trưởng Claude"><meta property="og:description" content="Prompt mẫu cho học viên K3 NutriNest – Mini-game 26/12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--acc:#FF6B1A;--ok:#00A870;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f1;--bg:#f5f7fb}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:10px 16px;font-size:13px;text-align:center}header b{font-size:15px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.btn-copy{width:100%;border:0;border-radius:12px;padding:15px 16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,26,.35);transition:background .2s}
+.btn-copy.done{background:var(--ok);box-shadow:0 4px 14px rgba(0,168,112,.35)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tag{display:inline-block;background:#FFE3D1;color:#c4500f;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:10px 0 6px;color:var(--navy);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.guide h2{font-size:16px;margin:0 0 8px;color:var(--navy)}.guide ol{margin:0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .tips{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.prompt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.65}
+footer{max-width:760px;margin:0 auto;padding:0 16px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;text-align:center;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header><b>IATC – ALM</b> · Lớp AI K3 NutriNest · Mini-game thứ Bảy 26/12/2026</header>
+<div class="bar"><div class="bar-in">
+<button class="btn-copy" id="copyBtn" type="button">📋 COPY PROMPT</button>
+<div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div></div>
+<main><span class="tag">Câu 5 – Prompt mẫu</span><h1>Viết tin nhắn giao việc cho Tổ trưởng Claude</h1><p class="meta">Mini-game 26/12 · Câu 5 (20 điểm)</p>
+<section class="guide"><h2>📌 Cách dùng</h2><ol><li>Bấm <b>COPY PROMPT</b> (nút đổi màu xanh lá, chữ <b>ĐÃ COPY</b>).</li><li>Mở AI bạn hay dùng nhất, dán prompt, sửa phần trong [ngoặc vuông] rồi gửi.</li><li>Đọc kết quả, sửa cho đúng việc thật của bạn.</li><li>Dán tin nhắn giao việc vào ô trả lời Câu 5 của Google Form.</li></ol><p class="tips">💡 AI soạn giúp, bạn là người duyệt cuối.</p></section>
+<div class="prompt" id="promptBox"></div></main>
+<footer>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery – ALM</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="text/plain" id="src">Chào bạn. Mình là [Họ tên], làm [Vị trí] ở bộ phận [Bộ phận] tại Công ty NutriNest. Mình muốn làm nhanh nhưng vẫn hiệu quả nên giao bạn làm việc này cùng với mình.
+
+Mình muốn viết một tin nhắn giao việc cho Tổ trưởng Claude về việc: [ví dụ: chuẩn bị kế hoạch khuyến mãi Tết cho kênh siêu thị].
+
+Hãy soạn giúp mình tin nhắn ngắn, đủ 5 ý, có đánh số:
+1. Bối cảnh
+2. Việc cần làm
+3. Cách chia việc cho 3 AI (Claude, ChatGPT, Gemini)
+4. Kết quả mong muốn (hình thức, độ dài, hạn)
+5. Điểm dừng: chỗ nào phải chờ mình duyệt rồi mới làm tiếp
+
+Không đưa tên khách hàng, số điện thoại, số tiền thật. Nếu chưa đủ thông tin, hỏi mình tối đa 2 câu.
+</script>
+<script>
+(function(){var LABEL="📋 COPY PROMPT";var box=document.getElementById("promptBox"),t=document.getElementById("src").textContent.trim();box.textContent=t;
+var b=document.getElementById("copyBtn"),toast=document.getElementById("toast"),tm;
+function show(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove("show")},3000)}
+function ok(){b.classList.add("done");b.textContent="✅ ĐÃ COPY";show("✅ Đã copy prompt. Dán vào AI của bạn rồi sửa phần [ngoặc vuông].");setTimeout(function(){b.classList.remove("done");b.textContent=LABEL},4000)}
+function legacy(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return r}
+function fail(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);show("Đã bôi đen nội dung. Nhấn giữ → Sao chép.")}
+b.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){legacy()?ok():fail()});return}legacy()?ok():fail()});
+})();
+</script></body></html>
