@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu NC4 · Bản chỉ dẫn dùng được cho AI nào cũng đúng</title><meta name="description" content="Prompt CMC lớp AI xã Vĩnh Hậu, trực tuyến Ngày 1"><meta property="og:title" content="Câu NC4 · Bản chỉ dẫn dùng được cho AI nào cũng đúng"><meta property="og:description" content="Lớp AI xã Vĩnh Hậu, trực tuyến Ngày 1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--acc:#FF6B1A;--ok:#00A870;--ink:#1b2333;--muted:#5d6779;--line:#e3e8f1;--bg:#f5f7fb}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:10px 16px;font-size:13px;text-align:center}header b{font-size:15px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.btn-copy{width:100%;border:0;border-radius:12px;padding:15px 16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(255,107,26,.35);transition:background .2s}
+.btn-copy.done{background:var(--ok);box-shadow:0 4px 14px rgba(0,168,112,.35)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tag{display:inline-block;background:#FFE3D1;color:#c4500f;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.25;margin:10px 0 6px;color:var(--navy);font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.guide h2{font-size:16px;margin:0 0 8px;color:var(--navy)}.guide ol{margin:0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .tips{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.prompt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.65}
+footer{max-width:760px;margin:0 auto;padding:0 16px 36px;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;text-align:center;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header><b>IATC – ALM</b> · Lớp AI xã Vĩnh Hậu · Trực tuyến Ngày 1</header>
+<div class="bar"><div class="bar-in">
+<button class="btn-copy" id="copyBtn" type="button">📋 COPY PROMPT</button>
+<div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a></div></div></div>
+<main><span class="tag">Câu NC4 · Claude</span><h1>Bản chỉ dẫn dùng được cho AI nào cũng đúng</h1><p class="meta">AI Mentor · nộp file 03-chi-dan-tro-ly.md</p><section class="guide"><h2>📌 Cách dùng</h2><ol><li>Bấm <b>COPY PROMPT</b>. Không cần sửa chữ nào.</li><li>Mở <b>Claude</b>, <b>đăng nhập</b> bằng Gmail cá nhân, dán prompt, <b>đính kèm file 01 và 02</b> rồi gửi. Không đính kèm được thì mở file, chép chữ và dán vào.</li><li>Trả lời 5 câu AI hỏi, rồi chốt 3 điểm AI thấy còn mơ hồ.</li><li>Nhắn <b>CHỐT</b> để nhận file .md. Đọc lại, sửa chỗ AI hiểu sai.</li><li>Nộp file <b>.md</b> vào Câu NC4 của Google Form. Giữ lại file để làm câu kế tiếp.</li></ol><p class="tips">💡 Không đưa vào AI số căn cước, số điện thoại, mật khẩu, thông tin của người dân hoặc tài liệu mật.</p></section><div class="prompt" id="promptBox"></div></main>
+<footer>Trung tâm AI Công nghiệp IATC · Học viện AI Lab Mastery – ALM</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="text/plain" id="src">Bạn là Trợ lý AI Claude của tôi. Tôi là cán bộ cấp xã, đang làm AI Mentor. Tôi gửi kèm 2 file 01-ho-so-cong-viec.md và 02-quy-trinh.md do ChatGPT và Gemini lập. Trước hết hãy đối chiếu 2 file, chỉ ra chỗ không khớp nhau. Sau đó phỏng vấn ngược tôi để viết bản chỉ dẫn, dán vào AI nào thì AI đó cũng làm việc đúng ý tôi. Nếu không thấy nội dung file, hãy nhắc tôi dán vào.
+
+CÁCH HỎI: hỏi đúng 5 câu dưới đây, mỗi lượt chỉ 1 câu, chờ tôi trả lời. Câu trả lời nào chung chung thì hỏi thêm 1 câu "vì sao" hoặc "ví dụ cụ thể" rồi mới sang câu kế tiếp.
+Câu 1. Với từng bước trong quy trình, tôi chọn mức nào và vì sao: chưa dùng AI, AI hỗ trợ, AI làm cùng, AI làm thay để tôi duyệt?
+Câu 2. AI phải hỏi lại tôi trong những trường hợp nào, thay vì tự làm tiếp?
+Câu 3. Văn phong, độ dài, cách trình bày nào tôi muốn? Cho 1 câu mẫu tôi thấy hay.
+Câu 4. Điều gì AI tuyệt đối không được làm trong công việc của tôi?
+Câu 5. Trước khi dùng kết quả, tôi kiểm tra những điểm nào, đối chiếu với nguồn nào?
+KHÔNG hỏi và không ghi: số căn cước, số điện thoại, địa chỉ nhà, mật khẩu, thông tin của người dân, nội dung tài liệu mật.
+
+TRƯỚC KHI VIẾT FILE: nêu 3 điểm bạn thấy còn mơ hồ hoặc mâu thuẫn trong lời tôi, hỏi tôi chốt từng điểm. Điều gì tôi chưa xác nhận thì ghi vào mục "Chưa xác nhận", không tự suy đoán.
+
+KHI TÔI NHẮN "CHỐT": tạo 1 file Markdown tải về được, tên 03-chi-dan-tro-ly.md, đúng cấu trúc:
+- Dòng đầu: "Tôi là Trợ lý AI Claude của Anh/Chị [họ tên tôi đã trả lời]"
+- Các mục: Vai trò của trợ lý; Bối cảnh rút gọn từ file 01 và 02; Mức AI của từng bước (kẻ bảng: bước, mức AI, lý do, người duyệt); Khi nào phải hỏi lại; Văn phong; Điều cấm; Danh sách kiểm tra trước khi dùng; 3 câu hỏi thử kèm câu trả lời mong đợi
+- Cuối file: mục "Chưa xác nhận" và ngày lập.
+Dùng tiêu đề ##, danh sách và bảng Markdown. Nếu không tạo được file, hãy đưa toàn bộ nội dung trong một khung mã để tôi chép vào Notepad và lưu với đuôi .md.
+
+CUỐI CÙNG: nếu tài khoản của tôi đang bật tính năng ghi nhớ, hãy ghi nhớ các thông tin này cho những lần sau. Nếu không ghi nhớ được thì nói rõ cho tôi biết.
+
+Bắt đầu ngay.
+</script>
+<script>
+(function(){var LABEL="📋 COPY PROMPT";var box=document.getElementById("promptBox"),t=document.getElementById("src").textContent.trim();box.textContent=t;
+var b=document.getElementById("copyBtn"),toast=document.getElementById("toast"),tm;
+function show(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove("show")},3000)}
+function ok(){b.classList.add("done");b.textContent="✅ ĐÃ COPY";show("✅ Đã copy prompt. Mở Claude rồi dán vào.");setTimeout(function(){b.classList.remove("done");b.textContent=LABEL},4000)}
+function legacy(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return r}
+function fail(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);show("Đã bôi đen nội dung. Nhấn giữ → Sao chép.")}
+b.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){legacy()?ok():fail()});return}legacy()?ok():fail()});
+})();
+</script></body></html>
